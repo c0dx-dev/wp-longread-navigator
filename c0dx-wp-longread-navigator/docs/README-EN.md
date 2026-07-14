@@ -1,6 +1,8 @@
 # c0dx: WP Longread Navigator
 
-**c0dx: WP Longread Navigator** is a WordPress plugin for controlled navigation in long articles, longreads, guides, case studies and other long-form content.
+Current version: **1.1.0**.
+
+**c0dx: WP Longread Navigator** is a WordPress plugin for controlled navigation in long articles, longreads, guides, case studies and commercial expert content.
 
 The plugin **does not automatically collect every `h2/h3/h4` heading**. It builds the navigation panel only from elements explicitly marked by the author through HTML, Gutenberg, TinyMCE or shortcode. This is intentional: the article navigation structure should be controlled by the editor, not by automatic heading parsing.
 
@@ -29,7 +31,7 @@ The prefix is not configurable. This avoids broken CSS, JS, documentation and an
 1. In WordPress admin, open **Plugins → Add New → Upload Plugin**.
 2. Upload `c0dx-wp-longread-navigator.zip`.
 3. Activate the plugin.
-4. Open **Settings → c0dx Longread Nav**.
+4. Open **c0dx Longread Nav** in the main admin menu, or use the **Settings** action link on the Plugins screen.
 5. Configure post types, display mode, mobile mode and appearance.
 6. Enable navigation in the target post/page metabox.
 
@@ -76,9 +78,7 @@ c0dx-wln-section-1
 c0dx-wln-section-2
 ```
 
-For published content, manual IDs are recommended because anchor links remain stable.
-
-If several points without an `id` produce the same base slug, the plugin adds `-2`, `-3` and further suffixes so navigation links match the anchors rendered in the page.
+For published content, manual IDs are recommended because anchor links remain stable. Repeated automatically generated slugs receive `-2`, `-3` and further suffixes.
 
 ## Experimental nested levels
 
@@ -100,7 +100,7 @@ The plugin does not infer levels from `h2/h3/h4`. The level is manual via `data-
 
 ## Gutenberg
 
-The plugin extends the standard **Heading** block.
+The plugin extends the standard **Heading** block only for post types enabled in the global settings.
 
 A new **Longread navigation** section appears in block settings:
 
@@ -164,7 +164,7 @@ Parameters:
 
 ## Global settings
 
-Settings page: **Settings → c0dx Longread Nav**.
+The settings page is available as the top-level **c0dx Longread Nav** admin menu item and through the **Settings** action link on the Plugins screen.
 
 Main options:
 
@@ -329,10 +329,14 @@ Level classes:
 
 If you want full custom styling, disable plugin CSS in settings.
 
-## Security
+## Accessibility
 
-The plugin uses nonces for metabox saving and settings reset, checks capabilities, sanitizes settings and escapes output using standard WordPress functions.
+When active-section highlighting is enabled, the current navigation link receives `aria-current="location"`. The mobile toggle keeps its `aria-expanded` state synchronized.
 
-## License
+## Uninstall
 
-MIT. The plugin may be used, modified and redistributed under the terms of the `LICENSE` file.
+Deleting the plugin through the WordPress **Plugins** screen runs `uninstall.php`, which removes the global option and post metadata created by the plugin. Deactivation alone preserves all data.
+
+## Security and localization
+
+The plugin uses nonces for metabox saving and settings reset, checks capabilities, sanitizes settings and escapes output using standard WordPress functions. PHP, Gutenberg and TinyMCE strings are prepared for translation through the `c0dx-wp-longread-navigator` text domain.
