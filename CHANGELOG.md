@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## 1.1.1
+
+- Kept the first manually assigned ID and excluded later points with the same ID from navigation.
+- Added the concrete repeated IDs to the post diagnostics.
+- Applied the same behavior in PHP and JavaScript source modes.
+- Left generated IDs unchanged: the plugin continues to add `-2`, `-3` and further suffixes automatically.
+
 ## 1.1.0
 
 - Loaded admin CSS only on the plugin settings screen and supported post editors.
