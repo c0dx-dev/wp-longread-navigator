@@ -1,6 +1,6 @@
 # c0dx: WP Longread Navigator
 
-**c0dx: WP Longread Navigator** is a WordPress plugin for controlled navigation in long articles, longreads, guides, case studies and commercial expert content.
+**c0dx: WP Longread Navigator** is a WordPress plugin for controlled navigation in long articles, longreads, guides, case studies and other long-form content.
 
 The plugin **does not automatically collect every `h2/h3/h4` heading**. It builds the navigation panel only from elements explicitly marked by the author through HTML, Gutenberg, TinyMCE or shortcode. This is intentional: the article navigation structure should be controlled by the editor, not by automatic heading parsing.
 
@@ -77,6 +77,8 @@ c0dx-wln-section-2
 ```
 
 For published content, manual IDs are recommended because anchor links remain stable.
+
+If several points without an `id` produce the same base slug, the plugin adds `-2`, `-3` and further suffixes so navigation links match the anchors rendered in the page.
 
 ## Experimental nested levels
 
@@ -330,3 +332,7 @@ If you want full custom styling, disable plugin CSS in settings.
 ## Security
 
 The plugin uses nonces for metabox saving and settings reset, checks capabilities, sanitizes settings and escapes output using standard WordPress functions.
+
+## License
+
+MIT. The plugin may be used, modified and redistributed under the terms of the `LICENSE` file.
