@@ -4,7 +4,7 @@ Tags: longread, navigation, anchors, table of contents, gutenberg
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -69,6 +69,12 @@ Use Source mode: Auto or JS. JS mode collects points from the final rendered DOM
 The uninstall routine removes the plugin option and post metadata. Deactivation alone preserves all data.
 
 == Changelog ==
+
+= 1.1.1 =
+
+* Excluded repeated manual IDs from navigation after the first occurrence.
+* Added the concrete repeated IDs to post diagnostics.
+* Applied the same duplicate handling in PHP and JavaScript source modes.
 
 = 1.1.0 =
 
