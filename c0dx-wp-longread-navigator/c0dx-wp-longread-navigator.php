@@ -3,7 +3,7 @@
  * Plugin Name: c0dx: WP Longread Navigator
  * Plugin URI: https://github.com/c0dx-dev/wp-longread-navigator
  * Description: Controlled navigation panel for long WordPress articles based on manually marked anchors.
- * Version: 1.0.1
+ * Version: 1.1.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: c0dx-dev (c0dx.ru)
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('C0DX_WLN_VERSION', '1.0.1');
+define('C0DX_WLN_VERSION', '1.1.0');
 define('C0DX_WLN_FILE', __FILE__);
 define('C0DX_WLN_DIR', plugin_dir_path(__FILE__));
 define('C0DX_WLN_URL', plugin_dir_url(__FILE__));
@@ -36,7 +36,7 @@ function c0dx_wln_defaults() {
         'source_mode' => 'auto',
         'desktop_display' => 'before',
         'mobile_display' => 'dropdown',
-        'nav_title' => 'Содержание',
+        'nav_title' => __('Content', 'c0dx-wp-longread-navigator'),
         'enable_levels' => 0,
         'smooth_scroll' => 1,
         'highlight_active' => 1,
@@ -145,8 +145,10 @@ function c0dx_wln_sanitize_options($input) {
 }
 
 function c0dx_wln_bootstrap() {
+    add_action('init', 'c0dx_wln_load_textdomain');
     add_action('admin_init', 'c0dx_wln_register_settings');
     add_action('admin_menu', 'c0dx_wln_admin_menu');
+    add_filter('plugin_action_links_' . plugin_basename(C0DX_WLN_FILE), 'c0dx_wln_plugin_action_links');
     add_action('admin_post_c0dx_wln_reset', 'c0dx_wln_reset_settings');
     add_action('add_meta_boxes', 'c0dx_wln_add_meta_boxes');
     add_action('save_post', 'c0dx_wln_save_meta_box', 10, 2);
@@ -184,7 +186,7 @@ function c0dx_wln_inject_point_shortcode_ids($content) {
     }
 
     $used_ids = array();
-    if (preg_match_all('/\\sid\\s*=\\s*(["\'])(.*?)\\1/is', $content, $id_matches)) {
+    if (preg_match_all('/\sid\s*=\s*(["\'])(.*?)\1/is', $content, $id_matches)) {
         foreach ($id_matches[2] as $existing_id) {
             $existing_id = sanitize_title($existing_id);
             if ($existing_id !== '') {
@@ -245,6 +247,24 @@ function c0dx_wln_inject_point_shortcode_ids($content) {
     return is_string($prepared) ? $prepared : $content;
 }
 
+function c0dx_wln_load_textdomain() {
+    load_plugin_textdomain(
+        'c0dx-wp-longread-navigator',
+        false,
+        dirname(plugin_basename(C0DX_WLN_FILE)) . '/languages'
+    );
+}
+
+function c0dx_wln_settings_url() {
+    return admin_url('admin.php?page=c0dx-wp-longread-navigator');
+}
+
+function c0dx_wln_plugin_action_links($links) {
+    $settings_link = '<a href="' . esc_url(c0dx_wln_settings_url()) . '">' . esc_html__('Settings', 'c0dx-wp-longread-navigator') . '</a>';
+    array_unshift($links, $settings_link);
+    return $links;
+}
+
 function c0dx_wln_register_settings() {
     register_setting('c0dx_wln_settings', C0DX_WLN_OPTION, array(
         'type' => 'array',
@@ -254,12 +274,14 @@ function c0dx_wln_register_settings() {
 }
 
 function c0dx_wln_admin_menu() {
-    add_options_page(
-        'c0dx: WP Longread Navigator',
-        'c0dx Longread Nav',
+    add_menu_page(
+        __('c0dx: WP Longread Navigator', 'c0dx-wp-longread-navigator'),
+        __('c0dx Longread Nav', 'c0dx-wp-longread-navigator'),
         'manage_options',
         'c0dx-wp-longread-navigator',
-        'c0dx_wln_settings_page'
+        'c0dx_wln_settings_page',
+        'dashicons-list-view',
+        81
     );
 }
 
@@ -269,7 +291,7 @@ function c0dx_wln_reset_settings() {
     }
     check_admin_referer('c0dx_wln_reset_settings');
     update_option(C0DX_WLN_OPTION, c0dx_wln_defaults());
-    wp_safe_redirect(add_query_arg(array('page' => 'c0dx-wp-longread-navigator', 'c0dx_wln_reset' => '1'), admin_url('options-general.php')));
+    wp_safe_redirect(add_query_arg('c0dx_wln_reset', '1', c0dx_wln_settings_url()));
     exit;
 }
 
@@ -309,7 +331,11 @@ function c0dx_wln_settings_page() {
                 </tr>
                 <tr>
                     <th scope="row"><?php echo esc_html__('Source mode', 'c0dx-wp-longread-navigator'); ?></th>
-                    <td><?php c0dx_wln_select(C0DX_WLN_OPTION . '[source_mode]', $options['source_mode'], array('auto' => 'Auto: PHP first, JS fallback', 'php' => 'PHP only', 'js' => 'JS / ready DOM only')); ?></td>
+                    <td><?php c0dx_wln_select(C0DX_WLN_OPTION . '[source_mode]', $options['source_mode'], array(
+                        'auto' => __('Auto: PHP first, JS fallback', 'c0dx-wp-longread-navigator'),
+                        'php' => __('PHP only', 'c0dx-wp-longread-navigator'),
+                        'js' => __('JS / ready DOM only', 'c0dx-wp-longread-navigator'),
+                    )); ?></td>
                 </tr>
                 <tr>
                     <th scope="row"><?php echo esc_html__('Navigation title', 'c0dx-wp-longread-navigator'); ?></th>
@@ -347,7 +373,13 @@ function c0dx_wln_settings_page() {
 
             <h2><?php echo esc_html__('Appearance', 'c0dx-wp-longread-navigator'); ?></h2>
             <table class="form-table" role="presentation">
-                <?php foreach (array('bg_color' => 'Background', 'text_color' => 'Text', 'muted_color' => 'Muted text', 'active_color' => 'Active item', 'border_color' => 'Border') as $key => $label) : ?>
+                <?php foreach (array(
+                    'bg_color' => __('Background', 'c0dx-wp-longread-navigator'),
+                    'text_color' => __('Text', 'c0dx-wp-longread-navigator'),
+                    'muted_color' => __('Muted text', 'c0dx-wp-longread-navigator'),
+                    'active_color' => __('Active item', 'c0dx-wp-longread-navigator'),
+                    'border_color' => __('Border', 'c0dx-wp-longread-navigator'),
+                ) as $key => $label) : ?>
                     <tr><th scope="row"><?php echo esc_html($label); ?></th><td><input type="color" name="<?php echo esc_attr(C0DX_WLN_OPTION); ?>[<?php echo esc_attr($key); ?>]" value="<?php echo esc_attr($options[$key]); ?>"></td></tr>
                 <?php endforeach; ?>
                 <tr><th scope="row"><?php echo esc_html__('Panel width', 'c0dx-wp-longread-navigator'); ?></th><td><input type="number" min="180" max="520" name="<?php echo esc_attr(C0DX_WLN_OPTION); ?>[width]" value="<?php echo esc_attr($options['width']); ?>"> px</td></tr>
@@ -385,28 +417,28 @@ function c0dx_wln_checkbox_row($key, $label, $options) {
 
 function c0dx_wln_display_labels($with_inherit = true) {
     $labels = array(
-        'before' => 'Before content',
-        'inside' => 'Inside content, after first paragraph',
-        'after' => 'After content',
-        'fixed_left' => 'Fixed left',
-        'fixed_right' => 'Fixed right',
-        'manual' => 'Manual / shortcode only',
-        'disabled' => 'Disabled',
+        'before' => __('Before content', 'c0dx-wp-longread-navigator'),
+        'inside' => __('Inside content, after first paragraph', 'c0dx-wp-longread-navigator'),
+        'after' => __('After content', 'c0dx-wp-longread-navigator'),
+        'fixed_left' => __('Fixed left', 'c0dx-wp-longread-navigator'),
+        'fixed_right' => __('Fixed right', 'c0dx-wp-longread-navigator'),
+        'manual' => __('Manual / shortcode only', 'c0dx-wp-longread-navigator'),
+        'disabled' => __('Disabled', 'c0dx-wp-longread-navigator'),
     );
     if ($with_inherit) {
-        return array_merge(array('inherit' => 'Use global setting'), $labels);
+        return array_merge(array('inherit' => __('Use global setting', 'c0dx-wp-longread-navigator')), $labels);
     }
     return $labels;
 }
 
 function c0dx_wln_mobile_labels($with_inherit = true) {
     $labels = array(
-        'dropdown' => 'Dropdown block',
-        'floating' => 'Floating button',
-        'disabled' => 'Disabled',
+        'dropdown' => __('Dropdown block', 'c0dx-wp-longread-navigator'),
+        'floating' => __('Floating button', 'c0dx-wp-longread-navigator'),
+        'disabled' => __('Disabled', 'c0dx-wp-longread-navigator'),
     );
     if ($with_inherit) {
-        return array_merge(array('inherit' => 'Use global setting'), $labels);
+        return array_merge(array('inherit' => __('Use global setting', 'c0dx-wp-longread-navigator')), $labels);
     }
     return $labels;
 }
@@ -416,7 +448,7 @@ function c0dx_wln_add_meta_boxes() {
     foreach ($options['enabled_post_types'] as $post_type) {
         add_meta_box(
             'c0dx_wln_meta',
-            'c0dx: WP Longread Navigator',
+            __('c0dx: WP Longread Navigator', 'c0dx-wp-longread-navigator'),
             'c0dx_wln_meta_box',
             $post_type,
             'side',
@@ -436,7 +468,11 @@ function c0dx_wln_meta_box($post) {
     $diagnostics = c0dx_wln_extract_points($post->post_content, $options, false);
     ?>
     <p><label for="c0dx_wln_state"><strong><?php echo esc_html__('State', 'c0dx-wp-longread-navigator'); ?></strong></label></p>
-    <?php c0dx_wln_select('c0dx_wln_state', $state, array('inherit' => 'Use global default', 'enabled' => 'Enabled', 'disabled' => 'Disabled')); ?>
+    <?php c0dx_wln_select('c0dx_wln_state', $state, array(
+        'inherit' => __('Use global default', 'c0dx-wp-longread-navigator'),
+        'enabled' => __('Enabled', 'c0dx-wp-longread-navigator'),
+        'disabled' => __('Disabled', 'c0dx-wp-longread-navigator'),
+    )); ?>
 
     <p><label for="c0dx_wln_display"><strong><?php echo esc_html__('Desktop display', 'c0dx-wp-longread-navigator'); ?></strong></label></p>
     <?php c0dx_wln_select('c0dx_wln_display', $display, c0dx_wln_display_labels(true)); ?>
@@ -445,7 +481,12 @@ function c0dx_wln_meta_box($post) {
     <?php c0dx_wln_select('c0dx_wln_mobile', $mobile, c0dx_wln_mobile_labels(true)); ?>
 
     <p><label for="c0dx_wln_source"><strong><?php echo esc_html__('Source mode', 'c0dx-wp-longread-navigator'); ?></strong></label></p>
-    <?php c0dx_wln_select('c0dx_wln_source', $source, array('inherit' => 'Use global setting', 'auto' => 'Auto', 'php' => 'PHP only', 'js' => 'JS only')); ?>
+    <?php c0dx_wln_select('c0dx_wln_source', $source, array(
+        'inherit' => __('Use global setting', 'c0dx-wp-longread-navigator'),
+        'auto' => __('Auto', 'c0dx-wp-longread-navigator'),
+        'php' => __('PHP only', 'c0dx-wp-longread-navigator'),
+        'js' => __('JS only', 'c0dx-wp-longread-navigator'),
+    )); ?>
 
     <p><label for="c0dx_wln_title"><strong><?php echo esc_html__('Panel title override', 'c0dx-wp-longread-navigator'); ?></strong></label></p>
     <input type="text" class="widefat" name="c0dx_wln_title" id="c0dx_wln_title" value="<?php echo esc_attr($title); ?>" placeholder="<?php echo esc_attr($options['nav_title']); ?>">
@@ -492,11 +533,32 @@ function c0dx_wln_save_meta_box($post_id, $post) {
     }
 }
 
+function c0dx_wln_is_supported_editor_screen($screen = null) {
+    $screen = $screen ?: get_current_screen();
+    if (!$screen || $screen->base !== 'post' || empty($screen->post_type)) {
+        return false;
+    }
+
+    $options = c0dx_wln_get_options();
+    return in_array($screen->post_type, $options['enabled_post_types'], true);
+}
+
 function c0dx_wln_admin_assets($hook) {
+    $is_settings_page = $hook === 'toplevel_page_c0dx-wp-longread-navigator';
+    $is_supported_editor = in_array($hook, array('post.php', 'post-new.php'), true) && c0dx_wln_is_supported_editor_screen();
+
+    if (!$is_settings_page && !$is_supported_editor) {
+        return;
+    }
+
     wp_enqueue_style('c0dx-wln-admin', C0DX_WLN_URL . 'assets/css/admin.css', array(), C0DX_WLN_VERSION);
 }
 
 function c0dx_wln_enqueue_block_editor_assets() {
+    if (!c0dx_wln_is_supported_editor_screen()) {
+        return;
+    }
+
     wp_enqueue_script(
         'c0dx-wln-editor',
         C0DX_WLN_URL . 'assets/js/editor-gutenberg.js',
@@ -508,6 +570,9 @@ function c0dx_wln_enqueue_block_editor_assets() {
         'pointClass' => 'c0dx-wln-point',
         'enableLevels' => !empty(c0dx_wln_get_options()['enable_levels']),
     ));
+    if (function_exists('wp_set_script_translations')) {
+        wp_set_script_translations('c0dx-wln-editor', 'c0dx-wp-longread-navigator', C0DX_WLN_DIR . 'languages');
+    }
 }
 
 function c0dx_wln_tinymce_hooks() {
@@ -519,6 +584,20 @@ function c0dx_wln_tinymce_hooks() {
     }
     add_filter('mce_external_plugins', 'c0dx_wln_tinymce_plugin');
     add_filter('mce_buttons', 'c0dx_wln_tinymce_button');
+    add_filter('tiny_mce_before_init', 'c0dx_wln_tinymce_init');
+}
+
+function c0dx_wln_tinymce_init($settings) {
+    $settings['c0dx_wln_i18n'] = array(
+        'buttonText' => __('Nav point', 'c0dx-wp-longread-navigator'),
+        'buttonTooltip' => __('Add to longread navigation', 'c0dx-wp-longread-navigator'),
+        'dialogTitle' => __('Longread navigation point', 'c0dx-wp-longread-navigator'),
+        'anchorId' => __('Anchor ID', 'c0dx-wp-longread-navigator'),
+        'shortTitle' => __('Short title', 'c0dx-wp-longread-navigator'),
+        'level' => __('Level', 'c0dx-wp-longread-navigator'),
+        'fallbackText' => __('Navigation point', 'c0dx-wp-longread-navigator'),
+    );
+    return $settings;
 }
 
 function c0dx_wln_tinymce_plugin($plugins) {
@@ -613,6 +692,7 @@ function c0dx_wln_enqueue_frontend_assets($config = null) {
             'mobileScrollOffset' => absint($config['mobile_scroll_offset']),
             'includeAdminBar' => !empty($config['include_admin_bar']),
             'maxTitleLength' => absint($config['max_title_length']),
+            'sectionLabel' => __('Section', 'c0dx-wp-longread-navigator'),
             'truncateItems' => !empty($config['truncate_items']),
             'navTitle' => $config['nav_title_resolved'] ?? $config['nav_title'],
         ));
