@@ -1,0 +1,20 @@
+.c0dx-wln-admin .form-table th {
+  width: 260px;
+}
+.c0dx-wln-check code {
+  opacity: .7;
+}
+.c0dx-wln-reset-form {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #dcdcde;
+}
+.c0dx-wln-diagnostics {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+#c0dx_wln_meta select,
+#c0dx_wln_meta input[type="text"] {
+  width: 100%;
+}
