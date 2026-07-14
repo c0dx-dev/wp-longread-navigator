@@ -24,9 +24,14 @@
   }
 
   tinymce.PluginManager.add('c0dx_wln_tinymce', function (editor) {
+    var i18n = editor.settings.c0dx_wln_i18n || {};
+    function translate(key, fallback) {
+      return i18n[key] || fallback;
+    }
+
     editor.addButton('c0dx_wln_point', {
-      text: 'Nav point',
-      tooltip: 'Add to longread navigation',
+      text: translate('buttonText', 'Nav point'),
+      tooltip: translate('buttonTooltip', 'Add to longread navigation'),
       icon: false,
       onclick: function () {
         var node = editor.selection.getNode();
@@ -36,11 +41,11 @@
         var existingLevel = node && node.getAttribute ? (node.getAttribute('data-nav-level') || '1') : '1';
 
         editor.windowManager.open({
-          title: 'Longread navigation point',
+          title: translate('dialogTitle', 'Longread navigation point'),
           body: [
-            { type: 'textbox', name: 'id', label: 'Anchor ID', value: existingId || slugify(selectedText) },
-            { type: 'textbox', name: 'title', label: 'Short title', value: existingTitle },
-            { type: 'listbox', name: 'level', label: 'Level', value: existingLevel, values: [
+            { type: 'textbox', name: 'id', label: translate('anchorId', 'Anchor ID'), value: existingId || slugify(selectedText) },
+            { type: 'textbox', name: 'title', label: translate('shortTitle', 'Short title'), value: existingTitle },
+            { type: 'listbox', name: 'level', label: translate('level', 'Level'), value: existingLevel, values: [
               { text: '1', value: '1' },
               { text: '2', value: '2' },
               { text: '3', value: '3' },
@@ -71,7 +76,7 @@
               node.setAttribute('data-nav-level', level);
               editor.nodeChanged();
             } else {
-              var html = editor.selection.getContent() || selectedText || 'Navigation point';
+              var html = editor.selection.getContent() || selectedText || translate('fallbackText', 'Navigation point');
               var attrs = ' id="' + editor.dom.encode(id) + '" class="c0dx-wln-point"';
               if (title) {
                 attrs += ' data-nav-title="' + editor.dom.encode(title) + '"';
