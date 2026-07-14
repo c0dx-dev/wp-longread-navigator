@@ -1,0 +1,48 @@
+name: Feature request
+description: Suggest a focused improvement for c0dx: WP Longread Navigator
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The project is intentionally compact. Describe the practical problem first, then the proposed change.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Practical problem
+      description: What real workflow or limitation should be improved?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the smallest change that would solve the problem.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing settings, markup or CSS approaches you already tried.
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Screenshots, markup examples or links without private data.
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This request is related to controlled longread navigation rather than a general page-builder feature.
+          required: true
+        - label: I understand that implementation depends on practical need, compatibility and available maintenance time.
+          required: true
