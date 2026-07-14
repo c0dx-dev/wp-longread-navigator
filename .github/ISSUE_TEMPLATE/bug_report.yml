@@ -1,0 +1,97 @@
+name: Bug report
+description: Report a reproducible problem in c0dx: WP Longread Navigator
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include passwords, tokens, private URLs, customer data or complete production logs.
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      placeholder: "1.1.1"
+    validations:
+      required: true
+
+  - type: input
+    id: wordpress-version
+    attributes:
+      label: WordPress version
+      placeholder: "7.0"
+    validations:
+      required: true
+
+  - type: input
+    id: php-version
+    attributes:
+      label: PHP version
+      placeholder: "8.4"
+    validations:
+      required: true
+
+  - type: input
+    id: editor
+    attributes:
+      label: Editor or page builder
+      placeholder: "Gutenberg, Classic Editor, Elementor, WPBakery, other"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: source-mode
+    attributes:
+      label: Source mode
+      options:
+        - Auto
+        - PHP
+        - JS
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal HTML or shortcode example when possible.
+      placeholder: |
+        1. Enable navigation for a post.
+        2. Add the following markup...
+        3. Open the frontend page...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Remove credentials, private data and unrelated log entries.
+      render: shell
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Preliminary checks
+      options:
+        - label: I checked the current documentation and existing issues.
+          required: true
+        - label: I removed credentials and private data from this report.
+          required: true
