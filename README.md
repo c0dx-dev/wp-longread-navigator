@@ -100,7 +100,7 @@ Manual panel output:
 
 ## Reporting issues and contributing
 
-Bug reports and focused improvement proposals are welcome through GitHub Issues after the repository becomes public. A useful report should include:
+Bug reports and focused improvement proposals are welcome through GitHub Issues. A useful report should include:
 
 - WordPress and PHP versions;
 - editor or page builder;
