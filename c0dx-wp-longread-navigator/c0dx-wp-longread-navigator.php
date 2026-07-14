@@ -1,24 +1,24 @@
 <?php
 /**
  * Plugin Name: c0dx: WP Longread Navigator
- * Plugin URI: https://web-161.ru/
+ * Plugin URI: https://github.com/c0dx-dev/wp-longread-navigator
  * Description: Controlled navigation panel for long WordPress articles based on manually marked anchors.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
- * Author: c0dx / WEB-161.RU
- * Author URI: https://web-161.ru/
+ * Author: c0dx-dev (c0dx.ru)
+ * Author URI: https://c0dx.ru/
  * Text Domain: c0dx-wp-longread-navigator
  * Domain Path: /languages
- * License: GPLv2 or later
- * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * License: MIT
+ * License URI: https://opensource.org/licenses/MIT
  */
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-define('C0DX_WLN_VERSION', '1.0.0');
+define('C0DX_WLN_VERSION', '1.0.1');
 define('C0DX_WLN_FILE', __FILE__);
 define('C0DX_WLN_DIR', plugin_dir_path(__FILE__));
 define('C0DX_WLN_URL', plugin_dir_url(__FILE__));
@@ -152,6 +152,7 @@ function c0dx_wln_bootstrap() {
     add_action('save_post', 'c0dx_wln_save_meta_box', 10, 2);
     add_action('wp_enqueue_scripts', 'c0dx_wln_maybe_enqueue_frontend');
     add_action('enqueue_block_editor_assets', 'c0dx_wln_enqueue_block_editor_assets');
+    add_filter('the_content', 'c0dx_wln_prepare_point_shortcodes', 9);
     add_filter('the_content', 'c0dx_wln_filter_content', 20);
     add_shortcode('c0dx_wln_nav', 'c0dx_wln_nav_shortcode');
     add_shortcode('c0dx_wln_point', 'c0dx_wln_point_shortcode');
@@ -162,6 +163,87 @@ function c0dx_wln_bootstrap() {
     }
 }
 add_action('plugins_loaded', 'c0dx_wln_bootstrap');
+
+/**
+ * Adds stable generated IDs to point shortcodes before WordPress expands them.
+ *
+ * This keeps IDs used by [c0dx_wln_nav] identical to the IDs rendered by
+ * [c0dx_wln_point], including repeated headings that require -2, -3 suffixes.
+ */
+function c0dx_wln_prepare_point_shortcodes($content) {
+    if (!is_string($content) || strpos($content, '[c0dx_wln_point') === false) {
+        return $content;
+    }
+
+    return c0dx_wln_inject_point_shortcode_ids($content);
+}
+
+function c0dx_wln_inject_point_shortcode_ids($content) {
+    if (!is_string($content) || strpos($content, '[c0dx_wln_point') === false) {
+        return $content;
+    }
+
+    $used_ids = array();
+    if (preg_match_all('/\\sid\\s*=\\s*(["\'])(.*?)\\1/is', $content, $id_matches)) {
+        foreach ($id_matches[2] as $existing_id) {
+            $existing_id = sanitize_title($existing_id);
+            if ($existing_id !== '') {
+                $used_ids[$existing_id] = true;
+            }
+        }
+    }
+
+    $index = 0;
+    $pattern = get_shortcode_regex(array('c0dx_wln_point'));
+    $prepared = preg_replace_callback('/' . $pattern . '/s', function ($matches) use (&$used_ids, &$index) {
+        if (($matches[1] ?? '') === '[' && ($matches[6] ?? '') === ']') {
+            return $matches[0];
+        }
+
+        $index++;
+        $atts = shortcode_parse_atts($matches[3] ?? '');
+        if (!is_array($atts)) {
+            $atts = array();
+        }
+
+        $explicit_id = !empty($atts['id']) ? sanitize_title($atts['id']) : '';
+        if ($explicit_id !== '') {
+            $used_ids[$explicit_id] = true;
+            return $matches[0];
+        }
+
+        $body = isset($matches[5]) ? $matches[5] : '';
+        $title = !empty($atts['title'])
+            ? sanitize_text_field($atts['title'])
+            : sanitize_text_field(wp_strip_all_tags($body));
+        if ($title === '') {
+            $title = sprintf(__('Section %d', 'c0dx-wp-longread-navigator'), $index);
+        }
+
+        $id = c0dx_wln_unique_id(
+            c0dx_wln_make_slug($title, 'section-' . $index),
+            $used_ids
+        );
+        $used_ids[$id] = true;
+
+        $opening = '[' . $matches[2] . $matches[3] . $matches[4] . ']';
+        $new_attributes = rtrim($matches[3]);
+        $new_opening = '[' . $matches[2] . $new_attributes . ' id="' . esc_attr($id) . '"';
+        if (($matches[4] ?? '') === '/') {
+            $new_opening .= ' /';
+        }
+        $new_opening .= ']';
+
+        $position = strpos($matches[0], $opening);
+        if ($position === false) {
+            return $matches[0];
+        }
+
+        return substr_replace($matches[0], $new_opening, $position, strlen($opening));
+    }, $content);
+
+    return is_string($prepared) ? $prepared : $content;
+}
 
 function c0dx_wln_register_settings() {
     register_setting('c0dx_wln_settings', C0DX_WLN_OPTION, array(
@@ -516,6 +598,7 @@ function c0dx_wln_enqueue_frontend_assets($config = null) {
         wp_enqueue_style('c0dx-wln-frontend', C0DX_WLN_URL . 'assets/css/frontend.css', array(), C0DX_WLN_VERSION);
         wp_add_inline_style('c0dx-wln-frontend', c0dx_wln_inline_css($config));
     }
+
     if (!empty($config['load_js'])) {
         wp_enqueue_script('c0dx-wln-frontend', C0DX_WLN_URL . 'assets/js/frontend.js', array(), C0DX_WLN_VERSION, true);
         wp_localize_script('c0dx-wln-frontend', 'c0dxWlnConfig', array(
@@ -863,7 +946,8 @@ function c0dx_wln_nav_shortcode($atts) {
     }
     $config = c0dx_wln_get_post_config($post_id);
     c0dx_wln_enqueue_frontend_assets($config);
-    $result = c0dx_wln_extract_points($post->post_content, $config, false);
+    $prepared_content = c0dx_wln_inject_point_shortcode_ids($post->post_content);
+    $result = c0dx_wln_extract_points($prepared_content, $config, false);
     $title = sanitize_text_field($atts['title']);
     if ($title === '') {
         $title = $config['nav_title_resolved'];
