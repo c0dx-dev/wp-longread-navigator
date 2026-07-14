@@ -124,6 +124,9 @@ CONTRIBUTING.md
 SECURITY.md
 .gitattributes
 .gitignore
+.github/
+  ISSUE_TEMPLATE/
+  PULL_REQUEST_TEMPLATE.md
 c0dx-wp-longread-navigator/
   c0dx-wp-longread-navigator.php
   uninstall.php
