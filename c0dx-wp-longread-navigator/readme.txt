@@ -1,12 +1,12 @@
 === c0dx: WP Longread Navigator ===
-Contributors: c0dx, web-161
+Contributors: c0dx-dev
 Tags: longread, navigation, anchors, table of contents, gutenberg
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.0
-License: GPLv2 or later
-License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Stable tag: 1.0.1
+License: MIT
+License URI: https://opensource.org/licenses/MIT
 
 Controlled navigation panel for long WordPress articles based on manually marked anchors.
 
@@ -65,6 +65,12 @@ Use Source mode: Auto or JS. JS mode collects points from the final rendered DOM
 
 == Changelog ==
 
+= 1.0.1 =
+
+* Fixed generated IDs for repeated shortcode navigation points.
+* Updated project metadata and licensing.
+* Added synchronized public documentation.
+
 = 1.0.0 =
 
-Initial release.
+Initial working release.
