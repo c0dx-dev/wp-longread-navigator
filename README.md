@@ -4,7 +4,7 @@
 
 A WordPress plugin for controlled navigation in long articles, longreads, guides, case studies and other long-form content.
 
-Current plugin version: **1.1.0**.
+Current plugin version: **1.1.1**.
 
 The plugin does **not** automatically collect every `h2/h3/h4` heading. Navigation is built only from elements explicitly marked by the author through HTML, Gutenberg, TinyMCE or shortcode.
 
@@ -13,6 +13,7 @@ The plugin does **not** automatically collect every `h2/h3/h4` heading. Navigati
 - Manual navigation points through `class="c0dx-wln-point"`.
 - Optional short labels through `data-nav-title`.
 - Stable generated anchor IDs with duplicate suffixes.
+- Repeated manual IDs are reported and excluded after their first occurrence.
 - Gutenberg integration limited to enabled post types.
 - TinyMCE integration for the Classic Editor.
 - Shortcodes for navigation points and manual panel output.
