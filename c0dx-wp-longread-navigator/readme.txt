@@ -4,7 +4,7 @@ Tags: longread, navigation, anchors, table of contents, gutenberg
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -24,15 +24,16 @@ The plugin supports:
 
 * Manual HTML markers.
 * Shortcode markers.
-* Gutenberg integration for the core Heading block.
+* Gutenberg integration for enabled post types.
 * TinyMCE button for the Classic Editor.
 * PHP, JS and Auto source modes.
 * Desktop and mobile navigation views.
-* Active section highlighting.
+* Active section highlighting with aria-current.
 * Fixed header offset.
 * Basic appearance settings.
-* Per-post metabox.
-* Diagnostics in the editor.
+* Per-post metabox and diagnostics.
+* A top-level settings page and Plugins-screen Settings link.
+* Clean uninstall of plugin options and post metadata.
 
 Full documentation is included in docs/README-RU.md and docs/README-EN.md.
 
@@ -40,7 +41,7 @@ Full documentation is included in docs/README-RU.md and docs/README-EN.md.
 
 1. Upload the plugin ZIP via Plugins → Add New → Upload Plugin.
 2. Activate the plugin.
-3. Open Settings → c0dx Longread Nav.
+3. Open c0dx Longread Nav in the main admin menu, or use the Settings link on the Plugins screen.
 4. Configure post types, display mode and appearance.
 5. Enable navigation in the post/page metabox.
 6. Mark navigation points in HTML, Gutenberg, TinyMCE or shortcode.
@@ -63,7 +64,19 @@ No. Settings are stored via WordPress options and post meta.
 
 Use Source mode: Auto or JS. JS mode collects points from the final rendered DOM.
 
+= What happens when the plugin is deleted? =
+
+The uninstall routine removes the plugin option and post metadata. Deactivation alone preserves all data.
+
 == Changelog ==
+
+= 1.1.0 =
+
+* Scoped admin CSS and Gutenberg assets to relevant screens and enabled post types.
+* Added a top-level admin menu and Plugins-screen Settings link.
+* Added uninstall cleanup for options and post metadata.
+* Standardized localizable PHP, Gutenberg, TinyMCE and frontend fallback strings.
+* Added aria-current="location" to the active navigation link.
 
 = 1.0.1 =
 
