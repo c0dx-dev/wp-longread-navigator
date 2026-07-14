@@ -49,7 +49,7 @@
   function collectPoints() {
     var nodes = Array.prototype.slice.call(document.querySelectorAll('.' + pointClass));
     var used = {};
-    points = nodes.map(function (node, index) {
+    points = nodes.reduce(function (result, node, index) {
       var title = textContent(node) || ((cfg.sectionLabel || 'Section') + ' ' + (index + 1));
       if (!node.id) {
         var base = 'c0dx-wln-' + slugify(title, 'section-' + (index + 1));
@@ -60,15 +60,19 @@
           suffix += 1;
         }
         node.id = id;
+      } else if (used[node.id]) {
+        return result;
       }
+
       used[node.id] = true;
-      return {
+      result.push({
         id: node.id,
         title: title,
         level: cfg.enableLevels ? Math.max(1, Math.min(6, parseInt(node.getAttribute('data-nav-level') || '1', 10))) : 1,
         node: node
-      };
-    });
+      });
+      return result;
+    }, []);
   }
 
   function buildList(nav) {
