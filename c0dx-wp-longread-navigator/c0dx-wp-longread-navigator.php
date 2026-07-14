@@ -3,7 +3,7 @@
  * Plugin Name: c0dx: WP Longread Navigator
  * Plugin URI: https://github.com/c0dx-dev/wp-longread-navigator
  * Description: Controlled navigation panel for long WordPress articles based on manually marked anchors.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: c0dx-dev (c0dx.ru)
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('C0DX_WLN_VERSION', '1.1.0');
+define('C0DX_WLN_VERSION', '1.1.1');
 define('C0DX_WLN_FILE', __FILE__);
 define('C0DX_WLN_DIR', plugin_dir_path(__FILE__));
 define('C0DX_WLN_URL', plugin_dir_url(__FILE__));
@@ -497,7 +497,17 @@ function c0dx_wln_meta_box($post) {
         <li><?php echo esc_html__('Navigation points:', 'c0dx-wp-longread-navigator'); ?> <strong><?php echo esc_html(count($diagnostics['points'])); ?></strong></li>
         <li><?php echo esc_html__('Without ID:', 'c0dx-wp-longread-navigator'); ?> <strong><?php echo esc_html($diagnostics['diagnostics']['missing_id']); ?></strong></li>
         <li><?php echo esc_html__('Auto-generated ID:', 'c0dx-wp-longread-navigator'); ?> <strong><?php echo esc_html($diagnostics['diagnostics']['generated_id']); ?></strong></li>
-        <li><?php echo esc_html__('Duplicate ID:', 'c0dx-wp-longread-navigator'); ?> <strong><?php echo esc_html($diagnostics['diagnostics']['duplicate_id']); ?></strong></li>
+        <li>
+            <?php echo esc_html__('Duplicate manual IDs excluded from navigation:', 'c0dx-wp-longread-navigator'); ?>
+            <strong><?php echo esc_html($diagnostics['diagnostics']['duplicate_id']); ?></strong>
+            <?php if (!empty($diagnostics['diagnostics']['duplicate_ids'])) : ?>
+                <ul>
+                    <?php foreach ($diagnostics['diagnostics']['duplicate_ids'] as $duplicate_id) : ?>
+                        <li><code><?php echo esc_html($duplicate_id); ?></code></li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+        </li>
         <li><?php echo esc_html__('Empty titles:', 'c0dx-wp-longread-navigator'); ?> <strong><?php echo esc_html($diagnostics['diagnostics']['empty_title']); ?></strong></li>
         <li><?php echo esc_html__('Long titles:', 'c0dx-wp-longread-navigator'); ?> <strong><?php echo esc_html($diagnostics['diagnostics']['long_title']); ?></strong></li>
     </ul>
@@ -794,9 +804,18 @@ function c0dx_wln_empty_diagnostics() {
         'missing_id' => 0,
         'generated_id' => 0,
         'duplicate_id' => 0,
+        'duplicate_ids' => array(),
         'empty_title' => 0,
         'long_title' => 0,
     );
+}
+
+function c0dx_wln_record_duplicate_id(&$diagnostics, $id) {
+    $diagnostics['duplicate_id']++;
+
+    if (!in_array($id, $diagnostics['duplicate_ids'], true)) {
+        $diagnostics['duplicate_ids'][] = $id;
+    }
 }
 
 function c0dx_wln_extract_points($content, $config, $modify_content = true) {
@@ -841,7 +860,8 @@ function c0dx_wln_extract_points($content, $config, $modify_content = true) {
         } else {
             $id = sanitize_title($id);
             if (isset($used_ids[$id])) {
-                $diagnostics['duplicate_id']++;
+                c0dx_wln_record_duplicate_id($diagnostics, $id);
+                return $matches[0];
             }
         }
         $used_ids[$id] = true;
@@ -914,7 +934,8 @@ function c0dx_wln_extract_point_shortcodes($content, $config, &$points, &$diagno
             $id = c0dx_wln_unique_id(c0dx_wln_make_slug($title, 'section-' . $index), $used_ids);
             $diagnostics['generated_id']++;
         } elseif (isset($used_ids[$id])) {
-            $diagnostics['duplicate_id']++;
+            c0dx_wln_record_duplicate_id($diagnostics, $id);
+            continue;
         }
         $used_ids[$id] = true;
         $level = 1;
