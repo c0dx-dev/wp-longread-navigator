@@ -50,7 +50,7 @@
     var nodes = Array.prototype.slice.call(document.querySelectorAll('.' + pointClass));
     var used = {};
     points = nodes.map(function (node, index) {
-      var title = textContent(node) || ('Section ' + (index + 1));
+      var title = textContent(node) || ((cfg.sectionLabel || 'Section') + ' ' + (index + 1));
       if (!node.id) {
         var base = 'c0dx-wln-' + slugify(title, 'section-' + (index + 1));
         var id = base;
@@ -179,7 +179,16 @@
     lastActiveId = id;
     navs.forEach(function (nav) {
       Array.prototype.forEach.call(nav.querySelectorAll('.c0dx-wln-nav__item'), function (item) {
-        item.classList.toggle('is-active', item.getAttribute('data-c0dx-wln-target') === id);
+        var isActive = item.getAttribute('data-c0dx-wln-target') === id;
+        var link = item.querySelector('.c0dx-wln-nav__link');
+        item.classList.toggle('is-active', isActive);
+        if (link) {
+          if (isActive) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        }
       });
     });
     if (cfg.updateHashScroll && window.history && window.history.replaceState) {
