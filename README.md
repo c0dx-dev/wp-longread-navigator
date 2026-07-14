@@ -2,18 +2,24 @@
 
 [Русская версия](README.ru.md)
 
-A WordPress plugin for controlled navigation in long articles, longreads, guides, case studies and other long-form content.
+A lightweight WordPress plugin for controlled navigation in long articles, guides, case studies and other long-form content.
 
 Current plugin version: **1.1.1**.
 
-The plugin does **not** automatically collect every `h2/h3/h4` heading. Navigation is built only from elements explicitly marked by the author through HTML, Gutenberg, TinyMCE or shortcode.
+The plugin does **not** automatically collect every `h2/h3/h4` heading. Navigation is built only from elements explicitly marked by the author through HTML, Gutenberg, TinyMCE or shortcode. This keeps the navigation structure under editorial control.
+
+## Project status
+
+Version 1.1.1 is a stable working baseline used on a live WordPress site. Existing settings, post metadata, anchor navigation and frontend behavior were preserved during an in-place update from the earlier working version.
+
+Further features and interface changes are planned only when they are justified by practical use and testing.
 
 ## Features
 
 - Manual navigation points through `class="c0dx-wln-point"`.
 - Optional short labels through `data-nav-title`.
-- Stable generated anchor IDs with duplicate suffixes.
-- Repeated manual IDs are reported and excluded after their first occurrence.
+- Stable generated anchor IDs with `-2`, `-3` and further suffixes.
+- Repeated manual IDs are reported and excluded after their first occurrence without rewriting the source markup.
 - Gutenberg integration limited to enabled post types.
 - TinyMCE integration for the Classic Editor.
 - Shortcodes for navigation points and manual panel output.
@@ -34,9 +40,26 @@ The plugin does **not** automatically collect every `h2/h3/h4` heading. Navigati
 - MySQL according to the installed WordPress requirements
 - Vanilla JavaScript
 
+## Tested environment
+
+The current baseline has been manually tested on:
+
+- WordPress 7.0
+- PHP 8.4
+- MySQL 5.7
+- a live long-form article using manual anchors and frontend active-section highlighting
+
+Other supported WordPress, PHP and database versions may work but have not all been tested in every editor and display mode.
+
 ## Installation
 
-1. Upload the `c0dx-wp-longread-navigator` directory to `/wp-content/plugins/`, or install a prepared release ZIP.
+### Installable release ZIP
+
+Use the `c0dx-wp-longread-navigator.zip` asset attached to a GitHub Release when one is available. GitHub's automatically generated **Source code** archives are repository snapshots and contain the plugin inside a nested directory, so they are not intended to be uploaded directly through the WordPress plugin installer.
+
+### Manual installation from the repository
+
+1. Copy the `c0dx-wp-longread-navigator` directory to `/wp-content/plugins/`.
 2. Activate **c0dx: WP Longread Navigator**.
 3. Open **c0dx Longread Nav** in the main admin menu, or use **Settings** on the Plugins screen.
 4. Configure post types, source mode, display mode and appearance.
@@ -53,11 +76,17 @@ The plugin does **not** automatically collect every `h2/h3/h4` heading. Navigati
 
 If `id` is omitted, the plugin creates one automatically. Repeated generated slugs receive `-2`, `-3` and further suffixes.
 
+When the same manual `id` is used more than once, only the first navigation point is included. Later occurrences remain unchanged in the page markup and are listed in the post diagnostics.
+
 ## Shortcodes
+
+Navigation point:
 
 ```text
 [c0dx_wln_point id="geo-aeo-basics" title="What is GEO/AEO" level="1" tag="h2"]What is GEO/AEO and how it differs from SEO[/c0dx_wln_point]
 ```
+
+Manual panel output:
 
 ```text
 [c0dx_wln_nav]
@@ -67,6 +96,24 @@ If `id` is omitted, the plugin creates one automatically. Repeated generated slu
 
 - [English documentation](c0dx-wp-longread-navigator/docs/README-EN.md)
 - [Russian documentation](c0dx-wp-longread-navigator/docs/README-RU.md)
+- [Changelog](CHANGELOG.md)
+
+## Reporting issues and contributing
+
+Bug reports and focused improvement proposals are welcome through GitHub Issues after the repository becomes public. A useful report should include:
+
+- WordPress and PHP versions;
+- editor or page builder;
+- selected source and display modes;
+- a minimal markup or shortcode example;
+- the expected and actual behavior;
+- relevant browser-console or PHP log messages with secrets removed.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) before preparing a pull request.
+
+## Security
+
+Do not publish credentials, tokens, private URLs, customer data or complete production logs in issues. See [SECURITY.md](SECURITY.md) for the reporting policy.
 
 ## Repository layout
 
@@ -75,6 +122,9 @@ README.md
 README.ru.md
 LICENSE
 CHANGELOG.md
+CONTRIBUTING.md
+SECURITY.md
+.gitattributes
 .gitignore
 c0dx-wp-longread-navigator/
   c0dx-wp-longread-navigator.php
