@@ -1,6 +1,6 @@
 # c0dx: WP Longread Navigator
 
-Current version: **1.1.0**.
+Current version: **1.1.1**.
 
 **c0dx: WP Longread Navigator** is a WordPress plugin for controlled navigation in long articles, longreads, guides, case studies and commercial expert content.
 
@@ -243,11 +243,13 @@ The metabox shows diagnostics based on saved content:
 - found navigation points;
 - points without `id`;
 - auto-generated IDs;
-- duplicate IDs;
+- duplicate IDs, including the concrete repeated values;
 - empty titles;
 - long titles.
 
 If you have changed the editor content but have not saved the post yet, diagnostics may show the previous saved state.
+
+When the same manual `id` is assigned to multiple navigation points, only the first occurrence is kept in the navigation panel. Later points with that `id` are not renamed and are excluded from navigation. The concrete repeated values are listed in diagnostics. Automatically generated IDs still receive `-2`, `-3` and further suffixes.
 
 ## What the plugin does not do
 
@@ -329,14 +331,6 @@ Level classes:
 
 If you want full custom styling, disable plugin CSS in settings.
 
-## Accessibility
+## Security
 
-When active-section highlighting is enabled, the current navigation link receives `aria-current="location"`. The mobile toggle keeps its `aria-expanded` state synchronized.
-
-## Uninstall
-
-Deleting the plugin through the WordPress **Plugins** screen runs `uninstall.php`, which removes the global option and post metadata created by the plugin. Deactivation alone preserves all data.
-
-## Security and localization
-
-The plugin uses nonces for metabox saving and settings reset, checks capabilities, sanitizes settings and escapes output using standard WordPress functions. PHP, Gutenberg and TinyMCE strings are prepared for translation through the `c0dx-wp-longread-navigator` text domain.
+The plugin uses nonces for metabox saving and settings reset, checks capabilities, sanitizes settings and escapes output using standard WordPress functions.
