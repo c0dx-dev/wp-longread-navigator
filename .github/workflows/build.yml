@@ -49,6 +49,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: ${{ matrix.php }}
@@ -80,6 +81,25 @@ jobs:
           php -v | head -1
           wp core version
           wp db query 'SELECT VERSION() AS database_version'
-          wp plugin install "$GITHUB_WORKSPACE/build/c0dx-wp-longread-navigator.zip" --activate
+          candidate="$GITHUB_WORKSPACE/build/c0dx-wp-longread-navigator.zip"
+          if [[ "$WP_VERSION" == latest ]]; then
+            # Exercise file replacement without uninstalling the historical working base.
+            git -C "$GITHUB_WORKSPACE" archive --format=zip --output="$RUNNER_TEMP/baseline.zip" \
+              7751ab13cbd2dc35bb22a7289c5a7f996f08e8bb c0dx-wp-longread-navigator/
+            wp plugin install "$RUNNER_TEMP/baseline.zip" --activate
+            wp option update c0dx_wln_options '{"nav_title":"Saved before replacement"}' --format=json
+            saved_options=$(wp option get c0dx_wln_options --format=json)
+            post_id=$(wp post create --post_title='Replacement fixture' --post_status=publish --post_content='<h2 id="fixed" class="c0dx-wln-point">Fixed</h2>' --porcelain)
+            wp post meta update "$post_id" _c0dx_wln_state enabled
+            wp plugin install "$candidate" --force --activate
+            test "$(wp option get c0dx_wln_options --format=json)" = "$saved_options"
+            test "$(wp post meta get "$post_id" _c0dx_wln_state)" = enabled
+            test "$(wp post get "$post_id" --field=post_content)" = '<h2 id="fixed" class="c0dx-wln-point">Fixed</h2>'
+            wp post delete "$post_id" --force
+            wp option delete c0dx_wln_options
+            echo 'OK historical 1.1.1 replacement preserves settings, metadata and content'
+          else
+            wp plugin install "$candidate" --activate
+          fi
           wp plugin is-active c0dx-wp-longread-navigator
           wp eval-file "$GITHUB_WORKSPACE/tests/wp.php"

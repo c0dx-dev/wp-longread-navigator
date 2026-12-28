@@ -45,6 +45,21 @@ c0dx_wln_test_assert(is_int($id) && $id > 0, 'test post created');
 c0dx_wln_test_assert(!c0dx_wln_should_enable_for_post($id), 'manual default');
 update_post_meta($id, C0DX_WLN_META_STATE, 'enabled');
 c0dx_wln_test_assert(c0dx_wln_should_enable_for_post($id), 'post enabled');
+
+// Exercise the two extracted admin templates with an authorized editor.
+require_once ABSPATH . 'wp-admin/includes/admin.php';
+$admin = get_user_by('login', 'admin');
+c0dx_wln_test_assert($admin instanceof WP_User, 'test administrator exists');
+wp_set_current_user($admin->ID);
+ob_start();
+c0dx_wln_settings_page();
+$settings_html = ob_get_clean();
+c0dx_wln_test_assert(strpos($settings_html, 'c0dx_wln_options[nav_title]') !== false && strpos($settings_html, 'Smoke navigation') !== false, 'settings form renders saved value');
+ob_start();
+c0dx_wln_meta_box(get_post($id));
+$meta_html = ob_get_clean();
+c0dx_wln_test_assert(strpos($meta_html, 'c0dx_wln_meta_nonce') !== false && strpos($meta_html, '<code>first</code>') !== false, 'post settings and duplicate diagnosis render');
+
 wp_set_current_user(0);
 wp('p=' . $id);
 the_post();

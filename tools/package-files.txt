@@ -8,3 +8,12 @@ assets/js/frontend.js
 assets/js/tinymce-plugin.js
 docs/README-EN.md
 docs/README-RU.md
+includes/settings.php
+includes/context.php
+includes/points.php
+includes/frontend.php
+includes/editors.php
+includes/admin.php
+views/navigation.php
+views/settings.php
+views/post-settings.php
