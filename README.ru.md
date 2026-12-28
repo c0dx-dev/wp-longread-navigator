@@ -1,5 +1,7 @@
 # c0dx: WP Longread Navigator
 
+[English version](README.md)
+
 **c0dx: WP Longread Navigator** — компактный WordPress-плагин для управляемой навигации по длинным статьям, инструкциям, кейсам и другим объёмным материалам.
 
 Текущая версия плагина: **1.1.1**.
@@ -127,15 +129,20 @@ SECURITY.md
 .github/
   ISSUE_TEMPLATE/
   PULL_REQUEST_TEMPLATE.md
+  workflows/
 c0dx-wp-longread-navigator/
   c0dx-wp-longread-navigator.php
   uninstall.php
   readme.txt
+  includes/
+  views/
   assets/
   docs/
+tests/
+tools/
 ```
 
-Установочные ZIP-архивы публикуются как файлы GitHub Releases и не хранятся в дереве исходного кода.
+Сборка установочного ZIP из выбранного коммита: `bash tools/build.sh HEAD`. CI проверяет и собирает пакет; артефакты CI не являются опубликованными релизами. Установочные архивы не хранятся в дереве исходного кода.
 
 ## Лицензия
 

@@ -129,15 +129,20 @@ SECURITY.md
 .github/
   ISSUE_TEMPLATE/
   PULL_REQUEST_TEMPLATE.md
+  workflows/
 c0dx-wp-longread-navigator/
   c0dx-wp-longread-navigator.php
   uninstall.php
   readme.txt
+  includes/
+  views/
   assets/
   docs/
+tests/
+tools/
 ```
 
-Installable ZIP archives are release artifacts and are not stored in the source tree.
+Build an installable ZIP from the selected commit with `bash tools/build.sh HEAD`. CI checks and builds the package; CI artifacts are not published releases. Installable archives are not stored in the source tree.
 
 ## License
 
