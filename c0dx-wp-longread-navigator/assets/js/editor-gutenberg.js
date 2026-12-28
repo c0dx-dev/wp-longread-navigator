@@ -22,20 +22,6 @@
     return;
   }
 
-  function transliterate(text) {
-    var map = {
-      'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'h','ц':'c','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'
-    };
-    return String(text || '').replace(/[А-Яа-яЁё]/g, function (ch) {
-      return map[ch.toLowerCase()] || '';
-    });
-  }
-
-  function slugify(text) {
-    var slug = transliterate(text).toLowerCase().replace(/<[^>]*>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-    return slug || 'section';
-  }
-
   function addAttributes(settings, name) {
     if (name !== 'core/heading') {
       return settings;
@@ -57,14 +43,9 @@
 
       var attrs = props.attributes;
       var setAttributes = props.setAttributes;
-      var contentText = attrs.content || '';
 
       function enableChanged(value) {
-        var update = { c0dxWlnEnabled: value };
-        if (value && !attrs.anchor) {
-          update.anchor = slugify(contentText);
-        }
-        setAttributes(update);
+        setAttributes({ c0dxWlnEnabled: value });
       }
 
       var controls = [
@@ -81,8 +62,8 @@
           key: 'anchor',
           label: __('Anchor ID', 'c0dx-wp-longread-navigator'),
           value: attrs.anchor || '',
-          help: __('Latin letters, numbers and hyphens are recommended.', 'c0dx-wp-longread-navigator'),
-          onChange: function (value) { setAttributes({ anchor: slugify(value) }); }
+          help: __('Leave empty to generate an ID on the page. Latin letters, numbers and hyphens are recommended.', 'c0dx-wp-longread-navigator'),
+          onChange: function (value) { setAttributes({ anchor: value }); }
         }));
         controls.push(createElement(TextControl, {
           key: 'title',

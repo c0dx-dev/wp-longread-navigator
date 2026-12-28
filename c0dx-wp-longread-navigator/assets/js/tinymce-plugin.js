@@ -5,20 +5,6 @@
     return;
   }
 
-  function transliterate(text) {
-    var map = {
-      'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'h','ц':'c','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'
-    };
-    return String(text || '').replace(/[А-Яа-яЁё]/g, function (ch) {
-      return map[ch.toLowerCase()] || '';
-    });
-  }
-
-  function slugify(text) {
-    var slug = transliterate(text).toLowerCase().replace(/<[^>]*>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-    return slug || 'section';
-  }
-
   function hasClass(value, cls) {
     return (' ' + (value || '') + ' ').indexOf(' ' + cls + ' ') !== -1;
   }
@@ -43,7 +29,7 @@
         editor.windowManager.open({
           title: translate('dialogTitle', 'Longread navigation point'),
           body: [
-            { type: 'textbox', name: 'id', label: translate('anchorId', 'Anchor ID'), value: existingId || slugify(selectedText) },
+            { type: 'textbox', name: 'id', label: translate('anchorId', 'Anchor ID'), value: existingId },
             { type: 'textbox', name: 'title', label: translate('shortTitle', 'Short title'), value: existingTitle },
             { type: 'listbox', name: 'level', label: translate('level', 'Level'), value: existingLevel, values: [
               { text: '1', value: '1' },
@@ -56,7 +42,7 @@
           ],
           onsubmit: function (e) {
             var data = e.data || {};
-            var id = slugify(data.id || selectedText);
+            var id = data.id || '';
             var title = data.title || '';
             var level = data.level || '1';
             var tag = node && node.nodeName ? node.nodeName.toLowerCase() : '';
@@ -67,7 +53,11 @@
               if (!hasClass(cls, 'c0dx-wln-point')) {
                 node.setAttribute('class', (cls + ' c0dx-wln-point').trim());
               }
-              node.setAttribute('id', id);
+              if (id) {
+                node.setAttribute('id', id);
+              } else {
+                node.removeAttribute('id');
+              }
               if (title) {
                 node.setAttribute('data-nav-title', title);
               } else {
@@ -77,7 +67,10 @@
               editor.nodeChanged();
             } else {
               var html = editor.selection.getContent() || selectedText || translate('fallbackText', 'Navigation point');
-              var attrs = ' id="' + editor.dom.encode(id) + '" class="c0dx-wln-point"';
+              var attrs = ' class="c0dx-wln-point"';
+              if (id) {
+                attrs = ' id="' + editor.dom.encode(id) + '"' + attrs;
+              }
               if (title) {
                 attrs += ' data-nav-title="' + editor.dom.encode(title) + '"';
               }
