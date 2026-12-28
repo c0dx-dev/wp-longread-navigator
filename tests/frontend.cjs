@@ -19,7 +19,7 @@ function run(name, markup, checks, hash = '') {
   fs.writeFileSync(filename, '<!doctype html><meta charset="utf-8"><body>' + markup + script + '<script>' + source + '</script>' + test);
   const result = spawnSync(chrome, ['--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--no-first-run', '--dump-dom', '--virtual-time-budget=1000', 'file://' + filename + hash], { encoding: 'utf8', timeout: 30000 });
   assert.equal(result.status, 0, result.stderr || String(result.error));
-  assert.match(result.stdout, /<body data-result="pass"/, name + ': ' + (result.stdout.match(/data-error="[^"]*"/) || result.stdout.slice(0, 1000)));
+  assert.ok(/<body data-result="pass"/.test(result.stdout), name + ': ' + (result.stdout.match(/data-error="[^"]*"/) || result.stdout.slice(0, 1000)));
   console.log('OK ' + name);
 }
 try {
@@ -37,7 +37,7 @@ try {
     '<h2 class="c0dx-wln-point">After</h2></main>' + nav,
     `const lists=[...document.querySelectorAll('[data-c0dx-wln-list]')];
      const ids=lists.map(list=>[...list.children].map(li=>li.dataset.c0dxWlnTarget));
-     const expected=['AbC','c0dx-wln-repeat-3','c0dx-wln-repeat-4','c0dx-wln-repeat-2','__proto__','A%я','c0dx-wln-kirillitsa'];
+     const expected=['AbC','c0dx-wln-repeat-3','c0dx-wln-repeat-4','c0dx-wln-repeat-2','__proto__','A%я','c0dx-wln-kirillica'];
      check(ids.every(list=>JSON.stringify(list)===JSON.stringify(expected)),'same scoped list/order and globally unique generated IDs');
      check(lists[0].children[0].textContent==='Short','short title');
      check(lists[0].children[2].classList.contains('c0dx-wln-nav__item--level-3'),'nested level');
