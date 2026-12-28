@@ -61,17 +61,86 @@ $meta_html = ob_get_clean();
 c0dx_wln_test_assert(strpos($meta_html, 'c0dx_wln_meta_nonce') !== false && strpos($meta_html, '<code>first</code>') !== false, 'post settings and duplicate diagnosis render');
 
 wp_set_current_user(0);
+$foreign_id = wp_insert_post(array('post_title' => 'Private fixture', 'post_status' => 'private',
+    'post_content' => '<h2 class="c0dx-wln-point" id="foreign-secret">Foreign fixture</h2>'));
+$protected_id = wp_insert_post(array('post_title' => 'Protected fixture', 'post_status' => 'publish',
+    'post_password' => 'fixture-password', 'post_content' => $html . '[c0dx_wln_nav]'));
+$disabled_id = wp_insert_post(array('post_title' => 'Disabled fixture', 'post_status' => 'publish',
+    'post_content' => $html . '[c0dx_wln_nav]' . $shortcode));
+update_post_meta($protected_id, C0DX_WLN_META_STATE, 'enabled');
+update_post_meta($disabled_id, C0DX_WLN_META_STATE, 'disabled');
+
+wp('p=' . $disabled_id);
+the_post();
+c0dx_wln_maybe_enqueue_frontend();
+$disabled_content = apply_filters('the_content', get_post_field('post_content', $disabled_id));
+c0dx_wln_test_assert(strpos($disabled_content, 'data-c0dx-wln-nav') === false && do_shortcode('[c0dx_wln_nav]') === '', 'explicit disabled overrides manual shortcode');
+c0dx_wln_test_assert(strpos($disabled_content, 'id="first"') !== false && strpos($disabled_content, 'id="marked"') !== false, 'disabled navigation preserves manual anchors and point shortcode');
+c0dx_wln_test_assert(!wp_style_is('c0dx-wln-frontend', 'enqueued') && !wp_script_is('c0dx-wln-frontend', 'enqueued'), 'disabled publication does not enqueue panel assets');
+
+wp('p=' . $protected_id);
+the_post();
+c0dx_wln_maybe_enqueue_frontend();
+c0dx_wln_test_assert(c0dx_wln_current_publication() === null && do_shortcode('[c0dx_wln_nav]') === '', 'password protected publication without password cannot render panel');
+c0dx_wln_test_assert(!wp_style_is('c0dx-wln-frontend', 'enqueued') && !wp_script_is('c0dx-wln-frontend', 'enqueued'), 'protected publication does not enqueue panel assets');
+
 wp('p=' . $id);
 the_post();
+c0dx_wln_test_assert(c0dx_wln_current_publication()->ID === $id, 'queried publication context');
+c0dx_wln_test_assert(do_shortcode('[c0dx_wln_nav post_id="' . $foreign_id . '"]') === '', 'private foreign post rejected');
+c0dx_wln_test_assert(do_shortcode('[c0dx_wln_nav post_id="' . $protected_id . '"]') === '', 'password protected foreign post rejected');
+c0dx_wln_test_assert(!wp_style_is('c0dx-wln-frontend', 'enqueued') && !wp_script_is('c0dx-wln-frontend', 'enqueued'), 'foreign shortcode rejected before enqueue');
+$main_post = $GLOBALS['post'];
+$GLOBALS['post'] = get_post($foreign_id);
+c0dx_wln_test_assert(do_shortcode('[c0dx_wln_nav]') === '' && c0dx_wln_filter_content($html) === $html, 'secondary publication context rejected');
+$GLOBALS['post'] = $main_post;
+
+update_post_meta($id, C0DX_WLN_META_STATE, 'inherit');
+c0dx_wln_test_assert(!c0dx_wln_should_enable_for_post($id) && c0dx_wln_can_show_for_post(get_post($id), null, true), 'inherit manual default allows explicit manual output only');
+c0dx_wln_maybe_enqueue_frontend();
+c0dx_wln_test_assert(!wp_style_is('c0dx-wln-frontend', 'enqueued') && !wp_script_is('c0dx-wln-frontend', 'enqueued'), 'marked content alone does not enqueue in manual default');
+$manual = do_shortcode('[c0dx_wln_nav]');
+c0dx_wln_test_assert(strpos($manual, 'data-c0dx-wln-nav') !== false && strpos($manual, 'href="#first"') !== false, 'manual panel for inherited current publication');
+c0dx_wln_test_assert(do_shortcode('[c0dx_wln_nav post_id="' . $id . '"]') === $manual, 'explicit current post remains supported');
+c0dx_wln_test_assert(wp_style_is('c0dx-wln-frontend', 'enqueued') && wp_script_is('c0dx-wln-frontend', 'enqueued'), 'permitted manual output enqueues panel assets');
+
+$custom['default_state'] = 'auto';
+update_option(C0DX_WLN_OPTION, $custom);
+c0dx_wln_test_assert(c0dx_wln_should_enable_for_post($id), 'inherit automatic default');
+update_post_meta($id, C0DX_WLN_META_STATE, 'disabled');
+c0dx_wln_test_assert(!c0dx_wln_should_enable_for_post($id) && do_shortcode('[c0dx_wln_nav]') === '', 'disabled overrides automatic default and manual output');
+update_post_meta($id, C0DX_WLN_META_STATE, 'enabled');
+$custom['default_state'] = 'manual';
+update_option(C0DX_WLN_OPTION, $custom);
+c0dx_wln_test_assert(c0dx_wln_should_enable_for_post($id), 'explicit enabled overrides manual default');
+
+update_post_meta($id, C0DX_WLN_META_DISPLAY, 'after');
+update_post_meta($id, C0DX_WLN_META_MOBILE, 'floating');
+update_post_meta($id, C0DX_WLN_META_TITLE, 'Article navigation');
+$config = c0dx_wln_get_post_config($id);
+c0dx_wln_test_assert($config['desktop_display_resolved'] === 'after' && $config['mobile_display_resolved'] === 'floating' && $config['nav_title_resolved'] === 'Article navigation', 'individual display and title override global values');
+update_post_meta($id, C0DX_WLN_META_DISPLAY, 'inherit');
+update_post_meta($id, C0DX_WLN_META_MOBILE, 'inherit');
+delete_post_meta($id, C0DX_WLN_META_TITLE);
+$config = c0dx_wln_get_post_config($id);
+c0dx_wln_test_assert($config['desktop_display_resolved'] === $custom['desktop_display'] && $config['mobile_display_resolved'] === $custom['mobile_display'] && $config['nav_title_resolved'] === $custom['nav_title'], 'inherited display and title use global values');
+
 $panel = apply_filters('the_content', get_post_field('post_content', $id));
 c0dx_wln_test_assert(strpos($panel, 'data-c0dx-wln-nav') !== false && strpos($panel, 'Smoke navigation') !== false, 'content panel and saved title');
 c0dx_wln_test_assert(strpos($panel, 'href="#first"') !== false && strpos($panel, 'href="#c0dx-wln-next"') !== false, 'links to manual and generated anchors');
 c0dx_wln_test_assert(strpos($panel, 'href="#unmarked"') === false, 'unmarked heading excluded');
-$manual = do_shortcode('[c0dx_wln_nav]');
-c0dx_wln_test_assert(strpos($manual, 'data-c0dx-wln-nav') !== false && strpos($manual, 'href="#first"') !== false, 'manual panel for current publication');
-update_post_meta($id, C0DX_WLN_META_STATE, 'disabled');
-c0dx_wln_test_assert(!c0dx_wln_should_enable_for_post($id), 'disabled state');
+
+$custom['enabled_post_types'] = array('page');
+update_option(C0DX_WLN_OPTION, $custom);
+c0dx_wln_test_assert(!c0dx_wln_should_enable_for_post($id) && do_shortcode('[c0dx_wln_nav]') === '', 'unsupported type blocks automatic and manual navigation');
+$custom['enabled_post_types'] = $defaults['enabled_post_types'];
+update_option(C0DX_WLN_OPTION, $custom);
+wp(''); // Home/archive: no queried singular publication.
+c0dx_wln_test_assert(c0dx_wln_current_publication() === null && do_shortcode('[c0dx_wln_nav post_id="' . $id . '"]') === '', 'no foreign lookup from non-singular context');
+
 // Test saved data without exercising uninstall (which is deliberately destructive in 1.1.1).
 c0dx_wln_test_assert(c0dx_wln_get_options()['nav_title'] === 'Smoke navigation', 'settings persist');
-wp_delete_post($id, true);
+foreach (array($id, $foreign_id, $protected_id, $disabled_id) as $fixture_id) {
+    wp_delete_post($fixture_id, true);
+}
 delete_option(C0DX_WLN_OPTION);

@@ -5,20 +5,16 @@ if (!defined('ABSPATH')) {
 }
 
 function c0dx_wln_maybe_enqueue_frontend() {
-    if (!is_singular()) {
+    $publication = c0dx_wln_current_publication();
+    if (!$publication) {
         return;
     }
-    $post_id = get_queried_object_id();
     $options = c0dx_wln_get_options();
-    $post = get_post($post_id);
-    if (!$post) {
+    $manual = has_shortcode($publication->post_content, 'c0dx_wln_nav');
+    if (!c0dx_wln_can_show_for_post($publication, $options, $manual)) {
         return;
     }
-    $has_marker = strpos($post->post_content, 'c0dx-wln-point') !== false || has_shortcode($post->post_content, 'c0dx_wln_nav') || has_shortcode($post->post_content, 'c0dx_wln_point');
-    if (!c0dx_wln_should_enable_for_post($post_id, $options) && !$has_marker) {
-        return;
-    }
-    c0dx_wln_enqueue_frontend_assets(c0dx_wln_get_post_config($post_id));
+    c0dx_wln_enqueue_frontend_assets(c0dx_wln_get_post_config($publication->ID));
 }
 
 function c0dx_wln_enqueue_frontend_assets($config = null) {
@@ -76,14 +72,10 @@ function c0dx_wln_inline_css($config) {
 }
 
 function c0dx_wln_filter_content($content) {
-    if (is_admin() || !is_singular() || !in_the_loop() || !is_main_query() || is_feed() || c0dx_wln_is_rest_request()) {
-        return $content;
-    }
+    $publication = c0dx_wln_current_publication();
     global $post;
-    if (!$post instanceof WP_Post) {
-        return $content;
-    }
-    if (!c0dx_wln_should_enable_for_post($post->ID)) {
+    if (!$publication || !in_the_loop() || !$post instanceof WP_Post || $post->ID !== $publication->ID
+        || !c0dx_wln_can_show_for_post($publication)) {
         return $content;
     }
 
@@ -147,20 +139,22 @@ function c0dx_wln_insert_after_first_paragraph($content, $insert) {
 
 function c0dx_wln_nav_shortcode($atts) {
     $atts = shortcode_atts(array(
-        'post_id' => get_the_ID(),
+        'post_id' => '',
         'title' => '',
         'mode' => 'manual',
         'context' => 'desktop',
     ), $atts, 'c0dx_wln_nav');
 
-    $post_id = absint($atts['post_id']);
-    $post = get_post($post_id);
-    if (!$post) {
+    $publication = c0dx_wln_current_publication();
+    global $post;
+    if (!$publication || ($post instanceof WP_Post && $post->ID !== $publication->ID)
+        || ($atts['post_id'] !== '' && (string) $publication->ID !== (string) $atts['post_id'])
+        || !c0dx_wln_can_show_for_post($publication, null, true)) {
         return '';
     }
-    $config = c0dx_wln_get_post_config($post_id);
+    $config = c0dx_wln_get_post_config($publication->ID);
     c0dx_wln_enqueue_frontend_assets($config);
-    $prepared_content = c0dx_wln_inject_point_shortcode_ids($post->post_content);
+    $prepared_content = c0dx_wln_inject_point_shortcode_ids($publication->post_content);
     $result = c0dx_wln_extract_points($prepared_content, $config, false);
     $title = sanitize_text_field($atts['title']);
     if ($title === '') {

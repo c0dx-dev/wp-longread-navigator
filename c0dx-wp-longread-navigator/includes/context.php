@@ -8,23 +8,32 @@ function c0dx_wln_is_rest_request() {
     return (defined('REST_REQUEST') && REST_REQUEST) || (function_exists('wp_is_json_request') && wp_is_json_request());
 }
 
-function c0dx_wln_should_enable_for_post($post_id, $options = null) {
+/**
+ * The queried publication, never an ID supplied by a shortcode.
+ * The main content filter and shortcode additionally check their rendering context.
+ */
+function c0dx_wln_current_publication() {
+    if (is_admin() || !is_singular() || !is_main_query() || is_feed() || c0dx_wln_is_rest_request()) {
+        return null;
+    }
+    $publication = get_queried_object();
+    return $publication instanceof WP_Post && !post_password_required($publication) ? $publication : null;
+}
+
+function c0dx_wln_can_show_for_post($post, $options = null, $manual = false) {
     $options = $options ?: c0dx_wln_get_options();
-    $post = get_post($post_id);
-    if (!$post) {
+    if (!$post instanceof WP_Post || !in_array($post->post_type, $options['enabled_post_types'], true)) {
         return false;
     }
-    if (!in_array($post->post_type, $options['enabled_post_types'], true)) {
-        return false;
-    }
-    $state = get_post_meta($post_id, C0DX_WLN_META_STATE, true);
-    if ($state === 'enabled') {
-        return true;
-    }
+    $state = get_post_meta($post->ID, C0DX_WLN_META_STATE, true);
     if ($state === 'disabled') {
         return false;
     }
-    return $options['default_state'] === 'auto';
+    return $state === 'enabled' || $manual || $options['default_state'] === 'auto';
+}
+
+function c0dx_wln_should_enable_for_post($post_id, $options = null) {
+    return c0dx_wln_can_show_for_post(get_post($post_id), $options);
 }
 
 function c0dx_wln_get_post_config($post_id) {
