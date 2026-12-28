@@ -1,0 +1,85 @@
+name: Test and package
+
+on:
+  push:
+    branches: [main, 'feature/**', 'fix/**']
+    paths:
+      - 'c0dx-wp-longread-navigator/**'
+      - 'tools/**'
+      - 'tests/**'
+      - '.github/workflows/build.yml'
+      - 'LICENSE'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build exact commit and check JavaScript syntax
+        run: |
+          bash tools/build.sh "$GITHUB_SHA"
+          for file in c0dx-wp-longread-navigator/assets/js/*.js; do node --check "$file"; done
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: c0dx-wp-longread-navigator
+          path: build/c0dx-wp-longread-navigator.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  wordpress:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - wp: '6.0'
+            php: '7.4'
+          - wp: 'latest'
+            php: '8.4'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mysqli, mbstring, curl, dom, zip
+          tools: wp-cli
+          coverage: none
+      - name: Rebuild package and lint PHP
+        run: |
+          set -euo pipefail
+          bash tools/build.sh "$GITHUB_SHA"
+          unzip -q build/c0dx-wp-longread-navigator.zip -d "$RUNNER_TEMP/package"
+          find "$RUNNER_TEMP/package" tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Install ZIP and exercise WordPress integration
+        env:
+          WP_VERSION: ${{ matrix.wp }}
+        run: |
+          set -euo pipefail
+          sudo systemctl start mysql
+          mysql -uroot -proot -e 'CREATE DATABASE wln_test;'
+          mkdir -p "$RUNNER_TEMP/wp"
+          cd "$RUNNER_TEMP/wp"
+          if [[ "$WP_VERSION" == latest ]]; then
+            wp core download --quiet
+          else
+            wp core download --version="$WP_VERSION" --quiet
+          fi
+          wp config create --dbname=wln_test --dbuser=root --dbpass=root
+          wp core install --url=http://localhost --title=Test --admin_user=admin --admin_email=admin@example.org --skip-email --admin_password="$(openssl rand -hex 18)"
+          php -v | head -1
+          wp core version
+          wp db query 'SELECT VERSION() AS database_version'
+          wp plugin install "$GITHUB_WORKSPACE/build/c0dx-wp-longread-navigator.zip" --activate
+          wp plugin is-active c0dx-wp-longread-navigator
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp.php"

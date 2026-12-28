@@ -1,0 +1,10 @@
+c0dx-wp-longread-navigator.php
+uninstall.php
+readme.txt
+assets/css/admin.css
+assets/css/frontend.css
+assets/js/editor-gutenberg.js
+assets/js/frontend.js
+assets/js/tinymce-plugin.js
+docs/README-EN.md
+docs/README-RU.md
