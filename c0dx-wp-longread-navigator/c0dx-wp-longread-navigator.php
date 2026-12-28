@@ -44,7 +44,6 @@ function c0dx_wln_bootstrap() {
     add_action('admin_post_c0dx_wln_reset', 'c0dx_wln_reset_settings');
     add_action('add_meta_boxes', 'c0dx_wln_add_meta_boxes');
     add_action('save_post', 'c0dx_wln_save_meta_box', 10, 2);
-    add_action('wp_enqueue_scripts', 'c0dx_wln_maybe_enqueue_frontend');
     add_action('enqueue_block_editor_assets', 'c0dx_wln_enqueue_block_editor_assets');
     add_filter('the_content', 'c0dx_wln_filter_content', 20);
     add_shortcode('c0dx_wln_nav', 'c0dx_wln_nav_shortcode');
@@ -52,7 +51,7 @@ function c0dx_wln_bootstrap() {
 
     if (is_admin()) {
         add_action('admin_enqueue_scripts', 'c0dx_wln_admin_assets');
-        add_action('admin_init', 'c0dx_wln_tinymce_hooks');
+        add_action('current_screen', 'c0dx_wln_tinymce_hooks');
     }
 }
 add_action('plugins_loaded', 'c0dx_wln_bootstrap');

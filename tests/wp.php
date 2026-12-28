@@ -76,7 +76,6 @@ update_post_meta($disabled_id, C0DX_WLN_META_STATE, 'disabled');
 
 wp('p=' . $disabled_id);
 the_post();
-c0dx_wln_maybe_enqueue_frontend();
 $disabled_content = apply_filters('the_content', get_post_field('post_content', $disabled_id));
 c0dx_wln_test_assert(strpos($disabled_content, 'data-c0dx-wln-nav') === false && strpos($disabled_content, 'data-c0dx-wln-boundary') === false && do_shortcode('[c0dx_wln_nav]') === '', 'explicit disabled overrides manual shortcode');
 c0dx_wln_test_assert(strpos($disabled_content, 'id="first"') !== false && strpos($disabled_content, 'id="marked"') !== false, 'disabled navigation preserves manual anchors and point shortcode');
@@ -84,7 +83,6 @@ c0dx_wln_test_assert(!wp_style_is('c0dx-wln-frontend', 'enqueued') && !wp_script
 
 wp('p=' . $protected_id);
 the_post();
-c0dx_wln_maybe_enqueue_frontend();
 c0dx_wln_test_assert(c0dx_wln_current_publication() === null && do_shortcode('[c0dx_wln_nav]') === '', 'password protected publication without password cannot render panel');
 c0dx_wln_test_assert(!wp_style_is('c0dx-wln-frontend', 'enqueued') && !wp_script_is('c0dx-wln-frontend', 'enqueued'), 'protected publication does not enqueue panel assets');
 
@@ -101,9 +99,9 @@ $GLOBALS['post'] = $main_post;
 
 update_post_meta($id, C0DX_WLN_META_STATE, 'inherit');
 c0dx_wln_test_assert(!c0dx_wln_should_enable_for_post($id) && c0dx_wln_can_show_for_post(get_post($id), null, true), 'inherit manual default allows explicit manual output only');
-c0dx_wln_maybe_enqueue_frontend();
 c0dx_wln_test_assert(!wp_style_is('c0dx-wln-frontend', 'enqueued') && !wp_script_is('c0dx-wln-frontend', 'enqueued'), 'marked content alone does not enqueue in manual default');
 $manual = do_shortcode('[c0dx_wln_nav]');
+c0dx_wln_test_assert(!wp_style_is('c0dx-wln-frontend', 'enqueued') && !wp_script_is('c0dx-wln-frontend', 'enqueued'), 'manual panel waits for rendered content');
 c0dx_wln_test_assert(strpos($manual, 'data-c0dx-wln-nav') !== false && strpos($manual, 'style="display:none"') !== false && strpos($manual, '<li') === false, 'manual panel is hidden and empty until JS');
 $manual_content = apply_filters('the_content', get_post_field('post_content', $id));
 c0dx_wln_test_assert(substr_count($manual_content, 'data-c0dx-wln-boundary=') === 2 && strpos($manual_content, 'data-c0dx-wln-nav') === false, 'manual-only content gets boundaries without automatic panel');

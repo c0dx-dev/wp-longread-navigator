@@ -4,17 +4,17 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-function c0dx_wln_maybe_enqueue_frontend() {
-    $publication = c0dx_wln_current_publication();
-    if (!$publication) {
-        return;
+/**
+ * A panel and a possible point in the rendered main content are both required.
+ * Either can arrive first (e.g. a manually placed shortcode before/after the article).
+ * No content is parsed here: JS remains the sole authority on actual DOM points.
+ */
+function c0dx_wln_note_frontend_render($post_id, $part) {
+    static $rendered = array();
+    $rendered[$post_id][$part] = true;
+    if (!empty($rendered[$post_id]['content']) && !empty($rendered[$post_id]['panel'])) {
+        c0dx_wln_enqueue_frontend_assets(c0dx_wln_get_post_config($post_id));
     }
-    $options = c0dx_wln_get_options();
-    $manual = has_shortcode($publication->post_content, 'c0dx_wln_nav');
-    if (!c0dx_wln_can_show_for_post($publication, $options, $manual)) {
-        return;
-    }
-    c0dx_wln_enqueue_frontend_assets(c0dx_wln_get_post_config($publication->ID));
 }
 
 function c0dx_wln_enqueue_frontend_assets($config = null) {
@@ -77,6 +77,13 @@ function c0dx_wln_filter_content($content) {
         return $content;
     }
 
+    // A conservative cheap candidate test on filtered content, not a second point collector.
+    // In ordinary unmarked publications neither boundaries nor frontend assets are needed.
+    if (strpos($content, 'c0dx-wln-point') === false) {
+        return $content;
+    }
+    c0dx_wln_note_frontend_render($publication->ID, 'content');
+
     // Inert boundaries avoid a layout wrapper and permit manual output outside the article.
     // No full-document fallback: if the boundaries are absent or ambiguous, JS hides the panel.
     $start = '<template data-c0dx-wln-boundary="start"></template>';
@@ -106,7 +113,7 @@ function c0dx_wln_filter_content($content) {
     if ($desktop === '' && $mobile === '') {
         return $start . $content . $end;
     }
-    c0dx_wln_enqueue_frontend_assets($config);
+    c0dx_wln_note_frontend_render($publication->ID, 'panel');
     if ($desktop_display === 'after') {
         return $start . $content . $end . $desktop . $mobile;
     }
@@ -140,7 +147,7 @@ function c0dx_wln_nav_shortcode($atts) {
         return '';
     }
     $config = c0dx_wln_get_post_config($publication->ID);
-    c0dx_wln_enqueue_frontend_assets($config);
+    c0dx_wln_note_frontend_render($publication->ID, 'panel');
     $title = sanitize_text_field($atts['title']);
     if ($title === '') {
         $title = $config['nav_title_resolved'];

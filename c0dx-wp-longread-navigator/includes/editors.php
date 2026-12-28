@@ -35,8 +35,12 @@ function c0dx_wln_enqueue_block_editor_assets() {
     }
 }
 
-function c0dx_wln_tinymce_hooks() {
-    if (!current_user_can('edit_posts') && !current_user_can('edit_pages')) {
+function c0dx_wln_tinymce_hooks($screen) {
+    if (!c0dx_wln_is_supported_editor_screen($screen)) {
+        return;
+    }
+    $post_type = get_post_type_object($screen->post_type);
+    if (!$post_type || !current_user_can($post_type->cap->edit_posts)) {
         return;
     }
     if (get_user_option('rich_editing') !== 'true') {

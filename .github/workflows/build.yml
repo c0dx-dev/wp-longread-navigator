@@ -105,3 +105,6 @@ jobs:
           fi
           wp plugin is-active c0dx-wp-longread-navigator
           wp eval-file "$GITHUB_WORKSPACE/tests/wp.php"
+          for mode in auto manual-before manual-after css-off; do
+            wp eval-file "$GITHUB_WORKSPACE/tests/resources.php" "$mode"
+          done
