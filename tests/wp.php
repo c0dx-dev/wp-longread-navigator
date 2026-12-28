@@ -135,7 +135,8 @@ update_option(C0DX_WLN_OPTION, $custom);
 c0dx_wln_test_assert(!c0dx_wln_should_enable_for_post($id) && do_shortcode('[c0dx_wln_nav]') === '', 'unsupported type blocks automatic and manual navigation');
 $custom['enabled_post_types'] = $defaults['enabled_post_types'];
 update_option(C0DX_WLN_OPTION, $custom);
-wp(''); // Home/archive: no queried singular publication.
+wp(array('year' => (int) gmdate('Y'))); // Explicit archive query replaces previous WP::extra_query_vars.
+c0dx_wln_test_assert(is_year() && !is_singular(), 'archive request fixture');
 c0dx_wln_test_assert(c0dx_wln_current_publication() === null && do_shortcode('[c0dx_wln_nav post_id="' . $id . '"]') === '', 'no foreign lookup from non-singular context');
 
 // Test saved data without exercising uninstall (which is deliberately destructive in 1.1.1).
