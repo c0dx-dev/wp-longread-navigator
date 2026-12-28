@@ -24,7 +24,9 @@
 
   function getOffset() {
     var mobile = window.matchMedia && window.matchMedia('(max-width: 991px)').matches;
-    var offset = mobile ? parseInt(cfg.mobileScrollOffset || 80, 10) : parseInt(cfg.scrollOffset || 120, 10);
+    var value = mobile ? cfg.mobileScrollOffset : cfg.scrollOffset;
+    var offset = value == null ? NaN : Number(value);
+    if (!Number.isFinite(offset)) { offset = mobile ? 80 : 120; }
     if (cfg.includeAdminBar) {
       var bar = document.getElementById('wpadminbar');
       if (bar) {
@@ -47,8 +49,23 @@
   }
 
   function collectPoints() {
-    var nodes = Array.prototype.slice.call(document.querySelectorAll('.' + pointClass));
-    var used = {};
+    var starts = document.querySelectorAll('template[data-c0dx-wln-boundary="start"]');
+    var ends = document.querySelectorAll('template[data-c0dx-wln-boundary="end"]');
+    if (starts.length !== 1 || ends.length !== 1) {
+      return;
+    }
+    var start = starts[0];
+    var end = ends[0];
+    if (start.parentNode !== end.parentNode || !(start.compareDocumentPosition(end) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+      return;
+    }
+
+    var nodes = Array.prototype.slice.call(start.parentNode.querySelectorAll('.' + pointClass)).filter(function (node) {
+      return (start.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING)
+        && (node.compareDocumentPosition(end) & Node.DOCUMENT_POSITION_FOLLOWING)
+        && !node.contains(end);
+    });
+    var used = Object.create(null);
     points = nodes.reduce(function (result, node, index) {
       var title = textContent(node) || ((cfg.sectionLabel || 'Section') + ' ' + (index + 1));
       if (!node.id) {
@@ -60,19 +77,37 @@
           suffix += 1;
         }
         node.id = id;
-      } else if (used[node.id]) {
+      } else if (used[node.id] || document.getElementById(node.id) !== node) {
+        // Never rename explicit IDs or link to a different element with the same ID.
         return result;
       }
 
       used[node.id] = true;
+      var level = parseInt(node.getAttribute('data-nav-level'), 10) || 1;
       result.push({
         id: node.id,
         title: title,
-        level: cfg.enableLevels ? Math.max(1, Math.min(6, parseInt(node.getAttribute('data-nav-level') || '1', 10))) : 1,
+        level: cfg.enableLevels ? Math.max(1, Math.min(6, level)) : 1,
         node: node
       });
       return result;
     }, []);
+  }
+
+  function pointById(id) {
+    return points.find(function (point) { return point.id === id; });
+  }
+
+  function hashFor(id) {
+    return '#' + encodeURIComponent(id);
+  }
+
+  function readHash(hash) {
+    try {
+      return decodeURIComponent(hash.slice(1));
+    } catch (e) {
+      return '';
+    }
   }
 
   function buildList(nav) {
@@ -88,7 +123,7 @@
 
       var a = document.createElement('a');
       a.className = 'c0dx-wln-nav__link';
-      a.href = '#' + point.id;
+      a.href = hashFor(point.id);
       a.title = point.title;
       a.textContent = truncate(point.title);
 
@@ -110,18 +145,18 @@
   }
 
   function scrollToTarget(id, pushHash) {
-    var target = document.getElementById(id);
-    if (!target) {
+    var point = pointById(id);
+    if (!point) {
       return;
     }
-    var top = target.getBoundingClientRect().top + window.pageYOffset - getOffset();
+    var top = point.node.getBoundingClientRect().top + window.pageYOffset - getOffset();
     try {
-      window.scrollTo({ top: top, behavior: cfg.smoothScroll ? 'smooth' : 'auto' });
+      window.scrollTo({ top: top, behavior: cfg.smoothScroll && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'smooth' : 'auto' });
     } catch (e) {
       window.scrollTo(0, top);
     }
     if (pushHash && window.history && window.history.pushState) {
-      window.history.pushState(null, '', '#' + id);
+      window.history.pushState(null, '', hashFor(id));
     }
   }
 
@@ -130,7 +165,7 @@
       var toggle = event.target.closest ? event.target.closest('.c0dx-wln-nav__toggle') : null;
       if (toggle) {
         var nav = toggle.closest('[data-c0dx-wln-nav]');
-        if (nav) {
+        if (navs.indexOf(nav) !== -1) {
           var open = !nav.classList.contains('is-open');
           nav.classList.toggle('is-open', open);
           toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -139,11 +174,11 @@
       }
 
       var link = event.target.closest ? event.target.closest('.c0dx-wln-nav__link') : null;
-      if (!link || !link.hash) {
+      if (!link || !link.hash || navs.indexOf(link.closest('[data-c0dx-wln-nav]')) === -1) {
         return;
       }
-      var id = decodeURIComponent(link.hash.slice(1));
-      if (!document.getElementById(id)) {
+      var id = readHash(link.hash);
+      if (!pointById(id)) {
         return;
       }
       event.preventDefault();
@@ -176,7 +211,7 @@
     });
   }
 
-  function setActive(id) {
+  function setActive(id, preserveHash) {
     if (!id || id === lastActiveId) {
       return;
     }
@@ -195,12 +230,12 @@
         }
       });
     });
-    if (cfg.updateHashScroll && window.history && window.history.replaceState) {
-      window.history.replaceState(null, '', '#' + id);
+    if (!preserveHash && cfg.updateHashScroll && window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', hashFor(id));
     }
   }
 
-  function updateActiveByScroll() {
+  function updateActiveByScroll(preserveHash) {
     ticking = false;
     if (!cfg.highlightActive || !points.length) {
       return;
@@ -213,7 +248,7 @@
       }
     });
     if (current) {
-      setActive(current.id);
+      setActive(current.id, preserveHash === true);
     }
   }
 
@@ -228,21 +263,23 @@
     if (!window.location.hash) {
       return;
     }
-    var id = decodeURIComponent(window.location.hash.slice(1));
-    if (!document.getElementById(id)) {
+    var id = readHash(window.location.hash);
+    if (!pointById(id)) {
       return;
     }
     window.setTimeout(function () {
       scrollToTarget(id, false);
-      setActive(id);
+      setActive(id, true);
     }, 80);
   }
 
   function init() {
+    if (!document.querySelector('[data-c0dx-wln-nav]')) { return; }
     collectPoints();
     populateNavs();
+    if (!navs.length || !points.length) { return; }
     bindNavs();
-    updateActiveByScroll();
+    updateActiveByScroll(true);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     fixInitialHash();

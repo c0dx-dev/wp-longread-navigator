@@ -8,7 +8,6 @@ function c0dx_wln_defaults() {
     return array(
         'enabled_post_types' => array('post', 'page'),
         'default_state' => 'manual',
-        'source_mode' => 'auto',
         'desktop_display' => 'before',
         'mobile_display' => 'dropdown',
         'nav_title' => __('Content', 'c0dx-wp-longread-navigator'),
@@ -34,7 +33,6 @@ function c0dx_wln_defaults() {
         'max_title_length' => 70,
         'truncate_items' => 1,
         'load_css' => 1,
-        'load_js' => 1,
     );
 }
 
@@ -43,6 +41,8 @@ function c0dx_wln_get_options() {
     if (!is_array($saved)) {
         $saved = array();
     }
+    // Legacy source and JS switches are ignored, not migrated destructively.
+    unset($saved['source_mode'], $saved['load_js']);
     return array_merge(c0dx_wln_defaults(), $saved);
 }
 
@@ -52,10 +52,6 @@ function c0dx_wln_allowed_displays() {
 
 function c0dx_wln_allowed_mobile() {
     return array('inherit', 'dropdown', 'floating', 'disabled');
-}
-
-function c0dx_wln_allowed_sources() {
-    return array('inherit', 'auto', 'php', 'js');
 }
 
 function c0dx_wln_sanitize_bool($value) {
@@ -93,12 +89,11 @@ function c0dx_wln_sanitize_options($input) {
     $out['enabled_post_types'] = $enabled_post_types;
 
     $out['default_state'] = c0dx_wln_sanitize_select($input['default_state'] ?? $defaults['default_state'], array('manual', 'auto'), $defaults['default_state']);
-    $out['source_mode'] = c0dx_wln_sanitize_select($input['source_mode'] ?? $defaults['source_mode'], array('auto', 'php', 'js'), $defaults['source_mode']);
     $out['desktop_display'] = c0dx_wln_sanitize_select($input['desktop_display'] ?? $defaults['desktop_display'], array('before', 'inside', 'after', 'fixed_left', 'fixed_right', 'manual', 'disabled'), $defaults['desktop_display']);
     $out['mobile_display'] = c0dx_wln_sanitize_select($input['mobile_display'] ?? $defaults['mobile_display'], array('dropdown', 'floating', 'disabled'), $defaults['mobile_display']);
     $out['nav_title'] = sanitize_text_field($input['nav_title'] ?? $defaults['nav_title']);
 
-    foreach (array('enable_levels', 'smooth_scroll', 'highlight_active', 'update_hash_click', 'update_hash_scroll', 'close_mobile_click', 'include_admin_bar', 'truncate_items', 'load_css', 'load_js') as $key) {
+    foreach (array('enable_levels', 'smooth_scroll', 'highlight_active', 'update_hash_click', 'update_hash_scroll', 'close_mobile_click', 'include_admin_bar', 'truncate_items', 'load_css') as $key) {
         $out[$key] = c0dx_wln_sanitize_bool($input[$key] ?? 0);
     }
 

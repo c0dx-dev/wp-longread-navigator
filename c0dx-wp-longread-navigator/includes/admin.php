@@ -112,10 +112,9 @@ function c0dx_wln_meta_box($post) {
     $state = get_post_meta($post->ID, C0DX_WLN_META_STATE, true) ?: 'inherit';
     $display = get_post_meta($post->ID, C0DX_WLN_META_DISPLAY, true) ?: 'inherit';
     $mobile = get_post_meta($post->ID, C0DX_WLN_META_MOBILE, true) ?: 'inherit';
-    $source = get_post_meta($post->ID, C0DX_WLN_META_SOURCE, true) ?: 'inherit';
     $title = get_post_meta($post->ID, C0DX_WLN_META_TITLE, true);
     $options = c0dx_wln_get_options();
-    $diagnostics = c0dx_wln_extract_points($post->post_content, $options, false);
+    $diagnostics = c0dx_wln_diagnose_points($post->post_content, $options);
     require C0DX_WLN_DIR . 'views/post-settings.php';
 }
 
@@ -133,13 +132,11 @@ function c0dx_wln_save_meta_box($post_id, $post) {
     $state = c0dx_wln_sanitize_select($_POST['c0dx_wln_state'] ?? 'inherit', array('inherit', 'enabled', 'disabled'), 'inherit');
     $display = c0dx_wln_sanitize_select($_POST['c0dx_wln_display'] ?? 'inherit', c0dx_wln_allowed_displays(), 'inherit');
     $mobile = c0dx_wln_sanitize_select($_POST['c0dx_wln_mobile'] ?? 'inherit', c0dx_wln_allowed_mobile(), 'inherit');
-    $source = c0dx_wln_sanitize_select($_POST['c0dx_wln_source'] ?? 'inherit', c0dx_wln_allowed_sources(), 'inherit');
     $title = sanitize_text_field(wp_unslash($_POST['c0dx_wln_title'] ?? ''));
 
     update_post_meta($post_id, C0DX_WLN_META_STATE, $state);
     update_post_meta($post_id, C0DX_WLN_META_DISPLAY, $display);
     update_post_meta($post_id, C0DX_WLN_META_MOBILE, $mobile);
-    update_post_meta($post_id, C0DX_WLN_META_SOURCE, $source);
     if ($title !== '') {
         update_post_meta($post_id, C0DX_WLN_META_TITLE, $title);
     } else {

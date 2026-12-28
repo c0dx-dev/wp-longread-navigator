@@ -24,23 +24,27 @@ $html = '<h2 id="first" class="c0dx-wln-point" data-nav-title="Short">Long title
     . '<h3 class="c0dx-wln-point" id="first">Duplicate</h3>'
     . '<h2 class="c0dx-wln-point">Next</h2>'
     . '<h2>Unmarked</h2>';
-$result = c0dx_wln_extract_points($html, $defaults);
+$result = c0dx_wln_diagnose_points($html, $defaults);
 c0dx_wln_test_assert(count($result['points']) === 2, 'only marked points and first duplicate');
 c0dx_wln_test_assert($result['points'][0]['title'] === 'Short' && $result['points'][0]['id'] === 'first', 'manual anchor and short label');
 c0dx_wln_test_assert($result['diagnostics']['duplicate_ids'] === array('first'), 'duplicate ID diagnosis');
-c0dx_wln_test_assert(strpos($result['content'], 'id="c0dx-wln-next"') !== false, 'missing ID generated');
+c0dx_wln_test_assert($result['diagnostics']['missing_id'] === 1 && $result['diagnostics']['generated_id'] === 1, 'missing ID estimated by saved-content diagnostics');
 
 $shortcode = '[c0dx_wln_point id="marked" title="Caption" tag="h3"]Section[/c0dx_wln_point]';
 $point = do_shortcode($shortcode);
 c0dx_wln_test_assert(strpos($point, '<h3 id="marked" class="c0dx-wln-point"') !== false && strpos($point, 'data-nav-title="Caption"') !== false, 'point shortcode renders the marker');
+c0dx_wln_test_assert(strpos(do_shortcode('[c0dx_wln_point id="AbC-%" level="3"]Text[/c0dx_wln_point]'), 'id="AbC-%"') !== false && strpos(do_shortcode('[c0dx_wln_point level="3"]Text[/c0dx_wln_point]'), 'data-nav-level="3"') !== false, 'shortcode preserves exact manual ID and level');
 $pair = '[c0dx_wln_point]Repeat[/c0dx_wln_point][c0dx_wln_point]Repeat[/c0dx_wln_point]';
-$expanded = do_shortcode(c0dx_wln_prepare_point_shortcodes($pair));
-c0dx_wln_test_assert(strpos($expanded, 'id="c0dx-wln-repeat"') !== false && strpos($expanded, 'id="c0dx-wln-repeat-2"') !== false, 'repeated generated shortcode anchors');
+$expanded = do_shortcode($pair);
+c0dx_wln_test_assert(substr_count($expanded, 'class="c0dx-wln-point"') === 2 && strpos($expanded, ' id=') === false, 'shortcode leaves generated IDs to JS');
 
 $custom = $defaults;
 $custom['nav_title'] = 'Smoke navigation';
+$custom['source_mode'] = 'php'; // Legacy switches no longer control rendering.
+$custom['load_js'] = 0;
 update_option(C0DX_WLN_OPTION, $custom);
 $id = wp_insert_post(array('post_title' => 'Navigator smoke', 'post_status' => 'publish', 'post_content' => '<p>Intro</p>' . $html));
+c0dx_wln_test_assert(!array_key_exists('source_mode', c0dx_wln_get_options()) && !array_key_exists('load_js', c0dx_wln_get_options()), 'legacy source and JS switches ignored');
 c0dx_wln_test_assert(is_int($id) && $id > 0, 'test post created');
 c0dx_wln_test_assert(!c0dx_wln_should_enable_for_post($id), 'manual default');
 update_post_meta($id, C0DX_WLN_META_STATE, 'enabled');
@@ -54,7 +58,7 @@ wp_set_current_user($admin->ID);
 ob_start();
 c0dx_wln_settings_page();
 $settings_html = ob_get_clean();
-c0dx_wln_test_assert(strpos($settings_html, 'c0dx_wln_options[nav_title]') !== false && strpos($settings_html, 'Smoke navigation') !== false, 'settings form renders saved value');
+c0dx_wln_test_assert(strpos($settings_html, 'c0dx_wln_options[nav_title]') !== false && strpos($settings_html, 'Smoke navigation') !== false && strpos($settings_html, '[source_mode]') === false && strpos($settings_html, '[load_js]') === false, 'settings remove obsolete controls and render saved value');
 ob_start();
 c0dx_wln_meta_box(get_post($id));
 $meta_html = ob_get_clean();
@@ -74,7 +78,7 @@ wp('p=' . $disabled_id);
 the_post();
 c0dx_wln_maybe_enqueue_frontend();
 $disabled_content = apply_filters('the_content', get_post_field('post_content', $disabled_id));
-c0dx_wln_test_assert(strpos($disabled_content, 'data-c0dx-wln-nav') === false && do_shortcode('[c0dx_wln_nav]') === '', 'explicit disabled overrides manual shortcode');
+c0dx_wln_test_assert(strpos($disabled_content, 'data-c0dx-wln-nav') === false && strpos($disabled_content, 'data-c0dx-wln-boundary') === false && do_shortcode('[c0dx_wln_nav]') === '', 'explicit disabled overrides manual shortcode');
 c0dx_wln_test_assert(strpos($disabled_content, 'id="first"') !== false && strpos($disabled_content, 'id="marked"') !== false, 'disabled navigation preserves manual anchors and point shortcode');
 c0dx_wln_test_assert(!wp_style_is('c0dx-wln-frontend', 'enqueued') && !wp_script_is('c0dx-wln-frontend', 'enqueued'), 'disabled publication does not enqueue panel assets');
 
@@ -100,7 +104,9 @@ c0dx_wln_test_assert(!c0dx_wln_should_enable_for_post($id) && c0dx_wln_can_show_
 c0dx_wln_maybe_enqueue_frontend();
 c0dx_wln_test_assert(!wp_style_is('c0dx-wln-frontend', 'enqueued') && !wp_script_is('c0dx-wln-frontend', 'enqueued'), 'marked content alone does not enqueue in manual default');
 $manual = do_shortcode('[c0dx_wln_nav]');
-c0dx_wln_test_assert(strpos($manual, 'data-c0dx-wln-nav') !== false && strpos($manual, 'href="#first"') !== false, 'manual panel for inherited current publication');
+c0dx_wln_test_assert(strpos($manual, 'data-c0dx-wln-nav') !== false && strpos($manual, 'style="display:none"') !== false && strpos($manual, '<li') === false, 'manual panel is hidden and empty until JS');
+$manual_content = apply_filters('the_content', get_post_field('post_content', $id));
+c0dx_wln_test_assert(substr_count($manual_content, 'data-c0dx-wln-boundary=') === 2 && strpos($manual_content, 'data-c0dx-wln-nav') === false, 'manual-only content gets boundaries without automatic panel');
 c0dx_wln_test_assert(do_shortcode('[c0dx_wln_nav post_id="' . $id . '"]') === $manual, 'explicit current post remains supported');
 c0dx_wln_test_assert(wp_style_is('c0dx-wln-frontend', 'enqueued') && wp_script_is('c0dx-wln-frontend', 'enqueued'), 'permitted manual output enqueues panel assets');
 
@@ -127,8 +133,8 @@ c0dx_wln_test_assert($config['desktop_display_resolved'] === $custom['desktop_di
 
 $panel = apply_filters('the_content', get_post_field('post_content', $id));
 c0dx_wln_test_assert(strpos($panel, 'data-c0dx-wln-nav') !== false && strpos($panel, 'Smoke navigation') !== false, 'content panel and saved title');
-c0dx_wln_test_assert(strpos($panel, 'href="#first"') !== false && strpos($panel, 'href="#c0dx-wln-next"') !== false, 'links to manual and generated anchors');
-c0dx_wln_test_assert(strpos($panel, 'href="#unmarked"') === false, 'unmarked heading excluded');
+c0dx_wln_test_assert(strpos($panel, 'id="first"') !== false && strpos($panel, 'id="c0dx-wln-next"') === false && strpos($panel, 'href="#first"') === false, 'PHP preserves manual anchors and does not generate list or IDs');
+c0dx_wln_test_assert(substr_count($panel, 'data-c0dx-wln-boundary=') === 2 && strpos($panel, '<li') === false && substr_count($panel, 'style="display:none"') === 2, 'one content scope and two hidden empty panels');
 
 $custom['enabled_post_types'] = array('page');
 update_option(C0DX_WLN_OPTION, $custom);

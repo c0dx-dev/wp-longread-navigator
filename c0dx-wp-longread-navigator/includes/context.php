@@ -40,13 +40,11 @@ function c0dx_wln_get_post_config($post_id) {
     $options = c0dx_wln_get_options();
     $display = get_post_meta($post_id, C0DX_WLN_META_DISPLAY, true);
     $mobile = get_post_meta($post_id, C0DX_WLN_META_MOBILE, true);
-    $source = get_post_meta($post_id, C0DX_WLN_META_SOURCE, true);
     $title = get_post_meta($post_id, C0DX_WLN_META_TITLE, true);
 
     return array_merge($options, array(
         'desktop_display_resolved' => $display && $display !== 'inherit' ? $display : $options['desktop_display'],
         'mobile_display_resolved' => $mobile && $mobile !== 'inherit' ? $mobile : $options['mobile_display'],
-        'source_mode_resolved' => $source && $source !== 'inherit' ? $source : $options['source_mode'],
         'nav_title_resolved' => $title !== '' ? $title : $options['nav_title'],
     ));
 }

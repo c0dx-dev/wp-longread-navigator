@@ -26,7 +26,6 @@ define('C0DX_WLN_OPTION', 'c0dx_wln_options');
 define('C0DX_WLN_META_STATE', '_c0dx_wln_state');
 define('C0DX_WLN_META_DISPLAY', '_c0dx_wln_display');
 define('C0DX_WLN_META_MOBILE', '_c0dx_wln_mobile');
-define('C0DX_WLN_META_SOURCE', '_c0dx_wln_source');
 define('C0DX_WLN_META_TITLE', '_c0dx_wln_title');
 
 require_once C0DX_WLN_DIR . 'includes/settings.php';
@@ -47,7 +46,6 @@ function c0dx_wln_bootstrap() {
     add_action('save_post', 'c0dx_wln_save_meta_box', 10, 2);
     add_action('wp_enqueue_scripts', 'c0dx_wln_maybe_enqueue_frontend');
     add_action('enqueue_block_editor_assets', 'c0dx_wln_enqueue_block_editor_assets');
-    add_filter('the_content', 'c0dx_wln_prepare_point_shortcodes', 9);
     add_filter('the_content', 'c0dx_wln_filter_content', 20);
     add_shortcode('c0dx_wln_nav', 'c0dx_wln_nav_shortcode');
     add_shortcode('c0dx_wln_point', 'c0dx_wln_point_shortcode');

@@ -137,7 +137,7 @@
     if (attributes.c0dxWlnTitle) {
       extraProps['data-nav-title'] = attributes.c0dxWlnTitle;
     }
-    if (enableLevels && attributes.c0dxWlnLevel) {
+    if (attributes.c0dxWlnLevel && attributes.c0dxWlnLevel !== '1') {
       extraProps['data-nav-level'] = attributes.c0dxWlnLevel;
     }
     return extraProps;

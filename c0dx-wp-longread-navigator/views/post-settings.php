@@ -18,14 +18,6 @@ if (!defined('ABSPATH')) {
     <p><label for="c0dx_wln_mobile"><strong><?php echo esc_html__('Mobile display', 'c0dx-wp-longread-navigator'); ?></strong></label></p>
     <?php c0dx_wln_select('c0dx_wln_mobile', $mobile, c0dx_wln_mobile_labels(true)); ?>
 
-    <p><label for="c0dx_wln_source"><strong><?php echo esc_html__('Source mode', 'c0dx-wp-longread-navigator'); ?></strong></label></p>
-    <?php c0dx_wln_select('c0dx_wln_source', $source, array(
-        'inherit' => __('Use global setting', 'c0dx-wp-longread-navigator'),
-        'auto' => __('Auto', 'c0dx-wp-longread-navigator'),
-        'php' => __('PHP only', 'c0dx-wp-longread-navigator'),
-        'js' => __('JS only', 'c0dx-wp-longread-navigator'),
-    )); ?>
-
     <p><label for="c0dx_wln_title"><strong><?php echo esc_html__('Panel title override', 'c0dx-wp-longread-navigator'); ?></strong></label></p>
     <input type="text" class="widefat" name="c0dx_wln_title" id="c0dx_wln_title" value="<?php echo esc_attr($title); ?>" placeholder="<?php echo esc_attr($options['nav_title']); ?>">
 
@@ -34,7 +26,7 @@ if (!defined('ABSPATH')) {
     <ul class="c0dx-wln-diagnostics">
         <li><?php echo esc_html__('Navigation points:', 'c0dx-wp-longread-navigator'); ?> <strong><?php echo esc_html(count($diagnostics['points'])); ?></strong></li>
         <li><?php echo esc_html__('Without ID:', 'c0dx-wp-longread-navigator'); ?> <strong><?php echo esc_html($diagnostics['diagnostics']['missing_id']); ?></strong></li>
-        <li><?php echo esc_html__('Auto-generated ID:', 'c0dx-wp-longread-navigator'); ?> <strong><?php echo esc_html($diagnostics['diagnostics']['generated_id']); ?></strong></li>
+        <li><?php echo esc_html__('IDs to be generated (estimate):', 'c0dx-wp-longread-navigator'); ?> <strong><?php echo esc_html($diagnostics['diagnostics']['generated_id']); ?></strong></li>
         <li>
             <?php echo esc_html__('Duplicate manual IDs excluded from navigation:', 'c0dx-wp-longread-navigator'); ?>
             <strong><?php echo esc_html($diagnostics['diagnostics']['duplicate_id']); ?></strong>

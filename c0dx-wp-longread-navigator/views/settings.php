@@ -33,14 +33,6 @@ if (!defined('ABSPATH')) {
                     </td>
                 </tr>
                 <tr>
-                    <th scope="row"><?php echo esc_html__('Source mode', 'c0dx-wp-longread-navigator'); ?></th>
-                    <td><?php c0dx_wln_select(C0DX_WLN_OPTION . '[source_mode]', $options['source_mode'], array(
-                        'auto' => __('Auto: PHP first, JS fallback', 'c0dx-wp-longread-navigator'),
-                        'php' => __('PHP only', 'c0dx-wp-longread-navigator'),
-                        'js' => __('JS / ready DOM only', 'c0dx-wp-longread-navigator'),
-                    )); ?></td>
-                </tr>
-                <tr>
                     <th scope="row"><?php echo esc_html__('Navigation title', 'c0dx-wp-longread-navigator'); ?></th>
                     <td><input type="text" class="regular-text" name="<?php echo esc_attr(C0DX_WLN_OPTION); ?>[nav_title]" value="<?php echo esc_attr($options['nav_title']); ?>"></td>
                 </tr>
@@ -93,7 +85,6 @@ if (!defined('ABSPATH')) {
                 <tr><th scope="row"><?php echo esc_html__('Max item title length', 'c0dx-wp-longread-navigator'); ?></th><td><input type="number" min="20" max="200" name="<?php echo esc_attr(C0DX_WLN_OPTION); ?>[max_title_length]" value="<?php echo esc_attr($options['max_title_length']); ?>"> <?php echo esc_html__('characters', 'c0dx-wp-longread-navigator'); ?></td></tr>
                 <?php c0dx_wln_checkbox_row('truncate_items', __('Truncate long item titles', 'c0dx-wp-longread-navigator'), $options); ?>
                 <?php c0dx_wln_checkbox_row('load_css', __('Load plugin CSS', 'c0dx-wp-longread-navigator'), $options); ?>
-                <?php c0dx_wln_checkbox_row('load_js', __('Load plugin JS', 'c0dx-wp-longread-navigator'), $options); ?>
             </table>
             <?php submit_button(); ?>
         </form>

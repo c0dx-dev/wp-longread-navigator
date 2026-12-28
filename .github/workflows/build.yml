@@ -26,6 +26,8 @@ jobs:
         run: |
           bash tools/build.sh "$GITHUB_SHA"
           for file in c0dx-wp-longread-navigator/assets/js/*.js; do node --check "$file"; done
+          node tests/editor.cjs
+          node tests/frontend.cjs
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: c0dx-wp-longread-navigator

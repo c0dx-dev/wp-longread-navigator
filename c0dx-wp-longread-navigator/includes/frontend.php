@@ -30,25 +30,23 @@ function c0dx_wln_enqueue_frontend_assets($config = null) {
         wp_add_inline_style('c0dx-wln-frontend', c0dx_wln_inline_css($config));
     }
 
-    if (!empty($config['load_js'])) {
-        wp_enqueue_script('c0dx-wln-frontend', C0DX_WLN_URL . 'assets/js/frontend.js', array(), C0DX_WLN_VERSION, true);
-        wp_localize_script('c0dx-wln-frontend', 'c0dxWlnConfig', array(
-            'pointClass' => 'c0dx-wln-point',
-            'enableLevels' => !empty($config['enable_levels']),
-            'smoothScroll' => !empty($config['smooth_scroll']),
-            'highlightActive' => !empty($config['highlight_active']),
-            'updateHashClick' => !empty($config['update_hash_click']),
-            'updateHashScroll' => !empty($config['update_hash_scroll']),
-            'closeMobileClick' => !empty($config['close_mobile_click']),
-            'scrollOffset' => absint($config['scroll_offset']),
-            'mobileScrollOffset' => absint($config['mobile_scroll_offset']),
-            'includeAdminBar' => !empty($config['include_admin_bar']),
-            'maxTitleLength' => absint($config['max_title_length']),
-            'sectionLabel' => __('Section', 'c0dx-wp-longread-navigator'),
-            'truncateItems' => !empty($config['truncate_items']),
-            'navTitle' => $config['nav_title_resolved'] ?? $config['nav_title'],
-        ));
-    }
+    wp_enqueue_script('c0dx-wln-frontend', C0DX_WLN_URL . 'assets/js/frontend.js', array(), C0DX_WLN_VERSION, true);
+    wp_localize_script('c0dx-wln-frontend', 'c0dxWlnConfig', array(
+        'pointClass' => 'c0dx-wln-point',
+        'enableLevels' => !empty($config['enable_levels']),
+        'smoothScroll' => !empty($config['smooth_scroll']),
+        'highlightActive' => !empty($config['highlight_active']),
+        'updateHashClick' => !empty($config['update_hash_click']),
+        'updateHashScroll' => !empty($config['update_hash_scroll']),
+        'closeMobileClick' => !empty($config['close_mobile_click']),
+        'scrollOffset' => absint($config['scroll_offset']),
+        'mobileScrollOffset' => absint($config['mobile_scroll_offset']),
+        'includeAdminBar' => !empty($config['include_admin_bar']),
+        'maxTitleLength' => absint($config['max_title_length']),
+        'sectionLabel' => __('Section', 'c0dx-wp-longread-navigator'),
+        'truncateItems' => !empty($config['truncate_items']),
+        'navTitle' => $config['nav_title_resolved'] ?? $config['nav_title'],
+    ));
 }
 
 function c0dx_wln_inline_css($config) {
@@ -75,58 +73,47 @@ function c0dx_wln_filter_content($content) {
     $publication = c0dx_wln_current_publication();
     global $post;
     if (!$publication || !in_the_loop() || !$post instanceof WP_Post || $post->ID !== $publication->ID
-        || !c0dx_wln_can_show_for_post($publication)) {
+        || !c0dx_wln_can_show_for_post($publication, null, true)) {
         return $content;
     }
 
-    $config = c0dx_wln_get_post_config($post->ID);
-    c0dx_wln_enqueue_frontend_assets($config);
-
-    $source_mode = $config['source_mode_resolved'];
-    $allow_js_fallback = in_array($source_mode, array('auto', 'js'), true);
-    $manual_present = strpos($content, 'data-c0dx-wln-nav') !== false;
-    $points_result = array('content' => $content, 'points' => array(), 'diagnostics' => c0dx_wln_empty_diagnostics());
-
-    if ($source_mode !== 'js' && strpos($content, 'c0dx-wln-point') !== false) {
-        $points_result = c0dx_wln_extract_points($content, $config, true);
-        $content = $points_result['content'];
+    // Inert boundaries avoid a layout wrapper and permit manual output outside the article.
+    // No full-document fallback: if the boundaries are absent or ambiguous, JS hides the panel.
+    $start = '<template data-c0dx-wln-boundary="start"></template>';
+    $end = '<template data-c0dx-wln-boundary="end"></template>';
+    if (!c0dx_wln_can_show_for_post($publication)) {
+        return $start . $content . $end;
     }
 
-    $points = $points_result['points'];
-    $needs_empty_shell = $allow_js_fallback && empty($points);
-
-    if (empty($points) && !$needs_empty_shell) {
-        return $content;
-    }
-
+    $config = c0dx_wln_get_post_config($publication->ID);
     $desktop_display = $config['desktop_display_resolved'];
     $mobile_display = $config['mobile_display_resolved'];
     $title = $config['nav_title_resolved'];
 
-    if ($manual_present) {
+    if (strpos($content, 'data-c0dx-wln-nav') !== false) {
         $desktop_display = 'manual';
     }
 
     $desktop = '';
     if (!in_array($desktop_display, array('manual', 'disabled'), true)) {
-        $desktop = c0dx_wln_render_nav($points, 'desktop', $desktop_display, $title, $needs_empty_shell, $config);
+        $desktop = c0dx_wln_render_nav('desktop', $desktop_display, $title);
     }
     $mobile = '';
     if ($mobile_display !== 'disabled') {
-        $mobile = c0dx_wln_render_nav($points, 'mobile', $mobile_display, $title, $needs_empty_shell, $config);
+        $mobile = c0dx_wln_render_nav('mobile', $mobile_display, $title);
     }
 
     if ($desktop === '' && $mobile === '') {
-        return $content;
+        return $start . $content . $end;
     }
-
+    c0dx_wln_enqueue_frontend_assets($config);
     if ($desktop_display === 'after') {
-        return $content . $desktop . $mobile;
+        return $start . $content . $end . $desktop . $mobile;
     }
     if ($desktop_display === 'inside') {
-        return c0dx_wln_insert_after_first_paragraph($content, $desktop . $mobile);
+        return $start . c0dx_wln_insert_after_first_paragraph($content, $desktop . $mobile) . $end;
     }
-    return $desktop . $mobile . $content;
+    return $desktop . $mobile . $start . $content . $end;
 }
 
 function c0dx_wln_insert_after_first_paragraph($content, $insert) {
@@ -154,8 +141,6 @@ function c0dx_wln_nav_shortcode($atts) {
     }
     $config = c0dx_wln_get_post_config($publication->ID);
     c0dx_wln_enqueue_frontend_assets($config);
-    $prepared_content = c0dx_wln_inject_point_shortcode_ids($publication->post_content);
-    $result = c0dx_wln_extract_points($prepared_content, $config, false);
     $title = sanitize_text_field($atts['title']);
     if ($title === '') {
         $title = $config['nav_title_resolved'];
@@ -165,5 +150,5 @@ function c0dx_wln_nav_shortcode($atts) {
     if ($mode === '') {
         $mode = 'manual';
     }
-    return c0dx_wln_render_nav($result['points'], $context, $mode, $title, true, $config);
+    return c0dx_wln_render_nav($context, $mode, $title);
 }
