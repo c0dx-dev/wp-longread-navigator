@@ -86,6 +86,16 @@ if (!defined('ABSPATH')) {
                 <?php c0dx_wln_checkbox_row('truncate_items', __('Truncate long item titles', 'c0dx-wp-longread-navigator'), $options); ?>
                 <?php c0dx_wln_checkbox_row('load_css', __('Load plugin CSS', 'c0dx-wp-longread-navigator'), $options); ?>
             </table>
+            <h2><?php echo esc_html__('Data retention', 'c0dx-wp-longread-navigator'); ?></h2>
+            <table class="form-table" role="presentation">
+                <tr>
+                    <th scope="row"><?php echo esc_html__('Uninstall', 'c0dx-wp-longread-navigator'); ?></th>
+                    <td>
+                        <label><input type="checkbox" name="<?php echo esc_attr(C0DX_WLN_OPTION); ?>[purge_on_uninstall]" value="1" <?php checked($options['purge_on_uninstall'], 1); ?>> <?php echo esc_html__('Delete plugin data when uninstalling the plugin', 'c0dx-wp-longread-navigator'); ?></label>
+                        <p class="description"><?php echo esc_html__('By default, settings and per-post navigation settings are retained for reinstallation. Enabling this option permanently removes them on uninstall. Deactivation always retains data. Publication content, markup, anchors and shortcodes are never changed by uninstall.', 'c0dx-wp-longread-navigator'); ?></p>
+                    </td>
+                </tr>
+            </table>
             <?php submit_button(); ?>
         </form>
         <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" class="c0dx-wln-reset-form">

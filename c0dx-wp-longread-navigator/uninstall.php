@@ -8,6 +8,13 @@ if (!defined('WP_UNINSTALL_PLUGIN')) {
 }
 
 function c0dx_wln_uninstall_site_data() {
+    // Read the site's recorded choice directly; an absent or malformed option
+    // must never trigger deletion, including on upgrade from older versions.
+    $options = get_option('c0dx_wln_options', false);
+    if (!is_array($options) || !in_array($options['purge_on_uninstall'] ?? null, array(1, '1'), true)) {
+        return;
+    }
+
     delete_option('c0dx_wln_options');
 
     foreach (array(

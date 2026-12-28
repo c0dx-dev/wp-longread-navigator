@@ -16,6 +16,12 @@ function c0dx_wln_test_assert($condition, $case) {
 
 $defaults = c0dx_wln_defaults();
 c0dx_wln_test_assert(C0DX_WLN_VERSION === get_file_data(C0DX_WLN_FILE, array('version' => 'Version'))['version'], 'plugin header and constant agree');
+c0dx_wln_test_assert($defaults['purge_on_uninstall'] === 0, 'retention is the default');
+c0dx_wln_test_assert(c0dx_wln_sanitize_options(array('purge_on_uninstall' => '1'))['purge_on_uninstall'] === 1, 'explicit checkbox enables purge');
+c0dx_wln_test_assert(c0dx_wln_sanitize_options(array())['purge_on_uninstall'] === 0, 'unchecked or missing checkbox retains data');
+foreach (array('yes', 2, true, array(1), '0') as $invalid_purge) {
+    c0dx_wln_test_assert(c0dx_wln_sanitize_options(array('purge_on_uninstall' => $invalid_purge))['purge_on_uninstall'] === 0, 'noncanonical purge value retains data');
+}
 c0dx_wln_test_assert(in_array('post', $defaults['enabled_post_types'], true), 'post type supported by default');
 c0dx_wln_test_assert(shortcode_exists('c0dx_wln_nav') && shortcode_exists('c0dx_wln_point'), 'both shortcodes registered');
 c0dx_wln_test_assert(has_filter('the_content', 'c0dx_wln_filter_content') !== false, 'content callback registered');
@@ -58,7 +64,7 @@ wp_set_current_user($admin->ID);
 ob_start();
 c0dx_wln_settings_page();
 $settings_html = ob_get_clean();
-c0dx_wln_test_assert(strpos($settings_html, 'c0dx_wln_options[nav_title]') !== false && strpos($settings_html, 'Smoke navigation') !== false && strpos($settings_html, '[source_mode]') === false && strpos($settings_html, '[load_js]') === false, 'settings remove obsolete controls and render saved value');
+c0dx_wln_test_assert(strpos($settings_html, 'c0dx_wln_options[nav_title]') !== false && strpos($settings_html, 'Smoke navigation') !== false && strpos($settings_html, '[source_mode]') === false && strpos($settings_html, '[load_js]') === false && strpos($settings_html, '[purge_on_uninstall]') !== false, 'settings remove obsolete controls and render saved value');
 ob_start();
 c0dx_wln_meta_box(get_post($id));
 $meta_html = ob_get_clean();
@@ -143,7 +149,7 @@ wp(array('year' => (int) gmdate('Y'))); // Explicit archive query replaces previ
 c0dx_wln_test_assert(is_year() && !is_singular(), 'archive request fixture');
 c0dx_wln_test_assert(c0dx_wln_current_publication() === null && do_shortcode('[c0dx_wln_nav post_id="' . $id . '"]') === '', 'no foreign lookup from non-singular context');
 
-// Test saved data without exercising uninstall (which is deliberately destructive in 1.1.1).
+// The destructive lifecycle cases run separately on the isolated installation.
 c0dx_wln_test_assert(c0dx_wln_get_options()['nav_title'] === 'Smoke navigation', 'settings persist');
 foreach (array($id, $foreign_id, $protected_id, $disabled_id) as $fixture_id) {
     wp_delete_post($fixture_id, true);

@@ -108,3 +108,4 @@ jobs:
           for mode in auto manual-before manual-after css-off; do
             wp eval-file "$GITHUB_WORKSPACE/tests/resources.php" "$mode"
           done
+          bash "$GITHUB_WORKSPACE/tests/lifecycle.sh" "$candidate" "$WP_VERSION"

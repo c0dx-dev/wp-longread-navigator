@@ -33,6 +33,7 @@ function c0dx_wln_defaults() {
         'max_title_length' => 70,
         'truncate_items' => 1,
         'load_css' => 1,
+        'purge_on_uninstall' => 0,
     );
 }
 
@@ -43,6 +44,8 @@ function c0dx_wln_get_options() {
     }
     // Legacy source and JS switches are ignored, not migrated destructively.
     unset($saved['source_mode'], $saved['load_js']);
+    // Destructive intent is explicit, never inferred from truthy/malformed values.
+    $saved['purge_on_uninstall'] = in_array($saved['purge_on_uninstall'] ?? null, array(1, '1'), true) ? 1 : 0;
     return array_merge(c0dx_wln_defaults(), $saved);
 }
 
@@ -96,6 +99,8 @@ function c0dx_wln_sanitize_options($input) {
     foreach (array('enable_levels', 'smooth_scroll', 'highlight_active', 'update_hash_click', 'update_hash_scroll', 'close_mobile_click', 'include_admin_bar', 'truncate_items', 'load_css') as $key) {
         $out[$key] = c0dx_wln_sanitize_bool($input[$key] ?? 0);
     }
+
+    $out['purge_on_uninstall'] = in_array($input['purge_on_uninstall'] ?? null, array(1, '1'), true) ? 1 : 0;
 
     $out['scroll_offset'] = c0dx_wln_sanitize_number($input['scroll_offset'] ?? $defaults['scroll_offset'], $defaults['scroll_offset'], 0, 500);
     $out['mobile_scroll_offset'] = c0dx_wln_sanitize_number($input['mobile_scroll_offset'] ?? $defaults['mobile_scroll_offset'], $defaults['mobile_scroll_offset'], 0, 500);
