@@ -2,15 +2,19 @@
 
 All notable changes to this project are documented in this file.
 
-## Unreleased
+## 2.0.0
 
-- Switch WP Longread Navigator to GPL-3.0-only. The package retains MIT notices for previously licensed code in `THIRD-PARTY.txt`.
 - Build navigation in JavaScript from marked elements within the current publication. Retire the PHP, JS and Auto source selector.
 - Keep explicit IDs intact, skip conflicting anchors and generate missing IDs against the entire document.
 - Resolve activation, placement and title overrides per article. Load frontend assets only when a panel and possible navigation points are present.
 - Add General and Appearance tabs with shared AJAX saving, unsaved change indicators and a documentation dialog. Update the English and Russian interface.
 - Keep settings and per-post metadata on uninstall by default. Allow each site to opt into removal.
 - Add WordPress update checks for stable GitHub Releases and verify downloaded packages.
+- Switch WP Longread Navigator to GPL-3.0-only. The package retains MIT notices for previously licensed code in `THIRD-PARTY.txt`.
+
+### Upgrading from 1.1.1
+
+Update in place to keep your settings and article markup. JavaScript is now required to build the table of contents. The old source mode setting is ignored. If you placed navigation points outside the article, move them into its main content.
 
 ## 1.1.1
 

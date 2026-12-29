@@ -4,7 +4,7 @@
  * Plugin URI: https://github.com/c0dx-dev/wp-longread-navigator
  * Description: Controlled navigation panel for long WordPress articles based on manually marked anchors.
  * Update URI: https://github.com/c0dx-dev/wp-longread-navigator
- * Version: 1.1.1
+ * Version: 2.0.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: c0dx-dev (c0dx.ru)
@@ -19,7 +19,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('C0DX_WLN_VERSION', '1.1.1');
+define('C0DX_WLN_VERSION', '2.0.0');
 define('C0DX_WLN_FILE', __FILE__);
 define('C0DX_WLN_DIR', plugin_dir_path(__FILE__));
 define('C0DX_WLN_URL', plugin_dir_url(__FILE__));

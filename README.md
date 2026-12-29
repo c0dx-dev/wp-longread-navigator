@@ -6,7 +6,7 @@ WP Longread Navigator adds an interactive table of contents to WordPress article
 
 [User guide](c0dx-wp-longread-navigator/docs/README-EN.md) · [Changelog](CHANGELOG.md)
 
-The first stable release is in preparation.
+Version **2.0.0** · [Releases](https://github.com/c0dx-dev/wp-longread-navigator/releases)
 
 ## How it works
 
@@ -32,7 +32,7 @@ WP Longread Navigator requires WordPress 6.0 or later and PHP 7.4 or later. The 
 
 ## Installation and setup
 
-The installable package is `c0dx-wp-longread-navigator.zip`. GitHub’s automatically generated **Source code** archives contain the entire repository and are unsuitable for installation through WordPress.
+The installable package is `c0dx-wp-longread-navigator.zip` under **Assets** in the [release](https://github.com/c0dx-dev/wp-longread-navigator/releases). GitHub’s automatically generated **Source code** archives contain the entire repository and are unsuitable for installation through WordPress.
 
 1. In WordPress, open **Plugins → Add New Plugin → Upload Plugin**, select the ZIP file, install the plugin and activate it.
 2. Open **c0dx Longread Nav → General**. Select the post types that should support navigation. Posts and pages are selected by default.

@@ -4,7 +4,7 @@ Tags: longread, navigation, anchors, table of contents, gutenberg
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 2.0.0
 License: GPL-3.0-only
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -61,6 +61,15 @@ GitHub terms: https://docs.github.com/en/site-policy/github-terms/github-terms-o
 GitHub privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 2.0.0 =
+
+* Build the table of contents from marked elements in the current article and skip conflicting anchors.
+* Replace the source selector with a single JavaScript implementation.
+* Save both settings tabs together and open documentation from the settings header.
+* Retain global and per-article settings on uninstall unless cleanup is explicitly enabled.
+* Support stable updates through WordPress using verified GitHub release packages.
+* Distribute the plugin under GPL-3.0-only with the original MIT notices.
 
 = 1.1.1 =
 
