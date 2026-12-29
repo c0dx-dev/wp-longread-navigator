@@ -1,0 +1,582 @@
+msgid ""
+msgstr "Project-Id-Version: WP Longread Navigator\nLanguage: \nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: views/settings-general.php
+msgid "A publication can override this setting. Manual mode also permits explicit placement using the navigation shortcode."
+msgstr ""
+
+#: views/settings-general.php
+msgid "Activation and content"
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "Active item"
+msgstr ""
+
+#: views/settings-general.php
+msgid "Add WordPress admin bar height to offset"
+msgstr ""
+
+#: views/help.php
+msgid "Add the navigation class to a heading or another element. Use a unique explicit ID for permanent links; if the ID is omitted, the script generates one when building the panel. A short label and a level are optional."
+msgstr ""
+
+#: assets/js/editor-gutenberg.js
+msgid "Add this heading to longread navigation"
+msgstr ""
+
+#: includes/editors.php
+msgid "Add to longread navigation"
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "Adjust only if the panel appears behind or above other site elements incorrectly."
+msgstr ""
+
+#: includes/admin.php
+msgid "After content"
+msgstr ""
+
+#: assets/js/editor-gutenberg.js includes/editors.php
+msgid "Anchor ID"
+msgstr ""
+
+#: views/settings.php
+msgid "Appearance"
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "Applies when truncation is enabled. Diagnostics also use this limit."
+msgstr ""
+
+#: views/settings-general.php
+msgid "Automatic: enabled for selected post types"
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "Background"
+msgstr ""
+
+#: includes/admin.php
+msgid "Before content"
+msgstr ""
+
+#: views/settings-general.php
+msgid "Behavior"
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "Border"
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "Border radius"
+msgstr ""
+
+#: views/settings-general.php
+msgid "By default, settings and per-post navigation settings are retained for reinstallation. Enabling this option permanently removes them on uninstall. Deactivation always retains data. Publication content, markup, anchors and shortcodes are never changed by uninstall."
+msgstr ""
+
+#: includes/updater.php views/update-status.php
+msgid "Check for updates"
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "Choose how the panel appears on narrow screens. Placement can also be overridden for a publication."
+msgstr ""
+
+#: views/settings-general.php
+msgid "Close mobile panel after click"
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "Colors"
+msgstr ""
+
+#: includes/settings.php views/navigation.php
+msgid "Content"
+msgstr ""
+
+#: views/settings.php
+msgid "Controlled navigation for long articles based on manually marked anchors."
+msgstr ""
+
+#: c0dx-wp-longread-navigator.php
+msgid "Controlled navigation panel for long WordPress articles based on manually marked anchors."
+msgstr ""
+
+#: includes/updater.php
+msgid "Could not check for updates (GitHub HTTP %d)."
+msgstr ""
+
+#: includes/updater.php
+msgid "Could not check for updates. Check connectivity to GitHub and try again."
+msgstr ""
+
+#: views/settings-general.php
+msgid "Data retention"
+msgstr ""
+
+#: views/settings-general.php
+msgid "Default state"
+msgstr ""
+
+#: views/settings-general.php
+msgid "Delete plugin data when uninstalling the plugin"
+msgstr ""
+
+#: views/help.php
+msgid "Description and examples"
+msgstr ""
+
+#: views/post-settings.php views/settings-appearance.php
+msgid "Desktop display"
+msgstr ""
+
+#: views/settings-general.php
+msgid "Desktop scroll offset"
+msgstr ""
+
+#: views/help.php
+msgid "Detailed description"
+msgstr ""
+
+#: views/help.php
+msgid "Details"
+msgstr ""
+
+#: views/help.php
+msgid "Diagnostics"
+msgstr ""
+
+#: views/post-settings.php
+msgid "Diagnostics based on saved content"
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "Disable only when supplying your own styles. The navigation script still runs."
+msgstr ""
+
+#: includes/admin.php views/post-settings.php
+msgid "Disabled"
+msgstr ""
+
+#: views/settings-general.php
+msgid "Distance from the top of the viewport when navigating to a section. Account for a fixed site header."
+msgstr ""
+
+#: includes/admin.php
+msgid "Dropdown block"
+msgstr ""
+
+#: views/help.php
+msgid "Editors"
+msgstr ""
+
+#: views/post-settings.php
+msgid "Empty titles:"
+msgstr ""
+
+#: views/post-settings.php
+msgid "Enabled"
+msgstr ""
+
+#: views/post-settings.php
+msgid "Estimates from saved content only. Dynamic markup and the final page DOM may differ."
+msgstr ""
+
+#: includes/admin.php
+msgid "Fixed left"
+msgstr ""
+
+#: includes/admin.php
+msgid "Fixed right"
+msgstr ""
+
+#: includes/admin.php
+msgid "Floating button"
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "Font size"
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "For a fixed side panel, make sure the theme leaves enough space beside the article."
+msgstr ""
+
+#: views/settings.php
+msgid "General"
+msgstr ""
+
+#: views/update-status.php
+msgid "GitHub releases"
+msgstr ""
+
+#: includes/updater.php
+msgid "GitHub reports a newer release, but WordPress has not offered the update. Check access to WordPress.org and refresh the update check."
+msgstr ""
+
+#: views/help.php
+msgid "HTML markup"
+msgstr ""
+
+#: views/settings-general.php
+msgid "Highlight active section"
+msgstr ""
+
+#: views/help.php
+msgid "How navigation works"
+msgstr ""
+
+#: views/post-settings.php
+msgid "IDs to be generated (estimate):"
+msgstr ""
+
+#: views/help.php
+msgid "In the block editor, select a Heading block and open the Longread navigation controls. In the classic editor, use the Nav point button on the toolbar. You may also add the markup directly in an HTML editor."
+msgstr ""
+
+#: views/help.php
+msgid "Individual publication settings"
+msgstr ""
+
+#: includes/admin.php
+msgid "Inside content, after first paragraph"
+msgstr ""
+
+#: includes/admin.php
+msgid "Insufficient permissions."
+msgstr ""
+
+#: includes/settings.php
+msgid "Invalid settings section. Changes were not saved."
+msgstr ""
+
+#: views/update-status.php
+msgid "Last check"
+msgstr ""
+
+#: assets/js/editor-gutenberg.js
+msgid "Leave empty to generate an ID on the page. Latin letters, numbers and hyphens are recommended."
+msgstr ""
+
+#: includes/editors.php
+msgid "Level"
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "Load plugin CSS"
+msgstr ""
+
+#: views/post-settings.php
+msgid "Long titles:"
+msgstr ""
+
+#: assets/js/editor-gutenberg.js
+msgid "Longread navigation"
+msgstr ""
+
+#: includes/editors.php
+msgid "Longread navigation point"
+msgstr ""
+
+#: includes/admin.php
+msgid "Manual / shortcode only"
+msgstr ""
+
+#: views/help.php
+msgid "Manual IDs are never renamed. If IDs are duplicated, only the first valid DOM target can be included. Automatically generated IDs avoid existing IDs. Heading tags do not automatically set the navigation hierarchy; enable levels and mark them explicitly."
+msgstr ""
+
+#: views/settings-general.php
+msgid "Manual: enable per post"
+msgstr ""
+
+#: views/help.php
+msgid "Mark a point without writing HTML:"
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "Max item title length"
+msgstr ""
+
+#: views/post-settings.php views/settings-appearance.php
+msgid "Mobile display"
+msgstr ""
+
+#: views/settings-general.php
+msgid "Mobile scroll offset"
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "Muted text"
+msgstr ""
+
+#: includes/editors.php
+msgid "Nav point"
+msgstr ""
+
+#: views/settings-general.php
+msgid "Navigation is available only for the selected public post types."
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "Navigation labels"
+msgstr ""
+
+#: assets/js/editor-gutenberg.js
+msgid "Navigation level"
+msgstr ""
+
+#: views/settings-general.php
+msgid "Navigation levels (experimental)"
+msgstr ""
+
+#: includes/editors.php
+msgid "Navigation point"
+msgstr ""
+
+#: views/post-settings.php
+msgid "Navigation points:"
+msgstr ""
+
+#: views/settings-general.php
+msgid "Navigation title"
+msgstr ""
+
+#: views/update-status.php
+msgid "No data"
+msgstr ""
+
+#: includes/updater.php
+msgid "No eligible release with a valid installation package was found."
+msgstr ""
+
+#: includes/updater.php
+msgid "No newer stable version is available."
+msgstr ""
+
+#: includes/updater.php
+msgid "No recent update check. Check for updates to refresh the status."
+msgstr ""
+
+#: includes/updater.php
+msgid "No stable release found (GitHub HTTP 404)."
+msgstr ""
+
+#: views/settings.php
+msgid "Only settings on this tab are saved."
+msgstr ""
+
+#: views/help.php
+msgid "Overview"
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "Padding"
+msgstr ""
+
+#: views/post-settings.php
+msgid "Panel title override"
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "Panel width"
+msgstr ""
+
+#: views/help.php
+msgid "Place the panel manually. For explicit mobile placement, use the context parameter. Points are still collected only from the current publication. Manual placement does not override an explicitly disabled publication."
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "Placement"
+msgstr ""
+
+#: views/settings.php
+msgid "Plugin settings"
+msgstr ""
+
+#: views/update-status.php
+msgid "Plugin updates"
+msgstr ""
+
+#: views/settings-general.php
+msgid "Post types"
+msgstr ""
+
+#: views/post-settings.php
+msgid "Repeated manual IDs in saved content:"
+msgstr ""
+
+#: views/settings.php
+msgid "Reset settings"
+msgstr ""
+
+#: views/settings.php
+msgid "Reset to defaults"
+msgstr ""
+
+#: views/settings.php
+msgid "Restores all global settings, including appearance and the data retention option. Individual publication settings and content are not changed."
+msgstr ""
+
+#: includes/updater.php
+msgid "Return to WP Longread Navigator settings"
+msgstr ""
+
+#: views/settings.php
+msgid "Save settings"
+msgstr ""
+
+#: includes/frontend.php
+msgid "Section"
+msgstr ""
+
+#: views/help.php
+msgid "Section heading"
+msgstr ""
+
+#: views/help.php
+msgid "Select the supported post types and enable navigation globally or for an individual publication. Only explicitly marked elements inside the current publication are collected, in their actual page order. Ordinary headings are ignored. If no valid points are found, the panel stays hidden."
+msgstr ""
+
+#: includes/admin.php
+msgid "Settings"
+msgstr ""
+
+#: views/settings.php
+msgid "Settings have been reset."
+msgstr ""
+
+#: includes/editors.php
+msgid "Short title"
+msgstr ""
+
+#: assets/js/editor-gutenberg.js
+msgid "Short title in navigation"
+msgstr ""
+
+#: views/help.php
+msgid "Shortcodes"
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "Size and spacing"
+msgstr ""
+
+#: views/settings-general.php
+msgid "Smooth scrolling"
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "Stacking order (z-index)"
+msgstr ""
+
+#: views/post-settings.php
+msgid "State"
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "Stylesheet"
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "Text"
+msgstr ""
+
+#: includes/updater.php
+msgid "The WP Longread Navigator update package has an unexpected structure or version."
+msgstr ""
+
+#: views/help.php
+msgid "The editor diagnostics inspect saved HTML and point shortcodes without executing them. Counts are estimates: dynamic content, other page elements and the final DOM may change the result. Inspect the published page to verify the actual panel and links."
+msgstr ""
+
+#: views/help.php
+msgid "The publication settings can inherit the global defaults or override the state, desktop and mobile display, and panel title. Explicitly disabling navigation prevents both automatic and manual panel output; the publication markup is retained."
+msgstr ""
+
+#: views/settings-general.php
+msgid "The title can be overridden in individual publications."
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "Truncate long item titles"
+msgstr ""
+
+#: views/settings-general.php
+msgid "Update URL hash on click"
+msgstr ""
+
+#: views/settings-general.php
+msgid "Update URL hash on scroll"
+msgstr ""
+
+#: includes/updater.php
+msgid "Update available: %s."
+msgstr ""
+
+#: views/update-status.php
+msgid "Update now"
+msgstr ""
+
+#: views/settings-general.php
+msgid "Update the URL fragment automatically while scrolling through sections."
+msgstr ""
+
+#: views/settings-general.php
+msgid "Use explicitly marked levels from 1 to 6. Heading tags do not determine the navigation level."
+msgstr ""
+
+#: views/post-settings.php
+msgid "Use global default"
+msgstr ""
+
+#: includes/admin.php
+msgid "Use global setting"
+msgstr ""
+
+#: views/settings-general.php
+msgid "Use the section anchor in the URL when a navigation link is clicked."
+msgstr ""
+
+#: includes/updater.php
+msgid "Version %s requires a newer WordPress or PHP version."
+msgstr ""
+
+#: includes/updater.php
+msgid "WP Longread Navigator cannot verify an overridden update download."
+msgstr ""
+
+#: includes/updater.php
+msgid "WP Longread Navigator update checksum does not match."
+msgstr ""
+
+#: includes/updater.php
+msgid "WP Longread Navigator update is no longer newer than the installed version. Check for updates again."
+msgstr ""
+
+#: includes/updater.php
+msgid "WP Longread Navigator update metadata is missing or invalid. Check for updates again."
+msgstr ""
+
+#: views/post-settings.php
+msgid "Without ID:"
+msgstr ""
+
+#: includes/updater.php
+msgid "You are not allowed to update plugins."
+msgstr ""
+
+#: includes/admin.php
+msgid "c0dx Longread Nav"
+msgstr ""
+
+#: c0dx-wp-longread-navigator.php includes/admin.php
+msgid "c0dx: WP Longread Navigator"
+msgstr ""
+
+#: views/settings-appearance.php
+msgid "characters"
+msgstr ""

@@ -19,3 +19,10 @@ views/settings.php
 views/post-settings.php
 includes/updater.php
 views/update-status.php
+views/settings-general.php
+views/settings-appearance.php
+views/help.php
+languages/c0dx-wp-longread-navigator-ru_RU.po
+languages/c0dx-wp-longread-navigator-ru_RU.mo
+languages/c0dx-wp-longread-navigator-ru_RU-c0dx-wln-editor.json
+languages/c0dx-wp-longread-navigator.pot

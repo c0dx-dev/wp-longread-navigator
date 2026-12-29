@@ -4,11 +4,19 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-function c0dx_wln_settings_url() {
-    return admin_url('admin.php?page=c0dx-wp-longread-navigator');
+function c0dx_wln_settings_url($tab = 'general') {
+    $url = admin_url('admin.php?page=c0dx-wp-longread-navigator');
+    return $tab === 'appearance' ? add_query_arg('tab', 'appearance', $url) : $url;
+}
+
+function c0dx_wln_settings_tab() {
+    return isset($_GET['tab']) && $_GET['tab'] === 'appearance' ? 'appearance' : 'general';
 }
 
 function c0dx_wln_plugin_action_links($links) {
+    if (!current_user_can('manage_options')) {
+        return $links;
+    }
     $settings_link = '<a href="' . esc_url(c0dx_wln_settings_url()) . '">' . esc_html__('Settings', 'c0dx-wp-longread-navigator') . '</a>';
     array_unshift($links, $settings_link);
     return $links;
@@ -17,7 +25,7 @@ function c0dx_wln_plugin_action_links($links) {
 function c0dx_wln_register_settings() {
     register_setting('c0dx_wln_settings', C0DX_WLN_OPTION, array(
         'type' => 'array',
-        'sanitize_callback' => 'c0dx_wln_sanitize_options',
+        'sanitize_callback' => 'c0dx_wln_sanitize_settings_submission',
         'default' => c0dx_wln_defaults(),
     ));
 }
@@ -50,19 +58,62 @@ function c0dx_wln_settings_page() {
     }
     $options = c0dx_wln_get_options();
     $post_types = get_post_types(array('public' => true), 'objects');
+    $tab = c0dx_wln_settings_tab();
     require C0DX_WLN_DIR . 'views/settings.php';
 }
 
-function c0dx_wln_select($name, $value, $items) {
-    echo '<select name="' . esc_attr($name) . '">';
+function c0dx_wln_select($name, $value, $items, $id = '') {
+    echo '<select name="' . esc_attr($name) . '" id="' . esc_attr($id ?: $name) . '">';
     foreach ($items as $key => $label) {
         echo '<option value="' . esc_attr($key) . '" ' . selected($value, $key, false) . '>' . esc_html($label) . '</option>';
     }
     echo '</select>';
 }
 
-function c0dx_wln_checkbox_row($key, $label, $options) {
-    echo '<tr><th scope="row">' . esc_html($label) . '</th><td><label><input type="checkbox" name="' . esc_attr(C0DX_WLN_OPTION) . '[' . esc_attr($key) . ']" value="1" ' . checked(!empty($options[$key]), true, false) . '> ' . esc_html__('Enabled', 'c0dx-wp-longread-navigator') . '</label></td></tr>';
+function c0dx_wln_field_id($key) {
+    return 'c0dx-wln-' . $key;
+}
+
+function c0dx_wln_field_name($key) {
+    return C0DX_WLN_OPTION . '[' . $key . ']';
+}
+
+function c0dx_wln_field_description($description) {
+    if ($description !== '') {
+        echo '<p class="description">' . esc_html($description) . '</p>';
+    }
+}
+
+function c0dx_wln_checkbox_row($key, $label, $options, $description = '') {
+    ?>
+    <div class="c0dx-wln-field c0dx-wln-field--check">
+        <label for="<?php echo esc_attr(c0dx_wln_field_id($key)); ?>">
+            <input id="<?php echo esc_attr(c0dx_wln_field_id($key)); ?>" type="checkbox" name="<?php echo esc_attr(c0dx_wln_field_name($key)); ?>" value="1" <?php checked(!empty($options[$key]), true); ?>>
+            <?php echo esc_html($label); ?>
+        </label>
+        <?php c0dx_wln_field_description($description); ?>
+    </div>
+    <?php
+}
+
+function c0dx_wln_number_row($key, $label, $options, $min, $max, $unit = '', $description = '') {
+    ?>
+    <div class="c0dx-wln-field">
+        <label for="<?php echo esc_attr(c0dx_wln_field_id($key)); ?>"><?php echo esc_html($label); ?></label>
+        <div class="c0dx-wln-control"><input id="<?php echo esc_attr(c0dx_wln_field_id($key)); ?>" type="number" min="<?php echo esc_attr($min); ?>" max="<?php echo esc_attr($max); ?>" step="1" name="<?php echo esc_attr(c0dx_wln_field_name($key)); ?>" value="<?php echo esc_attr($options[$key]); ?>"> <?php echo esc_html($unit); ?></div>
+        <?php c0dx_wln_field_description($description); ?>
+    </div>
+    <?php
+}
+
+function c0dx_wln_select_row($key, $label, $options, $items, $description = '') {
+    ?>
+    <div class="c0dx-wln-field">
+        <label for="<?php echo esc_attr(c0dx_wln_field_id($key)); ?>"><?php echo esc_html($label); ?></label>
+        <?php c0dx_wln_select(c0dx_wln_field_name($key), $options[$key], $items, c0dx_wln_field_id($key)); ?>
+        <?php c0dx_wln_field_description($description); ?>
+    </div>
+    <?php
 }
 
 function c0dx_wln_display_labels($with_inherit = true) {

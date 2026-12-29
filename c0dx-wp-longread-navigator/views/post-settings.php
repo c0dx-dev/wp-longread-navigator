@@ -28,7 +28,7 @@ if (!defined('ABSPATH')) {
         <li><?php echo esc_html__('Without ID:', 'c0dx-wp-longread-navigator'); ?> <strong><?php echo esc_html($diagnostics['diagnostics']['missing_id']); ?></strong></li>
         <li><?php echo esc_html__('IDs to be generated (estimate):', 'c0dx-wp-longread-navigator'); ?> <strong><?php echo esc_html($diagnostics['diagnostics']['generated_id']); ?></strong></li>
         <li>
-            <?php echo esc_html__('Duplicate manual IDs excluded from navigation:', 'c0dx-wp-longread-navigator'); ?>
+            <?php echo esc_html__('Repeated manual IDs in saved content:', 'c0dx-wp-longread-navigator'); ?>
             <strong><?php echo esc_html($diagnostics['diagnostics']['duplicate_id']); ?></strong>
             <?php if (!empty($diagnostics['diagnostics']['duplicate_ids'])) : ?>
                 <ul>
@@ -41,5 +41,6 @@ if (!defined('ABSPATH')) {
         <li><?php echo esc_html__('Empty titles:', 'c0dx-wp-longread-navigator'); ?> <strong><?php echo esc_html($diagnostics['diagnostics']['empty_title']); ?></strong></li>
         <li><?php echo esc_html__('Long titles:', 'c0dx-wp-longread-navigator'); ?> <strong><?php echo esc_html($diagnostics['diagnostics']['long_title']); ?></strong></li>
     </ul>
+    <p class="description"><?php esc_html_e('Estimates from saved content only. Dynamic markup and the final page DOM may differ.', 'c0dx-wp-longread-navigator'); ?></p>
     <p class="description"><code>class="c0dx-wln-point"</code>, <code>id="..."</code>, <code>data-nav-title="..."</code></p>
     <?php

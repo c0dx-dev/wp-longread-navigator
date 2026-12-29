@@ -1,0 +1,582 @@
+msgid ""
+msgstr "Project-Id-Version: WP Longread Navigator\nLanguage: ru_RU\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: views/settings-general.php
+msgid "A publication can override this setting. Manual mode also permits explicit placement using the navigation shortcode."
+msgstr "Эту настройку можно переопределить для отдельной публикации. В ручном режиме также можно явно разместить панель с помощью шорткода."
+
+#: views/settings-general.php
+msgid "Activation and content"
+msgstr "Включение и содержимое"
+
+#: views/settings-appearance.php
+msgid "Active item"
+msgstr "Активный пункт"
+
+#: views/settings-general.php
+msgid "Add WordPress admin bar height to offset"
+msgstr "Учитывать высоту панели администратора WordPress"
+
+#: views/help.php
+msgid "Add the navigation class to a heading or another element. Use a unique explicit ID for permanent links; if the ID is omitted, the script generates one when building the panel. A short label and a level are optional."
+msgstr "Добавьте класс навигации к заголовку или другому элементу. Для постоянных ссылок указывайте уникальный ID. Если ID не задан, скрипт создаст его при построении панели. Краткое название и уровень необязательны."
+
+#: assets/js/editor-gutenberg.js
+msgid "Add this heading to longread navigation"
+msgstr "Добавить этот заголовок в навигацию"
+
+#: includes/editors.php
+msgid "Add to longread navigation"
+msgstr "Добавить в навигацию по статье"
+
+#: views/settings-appearance.php
+msgid "Adjust only if the panel appears behind or above other site elements incorrectly."
+msgstr "Изменяйте, только если панель неправильно располагается поверх других элементов сайта или под ними."
+
+#: includes/admin.php
+msgid "After content"
+msgstr "После содержимого"
+
+#: assets/js/editor-gutenberg.js includes/editors.php
+msgid "Anchor ID"
+msgstr "ID якоря"
+
+#: views/settings.php
+msgid "Appearance"
+msgstr "Внешний вид"
+
+#: views/settings-appearance.php
+msgid "Applies when truncation is enabled. Diagnostics also use this limit."
+msgstr "Действует при включённом сокращении названий. Этот предел также учитывается в диагностике."
+
+#: views/settings-general.php
+msgid "Automatic: enabled for selected post types"
+msgstr "Автоматически: включено для выбранных типов записей"
+
+#: views/settings-appearance.php
+msgid "Background"
+msgstr "Фон"
+
+#: includes/admin.php
+msgid "Before content"
+msgstr "Перед содержимым"
+
+#: views/settings-general.php
+msgid "Behavior"
+msgstr "Поведение"
+
+#: views/settings-appearance.php
+msgid "Border"
+msgstr "Граница"
+
+#: views/settings-appearance.php
+msgid "Border radius"
+msgstr "Скругление углов"
+
+#: views/settings-general.php
+msgid "By default, settings and per-post navigation settings are retained for reinstallation. Enabling this option permanently removes them on uninstall. Deactivation always retains data. Publication content, markup, anchors and shortcodes are never changed by uninstall."
+msgstr "По умолчанию глобальные и индивидуальные настройки сохраняются для повторной установки. Включение этой опции приведёт к их безвозвратному удалению при удалении плагина. При деактивации данные всегда сохраняются. Содержимое публикаций, разметка, якоря и шорткоды не изменяются."
+
+#: includes/updater.php views/update-status.php
+msgid "Check for updates"
+msgstr "Проверить обновления"
+
+#: views/settings-appearance.php
+msgid "Choose how the panel appears on narrow screens. Placement can also be overridden for a publication."
+msgstr "Выберите способ отображения панели на узких экранах. Его также можно переопределить для отдельной публикации."
+
+#: views/settings-general.php
+msgid "Close mobile panel after click"
+msgstr "Сворачивать мобильную панель после перехода"
+
+#: views/settings-appearance.php
+msgid "Colors"
+msgstr "Цвета"
+
+#: includes/settings.php views/navigation.php
+msgid "Content"
+msgstr "Содержание"
+
+#: views/settings.php
+msgid "Controlled navigation for long articles based on manually marked anchors."
+msgstr "Навигация по длинным статьям на основе размеченных вручную элементов."
+
+#: c0dx-wp-longread-navigator.php
+msgid "Controlled navigation panel for long WordPress articles based on manually marked anchors."
+msgstr "Панель навигации по длинным статьям WordPress на основе размеченных вручную элементов."
+
+#: includes/updater.php
+msgid "Could not check for updates (GitHub HTTP %d)."
+msgstr "Не удалось проверить обновления (GitHub HTTP %d)."
+
+#: includes/updater.php
+msgid "Could not check for updates. Check connectivity to GitHub and try again."
+msgstr "Не удалось проверить обновления. Проверьте доступ к GitHub и повторите попытку."
+
+#: views/settings-general.php
+msgid "Data retention"
+msgstr "Сохранение данных"
+
+#: views/settings-general.php
+msgid "Default state"
+msgstr "Состояние по умолчанию"
+
+#: views/settings-general.php
+msgid "Delete plugin data when uninstalling the plugin"
+msgstr "Удалять данные плагина при его удалении"
+
+#: views/help.php
+msgid "Description and examples"
+msgstr "Описание и примеры"
+
+#: views/post-settings.php views/settings-appearance.php
+msgid "Desktop display"
+msgstr "Отображение на компьютере"
+
+#: views/settings-general.php
+msgid "Desktop scroll offset"
+msgstr "Отступ при прокрутке на компьютере"
+
+#: views/help.php
+msgid "Detailed description"
+msgstr "Подробное описание"
+
+#: views/help.php
+msgid "Details"
+msgstr "Подробности"
+
+#: views/help.php
+msgid "Diagnostics"
+msgstr "Диагностика"
+
+#: views/post-settings.php
+msgid "Diagnostics based on saved content"
+msgstr "Диагностика сохранённого содержимого"
+
+#: views/settings-appearance.php
+msgid "Disable only when supplying your own styles. The navigation script still runs."
+msgstr "Отключайте, только если используете собственные стили. Скрипт навигации продолжит работать."
+
+#: includes/admin.php views/post-settings.php
+msgid "Disabled"
+msgstr "Отключено"
+
+#: views/settings-general.php
+msgid "Distance from the top of the viewport when navigating to a section. Account for a fixed site header."
+msgstr "Отступ от верхнего края области просмотра при переходе к разделу. Учитывайте фиксированную шапку сайта."
+
+#: includes/admin.php
+msgid "Dropdown block"
+msgstr "Раскрывающийся блок"
+
+#: views/help.php
+msgid "Editors"
+msgstr "Редакторы"
+
+#: views/post-settings.php
+msgid "Empty titles:"
+msgstr "Пустые названия:"
+
+#: views/post-settings.php
+msgid "Enabled"
+msgstr "Включено"
+
+#: views/post-settings.php
+msgid "Estimates from saved content only. Dynamic markup and the final page DOM may differ."
+msgstr "Это оценка по сохранённому содержимому. Динамическая разметка и итоговый DOM страницы могут отличаться."
+
+#: includes/admin.php
+msgid "Fixed left"
+msgstr "Фиксированная панель слева"
+
+#: includes/admin.php
+msgid "Fixed right"
+msgstr "Фиксированная панель справа"
+
+#: includes/admin.php
+msgid "Floating button"
+msgstr "Плавающая кнопка"
+
+#: views/settings-appearance.php
+msgid "Font size"
+msgstr "Размер шрифта"
+
+#: views/settings-appearance.php
+msgid "For a fixed side panel, make sure the theme leaves enough space beside the article."
+msgstr "Для фиксированной боковой панели убедитесь, что тема оставляет достаточно свободного места рядом со статьёй."
+
+#: views/settings.php
+msgid "General"
+msgstr "Основные"
+
+#: views/update-status.php
+msgid "GitHub releases"
+msgstr "Релизы на GitHub"
+
+#: includes/updater.php
+msgid "GitHub reports a newer release, but WordPress has not offered the update. Check access to WordPress.org and refresh the update check."
+msgstr "На GitHub есть более новая версия, однако WordPress не предложил обновление. Проверьте доступ к WordPress.org и повторите проверку."
+
+#: views/help.php
+msgid "HTML markup"
+msgstr "HTML-разметка"
+
+#: views/settings-general.php
+msgid "Highlight active section"
+msgstr "Подсвечивать активный раздел"
+
+#: views/help.php
+msgid "How navigation works"
+msgstr "Как работает навигация"
+
+#: views/post-settings.php
+msgid "IDs to be generated (estimate):"
+msgstr "ID для автоматической генерации (оценка):"
+
+#: views/help.php
+msgid "In the block editor, select a Heading block and open the Longread navigation controls. In the classic editor, use the Nav point button on the toolbar. You may also add the markup directly in an HTML editor."
+msgstr "В редакторе блоков выберите блок «Заголовок» и откройте настройки «Навигация по статье». В классическом редакторе используйте кнопку «Точка навигации» на панели инструментов. Разметку также можно добавить напрямую в HTML-редакторе."
+
+#: views/help.php
+msgid "Individual publication settings"
+msgstr "Индивидуальные настройки публикации"
+
+#: includes/admin.php
+msgid "Inside content, after first paragraph"
+msgstr "Внутри содержимого, после первого абзаца"
+
+#: includes/admin.php
+msgid "Insufficient permissions."
+msgstr "Недостаточно прав."
+
+#: includes/settings.php
+msgid "Invalid settings section. Changes were not saved."
+msgstr "Некорректный раздел настроек. Изменения не сохранены."
+
+#: views/update-status.php
+msgid "Last check"
+msgstr "Последняя проверка"
+
+#: assets/js/editor-gutenberg.js
+msgid "Leave empty to generate an ID on the page. Latin letters, numbers and hyphens are recommended."
+msgstr "Оставьте пустым для автоматической генерации ID на странице. Рекомендуются латинские буквы, цифры и дефисы."
+
+#: includes/editors.php
+msgid "Level"
+msgstr "Уровень"
+
+#: views/settings-appearance.php
+msgid "Load plugin CSS"
+msgstr "Подключать CSS плагина"
+
+#: views/post-settings.php
+msgid "Long titles:"
+msgstr "Длинные названия:"
+
+#: assets/js/editor-gutenberg.js
+msgid "Longread navigation"
+msgstr "Навигация по статье"
+
+#: includes/editors.php
+msgid "Longread navigation point"
+msgstr "Точка навигации по статье"
+
+#: includes/admin.php
+msgid "Manual / shortcode only"
+msgstr "Только вручную (шорткод)"
+
+#: views/help.php
+msgid "Manual IDs are never renamed. If IDs are duplicated, only the first valid DOM target can be included. Automatically generated IDs avoid existing IDs. Heading tags do not automatically set the navigation hierarchy; enable levels and mark them explicitly."
+msgstr "ID, заданные вручную, не переименовываются. При дублировании ID в навигацию может войти только первый подходящий элемент в DOM. Автоматически создаваемые ID не совпадают с уже занятыми. Теги заголовков не определяют иерархию автоматически: включите уровни и укажите их явно."
+
+#: views/settings-general.php
+msgid "Manual: enable per post"
+msgstr "Вручную: включать для отдельных публикаций"
+
+#: views/help.php
+msgid "Mark a point without writing HTML:"
+msgstr "Разметка точки без написания HTML:"
+
+#: views/settings-appearance.php
+msgid "Max item title length"
+msgstr "Максимальная длина названия пункта"
+
+#: views/post-settings.php views/settings-appearance.php
+msgid "Mobile display"
+msgstr "Отображение на мобильных устройствах"
+
+#: views/settings-general.php
+msgid "Mobile scroll offset"
+msgstr "Отступ при прокрутке на мобильных устройствах"
+
+#: views/settings-appearance.php
+msgid "Muted text"
+msgstr "Второстепенный текст"
+
+#: includes/editors.php
+msgid "Nav point"
+msgstr "Точка навигации"
+
+#: views/settings-general.php
+msgid "Navigation is available only for the selected public post types."
+msgstr "Навигация доступна только для выбранных публичных типов записей."
+
+#: views/settings-appearance.php
+msgid "Navigation labels"
+msgstr "Названия пунктов"
+
+#: assets/js/editor-gutenberg.js
+msgid "Navigation level"
+msgstr "Уровень навигации"
+
+#: views/settings-general.php
+msgid "Navigation levels (experimental)"
+msgstr "Уровни навигации (экспериментально)"
+
+#: includes/editors.php
+msgid "Navigation point"
+msgstr "Точка навигации"
+
+#: views/post-settings.php
+msgid "Navigation points:"
+msgstr "Точки навигации:"
+
+#: views/settings-general.php
+msgid "Navigation title"
+msgstr "Заголовок панели"
+
+#: views/update-status.php
+msgid "No data"
+msgstr "Нет данных"
+
+#: includes/updater.php
+msgid "No eligible release with a valid installation package was found."
+msgstr "Не найден подходящий релиз с корректным установочным пакетом."
+
+#: includes/updater.php
+msgid "No newer stable version is available."
+msgstr "Более новой стабильной версии нет."
+
+#: includes/updater.php
+msgid "No recent update check. Check for updates to refresh the status."
+msgstr "Нет результатов недавней проверки. Проверьте обновления для получения актуального статуса."
+
+#: includes/updater.php
+msgid "No stable release found (GitHub HTTP 404)."
+msgstr "Стабильный релиз не найден (GitHub HTTP 404)."
+
+#: views/settings.php
+msgid "Only settings on this tab are saved."
+msgstr "Сохраняются только настройки текущей вкладки."
+
+#: views/help.php
+msgid "Overview"
+msgstr "Обзор"
+
+#: views/settings-appearance.php
+msgid "Padding"
+msgstr "Внутренний отступ"
+
+#: views/post-settings.php
+msgid "Panel title override"
+msgstr "Свой заголовок панели"
+
+#: views/settings-appearance.php
+msgid "Panel width"
+msgstr "Ширина панели"
+
+#: views/help.php
+msgid "Place the panel manually. For explicit mobile placement, use the context parameter. Points are still collected only from the current publication. Manual placement does not override an explicitly disabled publication."
+msgstr "Для ручного размещения панели используйте шорткод. Для явного размещения мобильной панели укажите параметр context. Точки по-прежнему собираются только из текущей публикации. Шорткод не отменяет явное отключение навигации в публикации."
+
+#: views/settings-appearance.php
+msgid "Placement"
+msgstr "Расположение"
+
+#: views/settings.php
+msgid "Plugin settings"
+msgstr "Настройки плагина"
+
+#: views/update-status.php
+msgid "Plugin updates"
+msgstr "Обновления плагина"
+
+#: views/settings-general.php
+msgid "Post types"
+msgstr "Типы записей"
+
+#: views/post-settings.php
+msgid "Repeated manual IDs in saved content:"
+msgstr "Повторяющиеся ручные ID в сохранённом содержимом:"
+
+#: views/settings.php
+msgid "Reset settings"
+msgstr "Сброс настроек"
+
+#: views/settings.php
+msgid "Reset to defaults"
+msgstr "Восстановить настройки по умолчанию"
+
+#: views/settings.php
+msgid "Restores all global settings, including appearance and the data retention option. Individual publication settings and content are not changed."
+msgstr "Восстанавливает все глобальные параметры, включая внешний вид и опцию сохранения данных. Индивидуальные настройки и содержимое публикаций не изменяются."
+
+#: includes/updater.php
+msgid "Return to WP Longread Navigator settings"
+msgstr "Вернуться к настройкам WP Longread Navigator"
+
+#: views/settings.php
+msgid "Save settings"
+msgstr "Сохранить настройки"
+
+#: includes/frontend.php
+msgid "Section"
+msgstr "Раздел"
+
+#: views/help.php
+msgid "Section heading"
+msgstr "Заголовок раздела"
+
+#: views/help.php
+msgid "Select the supported post types and enable navigation globally or for an individual publication. Only explicitly marked elements inside the current publication are collected, in their actual page order. Ordinary headings are ignored. If no valid points are found, the panel stays hidden."
+msgstr "Выберите поддерживаемые типы записей и включите навигацию глобально или для отдельной публикации. В список включаются только явно размеченные элементы текущей публикации в порядке их расположения на странице. Обычные заголовки игнорируются. Если подходящих точек нет, панель остаётся скрытой."
+
+#: includes/admin.php
+msgid "Settings"
+msgstr "Настройки"
+
+#: views/settings.php
+msgid "Settings have been reset."
+msgstr "Настройки сброшены."
+
+#: includes/editors.php
+msgid "Short title"
+msgstr "Краткое название"
+
+#: assets/js/editor-gutenberg.js
+msgid "Short title in navigation"
+msgstr "Краткое название в навигации"
+
+#: views/help.php
+msgid "Shortcodes"
+msgstr "Шорткоды"
+
+#: views/settings-appearance.php
+msgid "Size and spacing"
+msgstr "Размеры и отступы"
+
+#: views/settings-general.php
+msgid "Smooth scrolling"
+msgstr "Плавная прокрутка"
+
+#: views/settings-appearance.php
+msgid "Stacking order (z-index)"
+msgstr "Порядок наложения (z-index)"
+
+#: views/post-settings.php
+msgid "State"
+msgstr "Состояние"
+
+#: views/settings-appearance.php
+msgid "Stylesheet"
+msgstr "Таблица стилей"
+
+#: views/settings-appearance.php
+msgid "Text"
+msgstr "Текст"
+
+#: includes/updater.php
+msgid "The WP Longread Navigator update package has an unexpected structure or version."
+msgstr "Установочный пакет WP Longread Navigator имеет неожиданную структуру или версию."
+
+#: views/help.php
+msgid "The editor diagnostics inspect saved HTML and point shortcodes without executing them. Counts are estimates: dynamic content, other page elements and the final DOM may change the result. Inspect the published page to verify the actual panel and links."
+msgstr "Диагностика в редакторе анализирует сохранённый HTML и шорткоды точек без их выполнения. Счётчики приблизительные: динамическое содержимое, другие элементы страницы и итоговый DOM могут влиять на результат. Проверяйте панель и ссылки на опубликованной странице."
+
+#: views/help.php
+msgid "The publication settings can inherit the global defaults or override the state, desktop and mobile display, and panel title. Explicitly disabling navigation prevents both automatic and manual panel output; the publication markup is retained."
+msgstr "Настройки публикации могут наследовать глобальные значения или переопределять состояние, отображение на компьютере и мобильных устройствах, а также заголовок панели. Явное отключение исключает как автоматический, так и ручной вывод панели. Разметка публикации сохраняется."
+
+#: views/settings-general.php
+msgid "The title can be overridden in individual publications."
+msgstr "Заголовок можно переопределить в отдельных публикациях."
+
+#: views/settings-appearance.php
+msgid "Truncate long item titles"
+msgstr "Сокращать длинные названия пунктов"
+
+#: views/settings-general.php
+msgid "Update URL hash on click"
+msgstr "Обновлять якорь в URL при переходе"
+
+#: views/settings-general.php
+msgid "Update URL hash on scroll"
+msgstr "Обновлять якорь в URL при прокрутке"
+
+#: includes/updater.php
+msgid "Update available: %s."
+msgstr "Доступно обновление: %s."
+
+#: views/update-status.php
+msgid "Update now"
+msgstr "Обновить сейчас"
+
+#: views/settings-general.php
+msgid "Update the URL fragment automatically while scrolling through sections."
+msgstr "Автоматически изменять фрагмент URL при прокрутке между разделами."
+
+#: views/settings-general.php
+msgid "Use explicitly marked levels from 1 to 6. Heading tags do not determine the navigation level."
+msgstr "Использовать явно заданные уровни от 1 до 6. Теги заголовков не определяют уровень навигации."
+
+#: views/post-settings.php
+msgid "Use global default"
+msgstr "По умолчанию"
+
+#: includes/admin.php
+msgid "Use global setting"
+msgstr "Использовать глобальную настройку"
+
+#: views/settings-general.php
+msgid "Use the section anchor in the URL when a navigation link is clicked."
+msgstr "При переходе по пункту навигации добавлять якорь раздела в URL."
+
+#: includes/updater.php
+msgid "Version %s requires a newer WordPress or PHP version."
+msgstr "Для версии %s требуется более новая версия WordPress или PHP."
+
+#: includes/updater.php
+msgid "WP Longread Navigator cannot verify an overridden update download."
+msgstr "WP Longread Navigator не может проверить скачивание обновления, переопределённое другим компонентом."
+
+#: includes/updater.php
+msgid "WP Longread Navigator update checksum does not match."
+msgstr "Контрольная сумма обновления WP Longread Navigator не совпадает."
+
+#: includes/updater.php
+msgid "WP Longread Navigator update is no longer newer than the installed version. Check for updates again."
+msgstr "Предлагаемая версия WP Longread Navigator уже не новее установленной. Повторите проверку обновлений."
+
+#: includes/updater.php
+msgid "WP Longread Navigator update metadata is missing or invalid. Check for updates again."
+msgstr "Метаданные обновления WP Longread Navigator отсутствуют или некорректны. Повторите проверку обновлений."
+
+#: views/post-settings.php
+msgid "Without ID:"
+msgstr "Без ID:"
+
+#: includes/updater.php
+msgid "You are not allowed to update plugins."
+msgstr "У вас нет прав на обновление плагинов."
+
+#: includes/admin.php
+msgid "c0dx Longread Nav"
+msgstr "Longread Navigator"
+
+#: c0dx-wp-longread-navigator.php includes/admin.php
+msgid "c0dx: WP Longread Navigator"
+msgstr "c0dx: WP Longread Navigator"
+
+#: views/settings-appearance.php
+msgid "characters"
+msgstr "символов"

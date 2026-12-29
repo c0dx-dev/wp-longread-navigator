@@ -118,3 +118,35 @@ function c0dx_wln_sanitize_options($input) {
 
     return $out;
 }
+
+/** Only the fields of the submitted tab may change; unchecked boxes on that tab are off. */
+function c0dx_wln_setting_sections() {
+    return array(
+        'general' => array('enabled_post_types', 'default_state', 'nav_title', 'enable_levels',
+            'smooth_scroll', 'highlight_active', 'update_hash_click', 'update_hash_scroll',
+            'close_mobile_click', 'include_admin_bar', 'scroll_offset', 'mobile_scroll_offset', 'purge_on_uninstall'),
+        'appearance' => array('desktop_display', 'mobile_display', 'bg_color', 'text_color', 'muted_color',
+            'active_color', 'border_color', 'width', 'padding', 'radius', 'font_size', 'z_index',
+            'max_title_length', 'truncate_items', 'load_css'),
+    );
+}
+
+function c0dx_wln_sanitize_settings_submission($input) {
+    // Programmatic full saves (including reset) retain the existing sanitizer contract.
+    if (!is_array($input) || !array_key_exists('_section', $input)) {
+        return c0dx_wln_sanitize_options($input);
+    }
+
+    $sections = c0dx_wln_setting_sections();
+    $section = $input['_section'];
+    $current = array_intersect_key(c0dx_wln_get_options(), c0dx_wln_defaults());
+    if (!is_string($section) || !isset($sections[$section])) {
+        add_settings_error(C0DX_WLN_OPTION, 'c0dx_wln_invalid_section',
+            __('Invalid settings section. Changes were not saved.', 'c0dx-wp-longread-navigator'));
+        return $current;
+    }
+
+    $keys = array_flip($sections[$section]);
+    $clean = c0dx_wln_sanitize_options(array_intersect_key($input, $keys));
+    return array_replace($current, array_intersect_key($clean, $keys));
+}

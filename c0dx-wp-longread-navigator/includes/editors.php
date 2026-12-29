@@ -52,7 +52,8 @@ function c0dx_wln_tinymce_hooks($screen) {
 }
 
 function c0dx_wln_tinymce_init($settings) {
-    $settings['c0dx_wln_i18n'] = array(
+    // WordPress _WP_Editors::_parse_init expects a JSON object string, not an array.
+    $settings['c0dx_wln_i18n'] = wp_json_encode(array(
         'buttonText' => __('Nav point', 'c0dx-wp-longread-navigator'),
         'buttonTooltip' => __('Add to longread navigation', 'c0dx-wp-longread-navigator'),
         'dialogTitle' => __('Longread navigation point', 'c0dx-wp-longread-navigator'),
@@ -60,7 +61,7 @@ function c0dx_wln_tinymce_init($settings) {
         'shortTitle' => __('Short title', 'c0dx-wp-longread-navigator'),
         'level' => __('Level', 'c0dx-wp-longread-navigator'),
         'fallbackText' => __('Navigation point', 'c0dx-wp-longread-navigator'),
-    );
+    ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
     return $settings;
 }
 

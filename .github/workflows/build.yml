@@ -24,6 +24,7 @@ jobs:
           persist-credentials: false
       - name: Build exact commit and check JavaScript syntax
         run: |
+          python3 tools/build-translations.py --check
           bash tools/build.sh "$GITHUB_SHA"
           for file in c0dx-wp-longread-navigator/assets/js/*.js; do node --check "$file"; done
           node tests/editor.cjs
@@ -110,6 +111,8 @@ jobs:
             wp eval-file "$GITHUB_WORKSPACE/tests/native-update.php" "$candidate"
             wp plugin install "$candidate" --force --activate
           fi
+          wp eval-file "$GITHUB_WORKSPACE/tests/settings-tabs.php"
+          php "$GITHUB_WORKSPACE/tests/localization.php" "$RUNNER_TEMP/wp"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp.php"
           for mode in auto manual-before manual-after css-off; do
             wp eval-file "$GITHUB_WORKSPACE/tests/resources.php" "$mode"
