@@ -840,3 +840,138 @@ msgstr "Частые вопросы"
 
 msgid "Slide-out panel"
 msgstr "Выезжающая панель"
+
+msgid "List appearance"
+msgstr "Оформление списка"
+
+msgid "Open button"
+msgstr "Кнопка открытия"
+
+msgid "Show on button"
+msgstr "На кнопке"
+
+msgid "Icon only"
+msgstr "Только иконка"
+
+msgid "Text only"
+msgstr "Только текст"
+
+msgid "Icon and text"
+msgstr "Иконка и текст"
+
+msgid "Button label"
+msgstr "Текст кнопки"
+
+msgid "Panel title"
+msgstr "Заголовок панели"
+
+msgid "Text orientation"
+msgstr "Расположение текста"
+
+msgid "Horizontal"
+msgstr "Горизонтально"
+
+msgid "Vertical"
+msgstr "Вертикально"
+
+msgid "Button icon"
+msgstr "Иконка"
+
+msgid "Minimum size"
+msgstr "Мин. размер"
+
+msgid "Icon size"
+msgstr "Размер иконки"
+
+msgid "Text size"
+msgstr "Размер текста"
+
+msgid "Border width"
+msgstr "Толщина рамки"
+
+msgid "Button background"
+msgstr "Фон кнопки"
+
+msgid "Icon color"
+msgstr "Цвет иконки"
+
+msgid "Text color"
+msgstr "Цвет текста"
+
+msgid "Border color"
+msgstr "Цвет рамки"
+
+msgid "Choose from media library"
+msgstr "Выбрать в медиатеке"
+
+msgid "Use image"
+msgstr "Использовать изображение"
+
+msgid "Image unavailable. Choose a PNG, JPEG, GIF, WebP or AVIF image."
+msgstr "Изображение недоступно. Выберите PNG, JPEG, GIF, WebP или AVIF."
+
+msgid "Enter a plain text label."
+msgstr "Введите текст без разметки."
+
+msgid "List"
+msgstr "Список"
+
+msgid "Numbers"
+msgstr "Нумерация"
+
+msgid "Menu"
+msgstr "Меню"
+
+msgid "Book"
+msgstr "Книга"
+
+msgid "Bookmark"
+msgstr "Закладка"
+
+msgid "Sections"
+msgstr "Разделы"
+
+msgid "Grid"
+msgstr "Сетка"
+
+msgid "Arrow"
+msgstr "Стрелка"
+
+msgid "HEX or RGBA, e.g. #156ac0 or rgba(21, 106, 192, 0.6)"
+msgstr "HEX или RGBA, например #156ac0 или rgba(21, 106, 192, 0.6)"
+
+msgid "Enter a valid HEX, RGB or RGBA color."
+msgstr "Укажите цвет в формате HEX, RGB или RGBA."
+
+msgid "Color picker"
+msgstr "Палитра"
+
+msgid "Solid"
+msgstr "Цвет"
+
+msgid "Gradient"
+msgstr "Градиент"
+
+msgid "Gradient color"
+msgstr "Цвет градиента"
+
+msgid "Add color"
+msgstr "Добавить цвет"
+
+msgid "Remove middle color"
+msgstr "Убрать средний"
+
+msgid "Angle in degrees"
+msgstr "Угол в градусах"
+
+msgid "Direction"
+msgstr "Направление"
+
+msgid "Saturation and brightness. Use the arrow keys."
+msgstr "Насыщенность и яркость. Используйте стрелки."
+
+msgid "Hue"
+msgstr "Тон"
+
+msgid "Opacity"
+msgstr "Непрозрачность"

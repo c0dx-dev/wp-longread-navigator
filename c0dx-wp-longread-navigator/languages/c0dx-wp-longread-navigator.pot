@@ -25,6 +25,10 @@ msgstr ""
 msgid "Add WordPress admin bar height to offset"
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Add color"
+msgstr ""
+
 #: views/help.php
 msgid "Add the navigation class to a heading or another element. Use a unique explicit ID for permanent links; if the ID is omitted, the script generates one when building the panel. A short label and a level are optional."
 msgstr ""
@@ -49,6 +53,10 @@ msgstr ""
 msgid "Anchor ID"
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Angle in degrees"
+msgstr ""
+
 #: views/settings.php
 msgid "Appearance"
 msgstr ""
@@ -59,6 +67,10 @@ msgstr ""
 
 #: includes/studio-labels.php
 msgid "Apply"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Arrow"
 msgstr ""
 
 #: views/settings-general.php
@@ -85,12 +97,28 @@ msgstr ""
 msgid "Behavior"
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Book"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Bookmark"
+msgstr ""
+
 #: views/settings-appearance.php
 msgid "Border"
 msgstr ""
 
-#: views/settings-appearance.php
+#: includes/studio-labels.php
+msgid "Border color"
+msgstr ""
+
+#: includes/studio-labels.php views/settings-appearance.php
 msgid "Border radius"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Border width"
 msgstr ""
 
 #: includes/studio-labels.php
@@ -99,6 +127,18 @@ msgstr ""
 
 #: includes/studio-labels.php
 msgid "Bottom right"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Button background"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Button icon"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Button label"
 msgstr ""
 
 #: views/settings-general.php
@@ -121,6 +161,10 @@ msgstr ""
 msgid "Choose a preset or customize the list. Placement and the panel title are saved separately from styles."
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Choose from media library"
+msgstr ""
+
 #: views/settings-appearance.php
 msgid "Choose how the panel appears on narrow screens. Placement can also be overridden for a publication."
 msgstr ""
@@ -135,6 +179,10 @@ msgstr ""
 
 #: includes/studio-labels.php
 msgid "Collapsible list"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Color picker"
 msgstr ""
 
 #: includes/studio-labels.php
@@ -233,6 +281,10 @@ msgstr ""
 msgid "Diagnostics based on saved content"
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Direction"
+msgstr ""
+
 #: views/settings-appearance.php
 msgid "Disable only when supplying your own styles. The navigation script still runs."
 msgstr ""
@@ -270,7 +322,15 @@ msgid "End color"
 msgstr ""
 
 #: includes/studio-labels.php
+msgid "Enter a plain text label."
+msgstr ""
+
+#: includes/studio-labels.php
 msgid "Enter a unique name without markup."
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Enter a valid HEX, RGB or RGBA color."
 msgstr ""
 
 #: views/post-settings.php
@@ -313,6 +373,22 @@ msgstr ""
 msgid "GitHub reports a newer release, but WordPress has not offered the update. Check access to WordPress.org and refresh the update check."
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Gradient"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Gradient color"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Grid"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "HEX or RGBA, e.g. #156ac0 or rgba(21, 106, 192, 0.6)"
+msgstr ""
+
 #: views/help.php
 msgid "HTML markup"
 msgstr ""
@@ -325,8 +401,16 @@ msgstr ""
 msgid "Highlight background"
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Horizontal"
+msgstr ""
+
 #: views/help.php
 msgid "How navigation works"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Hue"
 msgstr ""
 
 #: includes/studio-labels.php
@@ -335,6 +419,26 @@ msgstr ""
 
 #: views/post-settings.php
 msgid "IDs to be generated (estimate):"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Icon and text"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Icon color"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Icon only"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Icon size"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Image unavailable. Choose a PNG, JPEG, GIF, WebP or AVIF image."
 msgstr ""
 
 #: views/help.php
@@ -390,6 +494,14 @@ msgid "Light"
 msgstr ""
 
 #: includes/studio-labels.php
+msgid "List"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "List appearance"
+msgstr ""
+
+#: includes/studio-labels.php
 msgid "List markers"
 msgstr ""
 
@@ -434,7 +546,15 @@ msgid "Max item title length"
 msgstr ""
 
 #: includes/studio-labels.php
+msgid "Menu"
+msgstr ""
+
+#: includes/studio-labels.php
 msgid "Middle color"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Minimum size"
 msgstr ""
 
 #: includes/studio-labels.php
@@ -522,19 +642,35 @@ msgid "No stable release found (GitHub HTTP 404)."
 msgstr ""
 
 #: includes/studio-labels.php
+msgid "Numbers"
+msgstr ""
+
+#: includes/studio-labels.php
 msgid "On hover"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Opacity"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Open button"
 msgstr ""
 
 #: views/help.php
 msgid "Overview"
 msgstr ""
 
-#: views/settings-appearance.php
+#: includes/studio-labels.php views/settings-appearance.php
 msgid "Padding"
 msgstr ""
 
 #: includes/studio-labels.php
 msgid "Panel appearance"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Panel title"
 msgstr ""
 
 #: views/settings-appearance.php
@@ -590,6 +726,10 @@ msgid "Quick placement"
 msgstr ""
 
 #: includes/studio-labels.php
+msgid "Remove middle color"
+msgstr ""
+
+#: includes/studio-labels.php
 msgid "Rename"
 msgstr ""
 
@@ -634,6 +774,10 @@ msgid "Right"
 msgstr ""
 
 #: includes/studio-labels.php
+msgid "Saturation and brightness. Use the arrow keys."
+msgstr ""
+
+#: includes/studio-labels.php
 msgid "Save"
 msgstr ""
 
@@ -673,6 +817,10 @@ msgstr ""
 msgid "Section markup"
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Sections"
+msgstr ""
+
 #: views/help.php
 msgid "Select the supported post types and enable navigation globally or for an individual publication. Only explicitly marked elements inside the current publication are collected, in their actual page order. Ordinary headings are ignored. If no valid points are found, the panel stays hidden."
 msgstr ""
@@ -710,6 +858,10 @@ msgid "Show border"
 msgstr ""
 
 #: includes/studio-labels.php
+msgid "Show on button"
+msgstr ""
+
+#: includes/studio-labels.php
 msgid "Side"
 msgstr ""
 
@@ -723,6 +875,10 @@ msgstr ""
 
 #: views/settings-general.php
 msgid "Smooth scrolling"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Solid"
 msgstr ""
 
 #: views/settings-appearance.php
@@ -755,6 +911,22 @@ msgstr ""
 
 #: views/settings-appearance.php
 msgid "Text"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Text color"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Text only"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Text orientation"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Text size"
 msgstr ""
 
 #: includes/updater.php
@@ -845,12 +1017,20 @@ msgstr ""
 msgid "Use global setting"
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Use image"
+msgstr ""
+
 #: views/settings-general.php
 msgid "Use the section anchor in the URL when a navigation link is clicked."
 msgstr ""
 
 #: includes/updater.php
 msgid "Version %s requires a newer WordPress or PHP version."
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Vertical"
 msgstr ""
 
 #: includes/studio-labels.php

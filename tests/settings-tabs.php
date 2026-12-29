@@ -82,6 +82,10 @@ wln_tabs_assert($combined['purge_on_uninstall'] === 0 && $combined['enabled_post
     && $combined['width'] === 365 && $combined['nav_title'] === 'Test', 'AJAX spans both panels');
 wln_tabs_assert(false === c0dx_wln_admin_payload($payload + array('_section' => 'general')), 'unexpected AJAX field rejected');
 $style = array('preset'=>'soft','scheme'=>'dark','marker'=>'roman','gap'=>0,'frame'=>false);
+$style += array('button_layout'=>'both','button_icon'=>'book','button_label'=>'Разделы',
+    'button_direction'=>'vertical','button_media'=>0,'button_symbol'=>24,
+    'button_bg'=>'linear-gradient(90deg,#ffcc007f,#22aa77,#3891ff)',
+    'button_text'=>'#33445588', 'bg_color'=>'linear-gradient(120deg,#f4f4f4,#facdee)');
 $pos = array('side'=>'left','offset'=>12,'position'=>50);
 $draft = array('style'=>$style, 'desktop'=>$pos, 'mobile'=>$pos,
     'library'=>array(array('name'=>'Тёмный стиль', 'style'=>$style)));
@@ -96,7 +100,11 @@ $stored = c0dx_wln_get_options();
 $public = c0dx_wln_public_design($stored);
 wln_tabs_assert(json_decode($stored['design'],true) == $draft && !isset($public['library']) &&
     $public['style']['gap'] === 0 && $public['style']['width'] === 365, 'style round trip without disclosing library');
-foreach (array(array('preset'=>'other'),array('gap'=>-1),array('hover'=>'url(x)'),array('script'=>'bad')) as $bad) {
+wln_tabs_assert($public['style']['bg_color'] === $style['bg_color'] && $public['style']['button_text'] === '#33445588',
+    'keep alpha, background gradients and launcher fields across saves');
+foreach (array(array('button_text'=>$style['button_bg']), array('button_ink'=>$style['button_bg']),
+    array('button_bg'=>'linear-gradient(400deg,#000000,#ffffff)'), array('button_media'=>'https://example.org'),
+    array('button_label'=>'<script>test</script>'), array('button_symbol'=>100),array('preset'=>'other'),array('gap'=>-1),array('hover'=>'url(x)'),array('script'=>'bad')) as $bad) {
     $payload['design'] = wp_json_encode(array_replace_recursive($draft, array('style'=>$bad)));
     wln_tabs_assert(false === c0dx_wln_admin_payload($payload), 'reject invalid style');
 }

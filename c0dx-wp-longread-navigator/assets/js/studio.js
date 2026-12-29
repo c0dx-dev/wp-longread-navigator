@@ -108,7 +108,7 @@
     root.append(scope,library,dialog,studio,gallery);
     panel.prepend(root);
 
-    const main = group(t.preset, true);
+    const main = group(t.styleGroup, true);
     function setting(parent, key, input, label) {
         fields[key] = input;
         const holder = row(parent,key,input,label);
@@ -197,31 +197,122 @@
     }
     setting(dimensions,'indent',control('number',0,40), t.indent + ' (px)');
     setting(dimensions,'gap',control('number',0,30), t.gap + ' (px)');
-    for (const key of ['heading','highlight','hover','bar','middle','end','underline']) {
+    for (const key of ['heading','highlight','hover','bar','underline']) {
         setting(colors,key,control('color'));
     }
+    const launch = group(t.launch);
+    groups[0].after(launch);
+    const images = t.images || {};
+    const layouts = ['icon','text','both'];
+    setting(launch,'button_layout',select(layouts));
+    const labelInput = control('text');
+    labelInput.maxLength = 40;
+    labelInput.placeholder = t.fromPanel;
+    setting(launch,'button_label',labelInput);
+    setting(launch,'button_direction',select(['horizontal','vertical']));
+    const iconChoice = control('hidden');
+    const iconRow = setting(launch,'button_icon',iconChoice);
+    const symbols = el('div','wln-symbols');
+    symbols.setAttribute('role','group');
+    symbols.setAttribute('aria-label',t.button_icon);
+    iconRow.append(symbols);
+    const media = control('hidden');
+    media.value = 0;
+    fields.button_media = media;
+    iconRow.append(media);
+    function chooseIcon(key,id = 0) {
+        iconChoice.value = key;
+        media.value = id;
+        commit();
+    }
+    design.icons.forEach(key=>{
+        const b = button('symbol','','button');
+        b.dataset.symbol = key;
+        b.title = t['icon_'+key];
+        b.setAttribute('aria-label',b.title);
+        b.append(design.icon(key));
+        b.onclick = () => chooseIcon(key);
+        symbols.append(b);
+    });
+    const upload = button('upload',t.upload);
+    const missing = el('p','description',t.missingImage);
+    iconRow.append(upload,missing);
+    upload.disabled = !window.wp || !window.wp.media;
+    upload.onclick = () => {
+        const picker = window.wp.media({title:t.upload,button:{text:t.useImage},multiple:false,
+            library:{type:['image/png','image/jpeg','image/webp','image/avif','image/gif']}});
+        picker.on('select', () => {
+            const item = picker.state().get('selection').first().toJSON();
+            if (!['image/png','image/jpeg','image/webp','image/avif','image/gif'].includes(item.mime)) {
+                window.alert(t.missingImage);
+                return;
+            }
+            images[item.id] = item.sizes?.medium?.url || item.url;
+            chooseIcon('custom',Number(item.id));
+        });
+        picker.open();
+    };
+    for (const [key,min,max] of [['button_size',32,96],['button_symbol',12,40],['button_font',10,24],
+        ['button_padding',0,24],['button_radius',0,48],['button_stroke',0,6]]) {
+        setting(launch,key,control('number',min,max),t[key]+' (px)');
+    }
+    for (const key of ['button_bg','button_ink','button_text','button_border']) setting(launch,key,control('color'));
+    const palettes = {};
     for (const [key,input] of Object.entries(fields)) {
-        if (key === 'preset' || key === 'scheme') continue;
+        if (input.type==='color') palettes[key] = window.c0dxWlnPalette.editor(input,key,t,commit);
+    }
+
+    function showLauncher(values) {
+        const visible = k => ['drawer','floating'].includes(field(k+'_display').value);
+        launch.hidden = !visible('desktop') && !visible('mobile');
+        const icon = values.button_layout !== 'text';
+        const text = values.button_layout !== 'icon';
+        for (const [key,show] of Object.entries({
+            button_direction:text, button_font:text, button_label:text, button_text:text,
+            button_icon:icon, button_symbol:icon, button_ink:icon, button_border:values.button_stroke>0
+        })) fields[key].parentElement.hidden = !show;
+        for (const b of symbols.children) b.setAttribute('aria-pressed',String(b.dataset.symbol===values.button_icon));
+        const src = images[values.button_media];
+        missing.hidden = values.button_icon!=='custom' || !!src;
+        upload.replaceChildren();
+        if (values.button_icon==='custom' && src) upload.append(design.icon('custom',src));
+        upload.append(document.createTextNode(t.upload));
+    }
+    launch.addEventListener('toggle',()=>{
+        if (launch.open && !launch.hidden && !['drawer','floating'].includes(field(device+'_display').value)) {
+            device = device==='mobile' ? 'desktop' : 'mobile';
+            render();
+        }
+    });
+
+    for (const [key,input] of Object.entries(fields)) {
+        if (key === 'preset' || key === 'scheme' || key === 'button_media') continue;
         const holder = input.closest('.c0dx-wln-field,.c0dx-wln-setting');
         const reset = button('fieldReset',t.fieldReset,'button-link');
         reset.setAttribute('aria-label',t.fieldReset + ' — ' + holder.querySelector('label').textContent);
         reset.addEventListener('click', () => {
+            if (key === 'button_icon') media.value = 0;
             write(input,defaults()[key]);
             commit();
         });
+        if (input.type==='checkbox') holder.classList.add('wln-check-row');
         holder.append(reset);
     }
 
-    const read = input => input.type === 'checkbox' ? input.checked :
+    const read = input => palettes[input.dataset.styleKey] ? palettes[input.dataset.styleKey].get() :
+        input===media ? Number(input.value) : input===labelInput ? input.value.trim().replace(/\s+/g,' ') :
+        input.type === 'checkbox' ? input.checked :
         input.type === 'number' ? Number(input.value) : input.value;
     function write(input,value) {
-        if (input.type === 'checkbox') input.checked = value;
+        if (palettes[input.dataset.styleKey]) palettes[input.dataset.styleKey].set(value);
+        else if (input.type === 'checkbox') input.checked = value;
         else input.value = value;
     }
     const defaults = () => design.preset(fields.preset.value, fields.scheme.value);
     const style = () => Object.fromEntries(Object.entries(fields).map(([key,input]) =>
         [key, input.validity.valid && input.value !== '' ? read(input) : defaults()[key]]));
-    function reflect(values) {
+    function reflect(raw) {
+        const values = design.resolve(raw);
         for (const [key,input] of Object.entries(fields)) write(input,values[key]);
         galleryScheme = values.scheme;
         drawGallery();
@@ -302,7 +393,7 @@
         });
         inner.append(el('div','c0dx-wln-nav__title',title),list);
         nav.append(toggle,inner);
-        design.decorate(nav,values,points,draft[device]);
+        design.decorate(nav,{...values,button_src:images[values.button_media]},points,draft[device]);
         return nav;
     }
 
@@ -375,16 +466,18 @@
         const mode = field(device + '_display').value;
         const conditional = {
             underline:key === 'minimal', bar:['accent','timeline'].includes(key),
-            highlight:['soft','outline','timeline','accent','gradient'].includes(key),
-            middle:key === 'gradient', end:key === 'gradient'
+            highlight:['soft','outline','accent'].includes(key)
         };
         fields.bar.previousElementSibling.textContent = key === 'timeline' ? t.node : t.bar;
-        fields.highlight.previousElementSibling.textContent = key === 'gradient' ? t.tint : t.highlight;
+        showLauncher(values);
         for (const [k,visible] of Object.entries(conditional)) fields[k].parentElement.hidden = !visible;
         const base = defaults();
         for (const [k,input] of Object.entries(fields)) {
-            const reset = input.closest('.c0dx-wln-field,.c0dx-wln-setting').querySelector('.button-link');
-            if (reset) reset.hidden = values[k] === base[k];
+            if (k==='button_media') continue;
+            const reset = input.closest('.c0dx-wln-field,.c0dx-wln-setting').querySelector('[data-action=fieldReset]');
+            if (reset && input.type==='checkbox') {
+                reset.style.visibility = values[k]===base[k] ? 'hidden' : 'visible';
+            } else if (reset) reset.hidden = values[k]===base[k];
         }
         for (const b of toolbar.querySelectorAll('button')) {
             const action = b.dataset.action;
@@ -396,7 +489,7 @@
         const old = paper.querySelector('.c0dx-wln-nav');
         const open = old && old.classList.contains('is-open');
         measure.disconnect();
-        if (old) old.remove();
+        if (old) { design.release(old); old.remove(); }
         if (!reader.parentNode) paper.append(reader);
         if (mode !== 'disabled') {
             const nav = sample(values,mode);
@@ -450,6 +543,9 @@
     });
     root.addEventListener('input', event => {
         const key = event.target.dataset.styleKey;
+        if (event.target===labelInput) {
+            labelInput.setCustomValidity(/[<>]|%[0-9a-f]{2}/i.test(labelInput.value) ? t.plainText : '');
+        }
         if (key === 'preset' || key === 'scheme') {
             const next = defaults();
             if (key === 'scheme') {
@@ -468,8 +564,16 @@
         render();
     });
     form.addEventListener('wln:tab', () => { if (!panel.hidden) render(); });
-    const first = {...design.preset(draft.style.preset,draft.style.scheme), ...draft.style};
-    shared.forEach(key => { first[key] = read(fields[key]); });
+    const first = {...draft.style};
+    shared.forEach(key => {
+        if (!hidden.value || first[key] === undefined || !palettes[key]) {
+            first[key] = palettes[key] ? fields[key].value : read(fields[key]);
+        }
+    });
+    if (!hidden.value) {
+        first.button_bg = first.bg_color;
+        first.button_border = first.border_color;
+    }
     reflect(first);
     libraryList();
     render();

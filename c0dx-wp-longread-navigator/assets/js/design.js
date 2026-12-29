@@ -15,7 +15,7 @@
         const text = tone('#273244','#e6eaf2');
         const muted = tone('#667186','#a6b0c2');
         const edge = tone('#dce2eb','#3e4858');
-        return {
+        const style = {
             preset: key, scheme, marker: 'auto', width: 316, padding: [16,19,20,16,18,19,14,21][i],
             indent: i ? 18 : 14, gap: 12, radius: [14,0,19,10,0,0,5,14][i], font_size: 14,
             frame: [0,3,7].includes(i), shadow: i === 0, collapse: i !== 0,
@@ -30,8 +30,97 @@
             highlight: [base,base,tone('#ded6fa','#504277'),tone('#f2edfc','#38314e'),base,
                 tone('#e3edff','#374c71'),tone('#c73f35','#b73b36'),tone('#fff2f8','#382338')][i],
             bar: i === 5 ? tone('#9bb1d7','#8196b7') : tone('#c73f35','#922f32'),
-            middle: tone('#5f3dcc','#b6a4ff'), end: tone('#b32173','#ff99cb')
+            button_layout:'icon', button_direction:'horizontal', button_icon:'list', button_media:0,
+            button_label:'', button_size:44, button_padding:8, button_radius:10, button_stroke:1,
+            button_font:14, button_symbol:20
         };
+        if (key==='gradient') {
+            style.bg_color='linear-gradient(135deg,'+style.bg_color+','+tone('#f7f6ff','#26233d')+','+style.highlight+')';
+            style.border_color='linear-gradient(45deg,#1cbaa2,#8072fa,#ed77af)';
+        }
+        style.button_ink = style.button_text = style.heading;
+        style.button_bg = style.bg_color;
+        style.button_border = style.border_color;
+        return style;
+    }
+
+    const paths = {
+        list:'M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13',
+        numbers:'M2 4l2-1v6M2 15a2 2 0 1 1 4 0l-4 5h4M10 6h12M10 17h12',
+        menu:'M3 5h18M3 12h18M3 19h18',
+        book:'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15',
+        bookmark:'M5 3h14v18l-7-5-7 5z',
+        lines:'M3 4h18M8 9h12M8 15h12M3 20h18',
+        grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+        arrow:'M4 12h16M13 5l7 7-7 7',
+        close:'M5 5l14 14M19 5L5 19'
+    };
+    function icon(key,src) {
+        if (key === 'custom' && src) {
+            const img = document.createElement('img');
+            img.alt = '';
+            img.src = src;
+            return img;
+        }
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns,'svg');
+        if (key === 'arrow') svg.dataset.arrow = '';
+        svg.setAttribute('viewBox','0 0 24 24');
+        svg.setAttribute('aria-hidden','true');
+        const path = document.createElementNS(ns,'path');
+        path.setAttribute('d',paths[key] || paths.list);
+        path.setAttribute('fill','none');
+        path.setAttribute('stroke','currentColor');
+        path.setAttribute('stroke-width','2');
+        path.setAttribute('stroke-linecap','round');
+        path.setAttribute('stroke-linejoin','round');
+        svg.append(path);
+        return svg;
+    }
+
+    // Fill in button settings for saved styles from the original designer.
+    function resolve(values) {
+        const s = {...preset(values.preset,values.scheme), ...values};
+        if (!values.button_layout) {
+            if (s.preset === 'gradient') {
+                const mid = s.scheme==='dark' ? '#26233d' : '#f7f6ff';
+                if (values.bg_color && !values.bg_color.startsWith('linear-gradient')) {
+                    s.bg_color = 'linear-gradient(135deg,'+values.bg_color+','+mid+','+s.highlight+')';
+                }
+                if (values.border_color && !values.border_color.startsWith('linear-gradient')) {
+                    s.border_color = 'linear-gradient(45deg,'+values.border_color+',#8072fa,#ed77af)';
+                }
+            }
+            s.button_bg = s.bg_color;
+            s.button_border = s.border_color;
+            s.button_ink = s.button_text = s.heading;
+        }
+        return s;
+    }
+
+    const widths = new ResizeObserver(entries => {
+        for (const {target} of entries) {
+            if (target.offsetWidth) target.parentElement.style.setProperty('--wln-room',(target.offsetWidth+8)+'px');
+        }
+    });
+    function release(nav) {
+        const button = nav.querySelector('.c0dx-wln-nav__toggle');
+        if (button) widths.unobserve(button);
+    }
+    function launcher(button,s,label) {
+        const text = s.button_label.trim() || label;
+        button.setAttribute('aria-label',s.button_layout==='icon' ? label : text);
+        button.dataset.layout = s.button_layout;
+        button.dataset.direction = s.button_direction;
+        button.replaceChildren();
+        const symbol = document.createElement('span');
+        symbol.className = 'wln-symbol';
+        symbol.append(icon(s.button_icon,s.button_src),icon('close'));
+        const caption = document.createElement('span');
+        caption.className = 'wln-button-caption';
+        caption.textContent = text;
+        button.append(symbol,caption);
+        widths.observe(button);
     }
 
     function roman(n) {
@@ -45,7 +134,7 @@
 
     function decorate(nav, values, points, placement) {
         const skin = values.preset;
-        const s = {...preset(skin, values.scheme), ...values};
+        const s = resolve(values);
         const i = keys.indexOf(skin);
         const marker = s.marker === 'auto' ? (['classic','minimal','timeline'].includes(skin) ? 'none' : 'decimal') : s.marker;
         const variable = (key, value) => nav.style.setProperty('--wln-' + key, value);
@@ -54,8 +143,15 @@
         nav.dataset.marker = marker;
         for (const [key, value] of Object.entries(s)) {
             if (typeof value === 'number') variable(key, value + 'px');
-            if (typeof value === 'string' && value.startsWith('#')) variable(key, value);
+            if (typeof value === 'string' && (value.startsWith('#') || value.startsWith('linear-gradient('))) {
+                variable(key, value);
+            }
         }
+        for (const k of ['border_color','button_border','highlight']) {
+            const paint = s[k];
+            variable(k+'-fill',paint.startsWith('#') ? 'linear-gradient('+paint+','+paint+')' : paint);
+        }
+        variable('ring',s.highlight.match(/#[a-f0-9]{6,8}/i)[0]);
         variable('head-size', (s.font_size + [1,4,3,2,4,3,3,4][i]) + 'px');
         variable('stroke', s.frame ? (i === 7 ? 2.5 : 1) + 'px' : '0px');
         variable('shadow', s.shadow ? '0 4px 12px rgba(16,36,72,.13)' : 'none');
@@ -107,20 +203,13 @@
             fold.addEventListener('click', () => expand(list.hidden));
             title.replaceWith(fold);
         }
-        if (skin === 'gradient') {
-            const heading = nav.querySelector('.c0dx-wln-nav__title');
-            const ink = document.createElement('span');
-            ink.className = 'wln-heading';
-            ink.textContent = heading.textContent;
-            heading.replaceChildren(ink);
-        }
         if (mode === 'drawer' || mode === 'floating') {
             const pos = placement || {side:'right', offset:16, position:100};
             nav.dataset.overlay = mode;
             nav.dataset.side = pos.side;
             variable('offset', pos.offset + 'px');
             variable('position', pos.position + '%');
-            toggle.setAttribute('aria-label', title.textContent);
+            launcher(toggle,s,title.textContent);
             toggle.addEventListener('click', () => {
                 const open = nav.classList.toggle('is-open');
                 toggle.setAttribute('aria-expanded', String(open));
@@ -128,5 +217,5 @@
         }
     }
 
-    window.c0dxWlnDesign = {names, keys, preset, decorate};
+    window.c0dxWlnDesign = {names, keys, preset, resolve, decorate, release, icon, icons:Object.keys(paths).filter(k=>k!=='close')};
 })();

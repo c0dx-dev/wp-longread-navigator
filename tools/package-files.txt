@@ -37,3 +37,4 @@ assets/js/studio.js
 assets/fonts/OFL.txt
 assets/fonts/inter-400.woff
 assets/fonts/inter-700.woff
+assets/js/palette.js

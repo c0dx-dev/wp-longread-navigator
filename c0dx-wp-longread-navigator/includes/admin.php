@@ -209,9 +209,25 @@ function c0dx_wln_admin_assets($hook) {
     // Replacing a build can change admin styles without changing the plugin version.
     if ($is_settings_page) {
         c0dx_wln_design_assets();
+        if (current_user_can('upload_files')) {
+            wp_enqueue_media();
+        }
+        $labels = require C0DX_WLN_DIR . 'includes/studio-labels.php';
+        $labels['images'] = array();
+        $design = json_decode(c0dx_wln_get_options()['design'], true);
+        $entries = $design['library'] ?? array();
+        $entries[] = array('style' => $design['style'] ?? array());
+        foreach ($entries as $entry) {
+            $id = $entry['style']['button_media'] ?? 0;
+            if ($id) {
+                $labels['images'][$id] = c0dx_wln_icon_src($id);
+            }
+        }
+        $palette = 'assets/js/palette.js';
+        wp_enqueue_script('c0dx-wln-palette', C0DX_WLN_URL . $palette, array(), (string) filemtime(C0DX_WLN_DIR . $palette), true);
         wp_enqueue_style('c0dx-wln-studio', C0DX_WLN_URL . 'assets/css/studio.css', array(), (string) filemtime(C0DX_WLN_DIR . 'assets/css/studio.css'));
-        wp_enqueue_script('c0dx-wln-studio', C0DX_WLN_URL . 'assets/js/studio.js', array('c0dx-wln-design'), (string) filemtime(C0DX_WLN_DIR . 'assets/js/studio.js'), true);
-        wp_localize_script('c0dx-wln-studio', 'c0dxWlnStudio', require C0DX_WLN_DIR . 'includes/studio-labels.php');
+        wp_enqueue_script('c0dx-wln-studio', C0DX_WLN_URL . 'assets/js/studio.js', array('c0dx-wln-design','c0dx-wln-palette'), (string) filemtime(C0DX_WLN_DIR . 'assets/js/studio.js'), true);
+        wp_localize_script('c0dx-wln-studio', 'c0dxWlnStudio', $labels);
         $js = 'assets/js/admin.js';
         wp_enqueue_script('c0dx-wln-admin', C0DX_WLN_URL . $js, array('c0dx-wln-studio'), (string) filemtime(C0DX_WLN_DIR . $js), true);
         wp_localize_script('c0dx-wln-admin', 'c0dxWlnAdmin', array(

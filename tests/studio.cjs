@@ -9,7 +9,7 @@ const screens = path.join(temp,'designer-screens');
 fs.mkdirSync(screens,{recursive:true});
 const assets = plugin + 'assets/';
 const link = file => '<link rel="stylesheet" href="file://' + file + '.css">';
-const scripts = ['design','studio','admin'].map(file => '<script src="file://' + assets + 'js/' + file + '.js"></script>').join('');
+const scripts = ['design','palette','studio','admin'].map(file => '<script src="file://' + assets + 'js/' + file + '.js"></script>').join('');
 const doc = '<!doctype html><meta charset="utf-8">' +
     ['wp-includes/css/dashicons','wp-includes/css/buttons','wp-admin/css/common','wp-admin/css/forms'].map(file => link(wp + file)).join('') +
     ['design','studio','admin'].map(file => link(assets+'css/'+file)).join('') +
@@ -49,6 +49,52 @@ async function exercise(view) {
         set(field('mobile_display'),'floating');
         q('[data-device="mobile"].wln-placement [data-action="tr"]').click();
         check(saved().mobile.position===0 && saved().mobile.side==='right' && saved().desktop.position===50,'independent placement');
+        const setStyle = (key,value) => set(q('#wln-style-'+key),value);
+        const box = q('#wln-style-shadow');
+        const rect = box.getBoundingClientRect();
+        box.click();
+        const moved = box.getBoundingClientRect();
+        check(moved.left===rect.left && moved.top===rect.top && rect.width>0,'reset moves checkbox');
+        box.click();
+        check(!q('input[type=color]'),'no native color dialogs');
+        const bg = field('bg_color');
+        const row = bg.closest('.wln-color-row');
+        row.closest('details').open = true;
+        row.querySelector('.wln-swatch').click();
+        row.querySelector('.wln-paint-mode button').click();
+        set(bg,'rgba(12, 34, 56, 0.5)');
+        check(saved().style.bg_color==='#0c223880','RGBA to hex with alpha');
+        set(bg,'#3698');
+        check(saved().style.bg_color==='#33669988','short hex with alpha');
+        set(bg,'rgba(999,0,1,1)');
+        check(!bg.validity.valid,'invalid color');
+        set(bg,'#f3edff');
+        row.querySelector('.wln-paint-mode button:last-child').click();
+        row.querySelector('.wln-stops button:nth-child(2)').click();
+        set(bg,'#c9eeff');
+        set(row.querySelector('input[type=number]'),'75');
+        check(saved().style.bg_color==='linear-gradient(75deg,#f3edff,#c9eeff)','gradient stops and angle');
+        check(!field('text_color').closest('.wln-color-row').querySelector('.wln-paint-mode'),'solid text');
+        check(document.documentElement.scrollWidth <= innerWidth,'color editor overflow');
+        row.closest('details').open = false;
+        const launch = q('#wln-style-button_layout').closest('details');
+        launch.open = true;
+        const centered = () => {
+            const trigger = q('.wln-paper .c0dx-wln-nav__toggle');
+            const glyph = [...trigger.querySelectorAll('svg')].find(el=>el.getBoundingClientRect().width);
+            const a = trigger.getBoundingClientRect(), b = glyph.getBoundingClientRect();
+            check(Math.abs(a.x+a.width/2-b.x-b.width/2)<1 && Math.abs(a.y+a.height/2-b.y-b.height/2)<1,'centered SVG');
+        };
+        centered();
+        q('.wln-paper .c0dx-wln-nav__toggle').click();
+        centered();
+        setStyle('button_layout','both');
+        setStyle('button_direction','vertical');
+        setStyle('button_label','Разделы');
+        q('[data-symbol="book"]').click();
+        check(q('.wln-paper .wln-button-caption').textContent==='Разделы','label');
+        check(document.documentElement.scrollWidth <= innerWidth,'launcher overflow');
+        launch.open = false;
         action('saveStyle');
         set(q('#wln-style-styleName'),'My style');
         action('save');
@@ -61,6 +107,8 @@ async function exercise(view) {
         action('reset');
         action('apply');
         check(saved().library[0].name==='Updated' && saved().style.marker==='roman','library rename, edit and reuse');
+        check(saved().style.button_icon==='book' && saved().style.button_label==='Разделы'
+            && saved().style.bg_color==='linear-gradient(75deg,#f3edff,#c9eeff)','reapply style with button and gradient');
         action('remove');
         check(!saved().library.length && saved().desktop.position===50,'delete and retain position');
         set(field('desktop_display'),'before');
@@ -89,11 +137,34 @@ async function exercise(view) {
             document.body.replaceChildren(root);
             document.body.style.padding='12px';
         }
-        scrollTo(0,0);
+        if (view==='button' || view==='palette') {
+            document.querySelectorAll('#c0dx-wln-designer details').forEach(section=>{section.open=false;});
+            document.querySelectorAll('.wln-choice')[6].click();
+            set(field('desktop_display'),'drawer');
+            setStyle('button_layout','both');
+            setStyle('button_direction','vertical');
+            setStyle('button_label','Разделы');
+            q('[data-symbol="book"]').click();
+            setStyle('button_bg','#fff7f5');
+            launch.open=true;
+            const trigger=q('.wln-paper .c0dx-wln-nav__toggle');
+            if (trigger.getAttribute('aria-expanded')!=='true') trigger.click();
+            if(view==='palette'){
+                launch.open=false;
+                row.closest('details').open=true;
+                row.querySelector('.wln-paint-mode button:last-child').click();
+                row.querySelector('.wln-stops button:nth-child(2)').click();
+                set(bg,'rgba(247, 211, 199, 0.85)');
+                set(row.querySelector('input[type=number]'),'135');
+            }
+            await new Promise(resolve=>setTimeout(resolve,300));
+            (view==='button' ? launch : row.closest('details')).scrollIntoView({block:'start'});
+        } else scrollTo(0,0);
+
         document.body.dataset.result='pass';
     } catch (e) { document.body.dataset.error=e.message; }
 }
-for (const [view,size] of [['desktop','1500,1100'],['mobile','390,900'],['gallery','1480,1000'],['dark','1480,1000']]) {
+for (const [view,size] of [['desktop','1500,1100'],['mobile','390,900'],['gallery','1480,1000'],['dark','1480,1000'],['button','1500,1100'],['palette','1500,1100']]) {
     const file = path.join(temp,view+'.html');
     fs.writeFileSync(file,doc+'<script>('+exercise+')("'+view+'");</script>');
     const result = spawnSync('google-chrome',['--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage',
