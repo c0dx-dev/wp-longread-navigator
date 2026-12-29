@@ -11,8 +11,8 @@
  * Author URI: https://c0dx.ru/
  * Text Domain: c0dx-wp-longread-navigator
  * Domain Path: /languages
- * License: MIT
- * License URI: https://opensource.org/licenses/MIT
+ * License: GPL-3.0-only
+ * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  */
 
 if (!defined('ABSPATH')) {

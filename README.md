@@ -80,6 +80,8 @@ Bug reports and suggestions are welcome in [GitHub Issues](https://github.com/c0
 
 ## License
 
-WP Longread Navigator is distributed under the [MIT License](https://github.com/c0dx-dev/wp-longread-navigator/blob/main/LICENSE) without warranty to the extent permitted by law.
+WP Longread Navigator is distributed under the [GNU General Public License, version 3 only (GPL-3.0-only)](https://github.com/c0dx-dev/wp-longread-navigator/blob/main/LICENSE) without warranty to the extent permitted by law.
+
+The updater and parts of the administration interface use code adapted from TGNotify. Original MIT notices are included in [THIRD-PARTY.txt](c0dx-wp-longread-navigator/THIRD-PARTY.txt).
 
 Developed by [c0dx](https://c0dx.ru/).

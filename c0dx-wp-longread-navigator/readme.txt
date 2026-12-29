@@ -5,8 +5,8 @@ Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
 Stable tag: 1.1.1
-License: MIT
-License URI: https://opensource.org/licenses/MIT
+License: GPL-3.0-only
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 Controlled navigation panel for long WordPress articles based on manually marked anchors.
 

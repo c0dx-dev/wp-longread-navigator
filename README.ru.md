@@ -80,6 +80,8 @@ WP Longread Navigator добавляет к статьям в WordPress инте
 
 ## Лицензия
 
-WP Longread Navigator распространяется на условиях [лицензии MIT](https://github.com/c0dx-dev/wp-longread-navigator/blob/main/LICENSE) без гарантий в пределах, допускаемых законодательством.
+WP Longread Navigator распространяется на условиях [лицензии GNU GPL версии 3 (GPL-3.0-only)](https://github.com/c0dx-dev/wp-longread-navigator/blob/main/LICENSE) без гарантий в пределах, допускаемых законодательством.
+
+В модуле обновления и административном интерфейсе использован код TGNotify. Уведомления об авторских правах и текст лицензии MIT приведены в [THIRD-PARTY.txt](c0dx-wp-longread-navigator/THIRD-PARTY.txt).
 
 Разработчик — [c0dx](https://c0dx.ru/).

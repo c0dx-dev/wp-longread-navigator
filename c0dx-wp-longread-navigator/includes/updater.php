@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** GitHub release updates. Uses WordPress' native plugin upgrader.
- * Adapted from c0dx: TGNotify (MIT; same copyright and license in LICENSE).
+ * Adapted from c0dx: TGNotify (MIT, see THIRD-PARTY.txt).
  */
 final class C0DX_WLN_Updater {
     private const URI = 'https://github.com/c0dx-dev/wp-longread-navigator';

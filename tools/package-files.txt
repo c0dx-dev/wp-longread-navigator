@@ -1,6 +1,7 @@
 c0dx-wp-longread-navigator.php
 uninstall.php
 readme.txt
+THIRD-PARTY.txt
 assets/css/admin.css
 assets/css/frontend.css
 assets/js/admin.js

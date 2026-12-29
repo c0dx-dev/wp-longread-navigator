@@ -53,4 +53,4 @@ At minimum, check:
 
 ## License
 
-By contributing, you agree that your contribution may be distributed under the repository's MIT License.
+By contributing, you agree that your contribution may be distributed under the [GNU General Public License, version 3 only](LICENSE) (GPL-3.0-only).
