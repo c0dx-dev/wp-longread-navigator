@@ -33,9 +33,9 @@ function c0dx_wln_enqueue_frontend_assets($config = null) {
 
     $desktop = $config['desktop_display_resolved'] ?? $config['desktop_display'];
     $mobile = $config['mobile_display_resolved'] ?? $config['mobile_display'];
-    $use_design = !empty($config['load_css']) && ($design || $mobile === 'drawer' || in_array($desktop, array('drawer', 'floating'), true));
+    $use_design = $design || $mobile === 'drawer' || in_array($desktop, array('drawer', 'floating'), true);
     if ($use_design) {
-        c0dx_wln_design_assets();
+        c0dx_wln_design_assets(!empty($config['load_css']));
     }
     wp_enqueue_script('c0dx-wln-frontend', C0DX_WLN_URL . 'assets/js/frontend.js', $use_design ? array('c0dx-wln-design') : array(), (string) filemtime(C0DX_WLN_DIR . 'assets/js/frontend.js'), true);
     wp_localize_script('c0dx-wln-frontend', 'c0dxWlnConfig', array(

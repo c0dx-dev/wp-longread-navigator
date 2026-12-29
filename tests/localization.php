@@ -66,6 +66,17 @@ try {
         'actual general view, help, updater and saved title');
     wln_i18n_assert(strpos($appearance, 'Внешний вид') !== false && strpos($appearance, 'Размеры и отступы') !== false &&
         strpos($appearance, 'Подключать CSS плагина') !== false, 'actual appearance view in Russian');
+    if (getenv('WP_VERSION') === 'latest' && getenv('GITHUB_ACTIONS')) {
+        // Use the packaged plugin and the actual WordPress form, without a network or login session.
+        $fixture = wp_tempnam('wln-ui');
+        file_put_contents($fixture, wp_json_encode(array(
+            'markup' => $appearance, 'labels' => require C0DX_WLN_DIR . 'includes/studio-labels.php',
+            'plugin' => C0DX_WLN_DIR, 'wp' => ABSPATH,
+        )));
+        passthru('node ' . escapeshellarg(getenv('GITHUB_WORKSPACE') . '/tests/studio.cjs') . ' ' . escapeshellarg($fixture), $result);
+        unlink($fixture);
+        wln_i18n_assert($result === 0, 'designer in desktop and mobile browsers');
+    }
     $tiny = c0dx_wln_tinymce_init(array())['c0dx_wln_i18n'];
     $data = json_decode($tiny, true);
     wln_i18n_assert($data['buttonText'] === 'Точка навигации' && $data['anchorId'] === 'ID якоря', 'TinyMCE translation object');

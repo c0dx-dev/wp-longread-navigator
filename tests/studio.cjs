@@ -13,9 +13,9 @@ const scripts = ['design','studio','admin'].map(file => '<script src="file://' +
 const doc = '<!doctype html><meta charset="utf-8">' +
     ['wp-includes/css/dashicons','wp-includes/css/buttons','wp-admin/css/common','wp-admin/css/forms'].map(file => link(wp + file)).join('') +
     ['design','studio','admin'].map(file => link(assets+'css/'+file)).join('') +
-    '<body class="wp-admin wp-core-ui"><div id="wpbody-content">' + markup + '</div>' +
+    '<style>body{padding:0 12px}#wpbody-content{float:none}</style><body class="wp-admin wp-core-ui"><div id="wpbody-content">' + markup + '</div>' +
     '<script>window.c0dxWlnStudio=' + JSON.stringify(labels) + ';window.c0dxWlnAdmin={};window.confirm=()=>true;</script>' + scripts;
-function exercise(view) {
+async function exercise(view) {
     const check = (v,m) => {if(!v) throw Error(m);};
     const q = sel => document.querySelector(sel);
     const action = key => q('[data-action="'+key+'"]').click();
@@ -71,9 +71,22 @@ function exercise(view) {
         field('load_css').checked=true;
         field('enable_levels').checked=true;
         set(field('nav_title'),window.c0dxWlnStudio.content);
+        check(q('#wln-style-collapse').checked && saved().style.collapse,'Soft collapsible by default');
+        // Echo the combined request and check the admin form reconciles its saved state.
+        let posted;
+        window.fetch = async (url,options) => {
+            posted = JSON.parse(options.body.get('settings'));
+            return {ok:true,json:async()=>({success:true,data:posted})};
+        };
+        field('settings').requestSubmit();
+        await new Promise(resolve=>setTimeout(resolve,10));
+        check(posted && JSON.parse(posted.design).style.preset==='soft' && posted.nav_title===window.c0dxWlnStudio.content,'combined AJAX body');
+        check(q('.c0dx-wln-savebar .button-primary').disabled && !field('settings').inert,'saved and unlocked');
         if (view==='gallery' || view==='dark') {
             if(view==='dark') action('dark');
-            document.body.replaceChildren(field('gallery'));
+            const root = field('designer');
+            root.replaceChildren(field('gallery'));
+            document.body.replaceChildren(root);
             document.body.style.padding='12px';
         }
         scrollTo(0,0);

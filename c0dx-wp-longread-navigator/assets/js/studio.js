@@ -108,7 +108,7 @@
     root.append(scope,library,dialog,studio,gallery);
     panel.prepend(root);
 
-    const main = group(t.common, true);
+    const main = group(t.preset, true);
     function setting(parent, key, input, label) {
         fields[key] = input;
         const holder = row(parent,key,input,label);
@@ -120,7 +120,7 @@
     setting(main,'marker',select(['auto','none','decimal','plain','roman','dot','square','dash','arrow']));
     for (const key of ['collapse','frame','shadow']) setting(main,key,control('checkbox'));
 
-    function positioning(container, context) {
+    function positioning(context) {
         const mode = field(context + '_display');
         const options = el('div','wln-placement');
         options.dataset.device = context;
@@ -187,8 +187,8 @@
         return block;
     });
     grid.remove();
-    positioning(groups[0],'desktop');
-    positioning(groups[0],'mobile');
+    positioning('desktop');
+    positioning('mobile');
     const dimensions = groups[2];
     const colors = groups[3];
     for (const key of shared) {
@@ -284,13 +284,16 @@
             const item = el('li','c0dx-wln-nav__item');
             const limit = Number(field('max_title_length').value);
             const shorten = !thumbnail && field('truncate_items').checked && limit && title.length > limit;
-            const label = el(thumbnail ? 'span' : 'a','c0dx-wln-nav__link',shorten ? title.slice(0,limit) + '…' : title);
+            const label = el(thumbnail ? 'span' : 'a','c0dx-wln-nav__link',shorten ? title.slice(0,limit-1) + '…' : title);
             if (!thumbnail) {
                 label.href = '#section-' + i;
                 label.addEventListener('click', event => {
                     event.preventDefault();
                     choose(i);
-                    if (mode === 'drawer' || mode === 'floating') toggle.click();
+                    if (device === 'desktop' || field('close_mobile_click').checked) {
+                        if (mode === 'drawer' || mode === 'floating') toggle.click();
+                        if (mode === 'dropdown') inner.querySelector('button').click();
+                    }
                 });
             }
             item.classList.toggle('is-active', i === (thumbnail ? 4 : selected));
@@ -361,6 +364,11 @@
         const next = [...body.children].filter(s => s.offsetTop - body.offsetTop <= reader.scrollTop + 8).length - 1;
         if (next >= 0 && next !== selected) { selected = next; highlight(); }
     });
+    const measure = new ResizeObserver(entries => {
+        for (const {target} of entries) {
+            paper.style.setProperty('--sample-height',(target.offsetHeight + 20) + 'px');
+        }
+    });
     function render() {
         const values = style();
         const key = values.preset;
@@ -387,11 +395,13 @@
         paper.style.setProperty('--sample-width',values.width+'px');
         const old = paper.querySelector('.c0dx-wln-nav');
         const open = old && old.classList.contains('is-open');
+        measure.disconnect();
         if (old) old.remove();
         if (!reader.parentNode) paper.append(reader);
         if (mode !== 'disabled') {
             const nav = sample(values,mode);
             paper.append(nav);
+            if (!nav.dataset.overlay) measure.observe(nav);
             if (open && nav.dataset.overlay) nav.querySelector('.c0dx-wln-nav__toggle').click();
         }
         sampleNote.textContent = mode === 'disabled' ? t.disabled : field('enable_levels').checked ? '' : t.sample;

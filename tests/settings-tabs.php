@@ -114,17 +114,6 @@ foreach (array('general', 'appearance', 'unknown') as $requested) {
     ob_start();
     c0dx_wln_settings_page();
     $markup = ob_get_clean();
-    if ($requested === 'appearance' && getenv('WP_VERSION') === 'latest' && getenv('GITHUB_ACTIONS')) {
-        // Use the packaged plugin and the actual WordPress form, without a network or login session.
-        $fixture = wp_tempnam('wln-ui');
-        file_put_contents($fixture, wp_json_encode(array(
-            'markup' => $markup, 'labels' => require C0DX_WLN_DIR . 'includes/studio-labels.php',
-            'plugin' => C0DX_WLN_DIR, 'wp' => ABSPATH,
-        )));
-        passthru('node ' . escapeshellarg(getenv('GITHUB_WORKSPACE') . '/tests/studio.cjs') . ' ' . escapeshellarg($fixture), $result);
-        unlink($fixture);
-        wln_tabs_assert($result === 0, 'designer in desktop and mobile browsers');
-    }
     $dom = new DOMDocument();
     $dom->loadHTML('<!doctype html><html><head><meta charset="UTF-8"></head><body>' . $markup . '</body></html>', LIBXML_NOERROR | LIBXML_NOWARNING);
     $xpath = new DOMXPath($dom);

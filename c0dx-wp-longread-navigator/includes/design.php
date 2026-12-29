@@ -83,12 +83,14 @@ function c0dx_wln_public_design($config) {
     return $design;
 }
 
-function c0dx_wln_design_assets() {
+function c0dx_wln_design_assets($css = true) {
     foreach (array('css', 'js') as $type) {
         $file = "assets/$type/design.$type";
         $version = (string) filemtime(C0DX_WLN_DIR . $file);
         if ($type === 'css') {
-            wp_enqueue_style('c0dx-wln-design', C0DX_WLN_URL . $file, array(), $version);
+            if ($css) {
+                wp_enqueue_style('c0dx-wln-design', C0DX_WLN_URL . $file, array(), $version);
+            }
         } else {
             wp_enqueue_script('c0dx-wln-design', C0DX_WLN_URL . $file, array(), $version, true);
         }

@@ -107,6 +107,13 @@
             fold.addEventListener('click', () => expand(list.hidden));
             title.replaceWith(fold);
         }
+        if (skin === 'gradient') {
+            const heading = nav.querySelector('.c0dx-wln-nav__title');
+            const ink = document.createElement('span');
+            ink.className = 'wln-heading';
+            ink.textContent = heading.textContent;
+            heading.replaceChildren(ink);
+        }
         if (mode === 'drawer' || mode === 'floating') {
             const pos = placement || {side:'right', offset:16, position:100};
             nav.dataset.overlay = mode;

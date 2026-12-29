@@ -63,21 +63,35 @@
 .wln-paper[data-mode=fixed_right] {justify-content:flex-end}
 .wln-paper[data-mode=dropdown] {align-items:flex-start}
 .wln-paper[data-mode=dropdown] .c0dx-wln-nav {width:100%}
-.wln-stage.night, #c0dx-wln-gallery[data-scheme=dark] .wln-cards {background:#151b25}
+.wln-stage.night {background:#151b25}
 .night .wln-paper {background:#1b222e;border-color:#40495a}
 .night .wln-copy>div {color:#b1bbcb}
 .night .wln-copy>div>div {background:repeating-linear-gradient(#2c3645 0 7px,transparent 7px 21px)}
 #c0dx-wln-gallery {margin-top:12px}
-.wln-cards {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:14px 0 0;margin-top:8px}
-.wln-tile {position:relative;min-width:0;padding:16px 10px 0;border:1px solid #dcdcde;border-radius:8px;display:flex;flex-direction:column;justify-content:space-between}
-.wln-tile:has([aria-pressed=true]), .wln-tile:hover {outline:2px solid var(--wln-focus);outline-offset:-1px}
+.wln-cards {
+  --surface:#fff;--fg:#1c2534;--canvas:#f2f4f7;--sub:#515e72;--edge:#dfe4ec;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:14px;
+  margin-top:12px;background:var(--canvas);font:14px/1.45 WLNInter,system-ui,sans-serif;
+}
+#c0dx-wln-gallery[data-scheme=dark] .wln-cards {
+  --surface:#202733;--fg:#f0f3fa;--canvas:#10141b;--sub:#b1bbce;--edge:#394658;background:var(--canvas);
+}
+.wln-tile {
+  --space:clamp(12px,1.48vw,24px);
+  position:relative;min-width:0;overflow:hidden;padding:var(--space) var(--space) 0;
+  background:var(--surface);border:1px solid var(--edge);border-radius:16px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.wln-tile:has([aria-pressed=true]), .wln-tile:hover, .wln-tile:focus-within {outline:2px solid var(--wln-focus);outline-offset:-2px}
 .wln-mini {width:100%;max-width:316px;align-self:center;pointer-events:none}
 .wln-mini .c0dx-wln-nav {width:316px;transform-origin:top left}
-.wln-choice {font:600 14px/1.5 system-ui;color:#1d2327;display:flex;justify-content:space-between;align-items:center;padding:12px 4px;margin:14px 0 0;border:0;border-top:1px solid #dcdcde;background:none;cursor:pointer}
+.wln-choice {
+  font:700 17px/1.45 WLNInter,system-ui,sans-serif;color:var(--fg);display:flex;
+  justify-content:space-between;align-items:center;padding:14px 20px;
+  margin:var(--space) calc(-1 * var(--space)) 0;border:0;border-top:1px solid var(--edge);background:none;cursor:pointer;
+}
 .wln-choice::after {content:"";position:absolute;inset:0}
-.wln-choice span {font-size:12px;font-weight:400;color:#646970}
-#c0dx-wln-gallery[data-scheme=dark] .wln-cards {padding:12px}
-#c0dx-wln-gallery[data-scheme=dark] :is(.wln-tile,.wln-choice,.wln-choice span) {color:#e6eaf2;border-color:#3e4858}
+.wln-choice span {font-size:14px;font-weight:400;color:var(--sub)}
 @media(max-width:1190px){.wln-cards {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:960px){.c0dx-wln-studio{grid-template-columns:minmax(0,1fr)}.c0dx-wln-studio aside{position:static;grid-row:1}}
 @media(max-width:600px){
@@ -85,4 +99,18 @@
   .wln-stage {padding:0}
   #c0dx-wln-designer .c0dx-wln-setting {grid-template-columns:minmax(0,1fr) minmax(0,55%)}
   #c0dx-wln-designer .c0dx-wln-setting input {max-width:100%;justify-self:end}
+}
+.wln-paper[data-mode=before] {align-items:flex-start}
+.wln-paper[data-mode=after] {align-items:flex-end}
+.wln-paper[data-mode=fixed_left] .wln-reader {left:min(70%,var(--sample-width) + 18px)}
+.wln-paper[data-mode=fixed_right] .wln-reader {right:min(70%,var(--sample-width) + 18px)}
+.wln-paper:is([data-mode=before],[data-mode=after],[data-mode=inside],[data-mode=manual]) .wln-reader {
+  inset-inline:4%;scrollbar-width:thin;
+}
+.wln-paper[data-mode=before] .wln-reader {top:min(90%,var(--sample-height,350px))}
+.wln-paper[data-mode=after] .wln-reader {bottom:min(90%,var(--sample-height,350px))}
+.wln-paper:is([data-mode=inside],[data-mode=manual]) .wln-reader {top:min(94%,50% + var(--sample-height,350px)/2)}
+.wln-paper:is([data-mode=inside],[data-mode=manual])::before {
+  content:"";position:absolute;inset:16px 8% calc(50% + var(--sample-height,350px)/2);
+  background:repeating-linear-gradient(#8893a325 0 7px, transparent 7px 21px);
 }
