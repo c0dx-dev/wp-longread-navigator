@@ -3,9 +3,13 @@ if (!defined('ABSPATH')) {
     exit;
 }
 ?>
-<details class="c0dx-wln-help">
-    <summary class="button"><?php esc_html_e('Description and examples', 'c0dx-wp-longread-navigator'); ?></summary>
-    <div class="card c0dx-wln-card">
+<button type="button" class="button" id="c0dx-wln-guide" aria-haspopup="dialog" aria-controls="c0dx-wln-dialog"><?php esc_html_e('Description and examples', 'c0dx-wp-longread-navigator'); ?></button>
+<dialog class="c0dx-wln-help" id="c0dx-wln-dialog" aria-labelledby="c0dx-wln-guide-title">
+    <div class="c0dx-wln-modal-head">
+        <h2 id="c0dx-wln-guide-title"><?php esc_html_e('Description and examples', 'c0dx-wp-longread-navigator'); ?></h2>
+        <button type="button" class="button-link" aria-label="<?php esc_attr_e('Close', 'c0dx-wp-longread-navigator'); ?>">×</button>
+    </div>
+    <div class="c0dx-wln-modal-body" tabindex="0">
         <h2><?php esc_html_e('How navigation works', 'c0dx-wp-longread-navigator'); ?></h2>
         <p><?php esc_html_e('Select the supported post types and enable navigation globally or for an individual publication. Only explicitly marked elements inside the current publication are collected, in their actual page order. Ordinary headings are ignored. If no valid points are found, the panel stays hidden.', 'c0dx-wp-longread-navigator'); ?></p>
         <h3><?php esc_html_e('HTML markup', 'c0dx-wp-longread-navigator'); ?></h3>
@@ -24,4 +28,5 @@ if (!defined('ABSPATH')) {
         <h3><?php esc_html_e('Diagnostics', 'c0dx-wp-longread-navigator'); ?></h3>
         <p><?php esc_html_e('The editor diagnostics inspect saved HTML and point shortcodes without executing them. Counts are estimates: dynamic content, other page elements and the final DOM may change the result. Inspect the published page to verify the actual panel and links.', 'c0dx-wp-longread-navigator'); ?></p>
     </div>
-</details>
+    <div class="c0dx-wln-modal-foot"><button type="button" class="button"><?php esc_html_e('Close', 'c0dx-wp-longread-navigator'); ?></button></div>
+</dialog>

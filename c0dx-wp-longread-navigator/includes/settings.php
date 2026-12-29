@@ -122,10 +122,10 @@ function c0dx_wln_sanitize_options($input) {
 /** Only the fields of the submitted tab may change; unchecked boxes on that tab are off. */
 function c0dx_wln_setting_sections() {
     return array(
-        'general' => array('enabled_post_types', 'default_state', 'nav_title', 'enable_levels',
+        'general' => array('enabled_post_types', 'default_state', 'enable_levels',
             'smooth_scroll', 'highlight_active', 'update_hash_click', 'update_hash_scroll',
             'close_mobile_click', 'include_admin_bar', 'scroll_offset', 'mobile_scroll_offset', 'purge_on_uninstall'),
-        'appearance' => array('desktop_display', 'mobile_display', 'bg_color', 'text_color', 'muted_color',
+        'appearance' => array('nav_title', 'desktop_display', 'mobile_display', 'bg_color', 'text_color', 'muted_color',
             'active_color', 'border_color', 'width', 'padding', 'radius', 'font_size', 'z_index',
             'max_title_length', 'truncate_items', 'load_css'),
     );

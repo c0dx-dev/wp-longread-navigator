@@ -44,6 +44,7 @@ function c0dx_wln_bootstrap() {
     add_action('admin_init', 'c0dx_wln_register_settings');
     add_action('admin_menu', 'c0dx_wln_admin_menu');
     add_filter('plugin_action_links_' . plugin_basename(C0DX_WLN_FILE), 'c0dx_wln_plugin_action_links');
+    add_action('wp_ajax_c0dx_wln_save', 'c0dx_wln_ajax_save');
     add_action('admin_post_c0dx_wln_reset', 'c0dx_wln_reset_settings');
     add_action('add_meta_boxes', 'c0dx_wln_add_meta_boxes');
     add_action('save_post', 'c0dx_wln_save_meta_box', 10, 2);

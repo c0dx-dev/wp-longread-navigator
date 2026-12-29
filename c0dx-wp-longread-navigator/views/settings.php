@@ -29,34 +29,25 @@ $tabs = array(
     <?php endif; ?>
     <nav class="nav-tab-wrapper c0dx-wln-tabs" aria-label="<?php esc_attr_e('Plugin settings', 'c0dx-wp-longread-navigator'); ?>">
         <?php foreach ($tabs as $name => $label) : ?>
-            <a class="nav-tab<?php echo $tab === $name ? ' nav-tab-active' : ''; ?>" href="<?php echo esc_url(c0dx_wln_settings_url($name)); ?>" <?php if ($tab === $name) : ?>aria-current="page"<?php endif; ?>><?php echo esc_html($label); ?></a>
+            <a aria-controls="c0dx-wln-<?php echo esc_attr($name); ?>" class="nav-tab<?php echo $tab === $name ? ' nav-tab-active' : ''; ?>" href="<?php echo esc_url(c0dx_wln_settings_url($name)); ?>" <?php if ($tab === $name) : ?>aria-current="page"<?php endif; ?>><?php echo esc_html($label); ?></a>
         <?php endforeach; ?>
     </nav>
     <form method="post" action="options.php" id="c0dx-wln-settings">
         <?php settings_fields('c0dx_wln_settings'); ?>
-        <input type="hidden" name="<?php echo esc_attr(C0DX_WLN_OPTION); ?>[_section]" value="<?php echo esc_attr($tab); ?>">
-        <?php if ($tab === 'appearance') : ?>
-            <?php require C0DX_WLN_DIR . 'views/settings-appearance.php'; ?>
-        <?php else : ?>
+        <div id="c0dx-wln-general" data-panel="general">
             <?php require C0DX_WLN_DIR . 'views/settings-general.php'; ?>
-        <?php endif; ?>
-        <div class="card c0dx-wln-card c0dx-wln-savebar">
+        </div>
+        <div id="c0dx-wln-appearance" data-panel="appearance">
+            <?php require C0DX_WLN_DIR . 'views/settings-appearance.php'; ?>
+        </div>
+        <div class="card c0dx-wln-savebar">
             <?php submit_button(__('Save settings', 'c0dx-wp-longread-navigator'), 'primary', 'submit', false); ?>
-            <span class="description"><?php esc_html_e('Only settings on this tab are saved.', 'c0dx-wp-longread-navigator'); ?></span>
+            <span class="description"><?php esc_html_e('Changes on both tabs are saved.', 'c0dx-wp-longread-navigator'); ?></span>
+            <output role="status" aria-live="polite"></output>
         </div>
     </form>
-    <?php if ($tab === 'general') : ?>
-        <div class="c0dx-wln-grid c0dx-wln-maintenance">
-            <?php C0DX_WLN_Updater::render_status(); ?>
-            <section class="card c0dx-wln-card">
-                <h2><?php esc_html_e('Reset settings', 'c0dx-wp-longread-navigator'); ?></h2>
-                <p><?php esc_html_e('Restores all global settings, including appearance and the data retention option. Individual publication settings and content are not changed.', 'c0dx-wp-longread-navigator'); ?></p>
-                <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" class="c0dx-wln-card-bottom">
-                    <input type="hidden" name="action" value="c0dx_wln_reset">
-                    <?php wp_nonce_field('c0dx_wln_reset_settings'); ?>
-                    <?php submit_button(__('Reset to defaults', 'c0dx-wp-longread-navigator'), 'secondary', 'submit', false); ?>
-                </form>
-            </section>
-        </div>
-    <?php endif; ?>
+    <form method="post" id="c0dx-wln-reset" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+        <input type="hidden" name="action" value="c0dx_wln_reset">
+        <?php wp_nonce_field('c0dx_wln_reset_settings', 'c0dx_wln_reset_nonce', false); ?>
+    </form>
 </div>

@@ -6,8 +6,8 @@ msgid "A publication can override this setting. Manual mode also permits explici
 msgstr "Эту настройку можно переопределить для отдельной публикации. В ручном режиме также можно явно разместить панель с помощью шорткода."
 
 #: views/settings-general.php
-msgid "Activation and content"
-msgstr "Включение и содержимое"
+msgid "Activation"
+msgstr "Включение"
 
 #: views/settings-appearance.php
 msgid "Active item"
@@ -77,6 +77,10 @@ msgstr "Скругление углов"
 msgid "By default, settings and per-post navigation settings are retained for reinstallation. Enabling this option permanently removes them on uninstall. Deactivation always retains data. Publication content, markup, anchors and shortcodes are never changed by uninstall."
 msgstr "По умолчанию глобальные и индивидуальные настройки сохраняются для повторной установки. Включение этой опции приведёт к их безвозвратному удалению при удалении плагина. При деактивации данные всегда сохраняются. Содержимое публикаций, разметка, якоря и шорткоды не изменяются."
 
+#: views/settings.php
+msgid "Changes on both tabs are saved."
+msgstr "Сохраняются изменения на обеих вкладках."
+
 #: includes/updater.php views/update-status.php
 msgid "Check for updates"
 msgstr "Проверить обновления"
@@ -84,6 +88,10 @@ msgstr "Проверить обновления"
 #: views/settings-appearance.php
 msgid "Choose how the panel appears on narrow screens. Placement can also be overridden for a publication."
 msgstr "Выберите способ отображения панели на узких экранах. Его также можно переопределить для отдельной публикации."
+
+#: views/help.php
+msgid "Close"
+msgstr "Закрыть"
 
 #: views/settings-general.php
 msgid "Close mobile panel after click"
@@ -112,6 +120,10 @@ msgstr "Не удалось проверить обновления (GitHub HTTP
 #: includes/updater.php
 msgid "Could not check for updates. Check connectivity to GitHub and try again."
 msgstr "Не удалось проверить обновления. Проверьте доступ к GitHub и повторите попытку."
+
+#: includes/admin.php
+msgid "Could not save settings."
+msgstr "Не удалось сохранить настройки."
 
 #: views/settings-general.php
 msgid "Data retention"
@@ -253,6 +265,10 @@ msgstr "Недостаточно прав."
 msgid "Invalid settings section. Changes were not saved."
 msgstr "Некорректный раздел настроек. Изменения не сохранены."
 
+#: includes/admin.php
+msgid "Invalid settings. Nothing was saved."
+msgstr "Некорректные настройки. Изменения не сохранены."
+
 #: views/update-status.php
 msgid "Last check"
 msgstr "Последняя проверка"
@@ -321,10 +337,6 @@ msgstr "Точка навигации"
 msgid "Navigation is available only for the selected public post types."
 msgstr "Навигация доступна только для выбранных публичных типов записей."
 
-#: views/settings-appearance.php
-msgid "Navigation labels"
-msgstr "Названия пунктов"
-
 #: assets/js/editor-gutenberg.js
 msgid "Navigation level"
 msgstr "Уровень навигации"
@@ -341,7 +353,7 @@ msgstr "Точка навигации"
 msgid "Navigation points:"
 msgstr "Точки навигации:"
 
-#: views/settings-general.php
+#: views/settings-appearance.php
 msgid "Navigation title"
 msgstr "Заголовок панели"
 
@@ -365,10 +377,6 @@ msgstr "Нет результатов недавней проверки. Про�
 msgid "No stable release found (GitHub HTTP 404)."
 msgstr "Стабильный релиз не найден (GitHub HTTP 404)."
 
-#: views/settings.php
-msgid "Only settings on this tab are saved."
-msgstr "Сохраняются только настройки текущей вкладки."
-
 #: views/help.php
 msgid "Overview"
 msgstr "Обзор"
@@ -376,6 +384,10 @@ msgstr "Обзор"
 #: views/settings-appearance.php
 msgid "Padding"
 msgstr "Внутренний отступ"
+
+#: views/settings-appearance.php
+msgid "Panel title and item labels"
+msgstr "Заголовок и названия пунктов"
 
 #: views/post-settings.php
 msgid "Panel title override"
@@ -409,15 +421,19 @@ msgstr "Типы записей"
 msgid "Repeated manual IDs in saved content:"
 msgstr "Повторяющиеся ручные ID в сохранённом содержимом:"
 
-#: views/settings.php
+#: includes/admin.php
+msgid "Reset both tabs to defaults and discard unsaved changes?"
+msgstr "Сбросить настройки обеих вкладок и отменить несохранённые изменения?"
+
+#: views/settings-general.php
 msgid "Reset settings"
 msgstr "Сброс настроек"
 
-#: views/settings.php
+#: views/settings-general.php
 msgid "Reset to defaults"
 msgstr "Восстановить настройки по умолчанию"
 
-#: views/settings.php
+#: views/settings-general.php
 msgid "Restores all global settings, including appearance and the data retention option. Individual publication settings and content are not changed."
 msgstr "Восстанавливает все глобальные параметры, включая внешний вид и опцию сохранения данных. Индивидуальные настройки и содержимое публикаций не изменяются."
 
@@ -425,9 +441,17 @@ msgstr "Восстанавливает все глобальные параме�
 msgid "Return to WP Longread Navigator settings"
 msgstr "Вернуться к настройкам WP Longread Navigator"
 
+#: includes/admin.php
+msgid "Save not confirmed. Your edits are still here. Please try again."
+msgstr "Сохранение не подтверждено. Правки остались в форме. Повторите попытку."
+
 #: views/settings.php
 msgid "Save settings"
 msgstr "Сохранить настройки"
+
+#: includes/admin.php
+msgid "Saving…"
+msgstr "Сохранение…"
 
 #: includes/frontend.php
 msgid "Section"
@@ -448,6 +472,10 @@ msgstr "Настройки"
 #: views/settings.php
 msgid "Settings have been reset."
 msgstr "Настройки сброшены."
+
+#: includes/admin.php
+msgid "Settings saved."
+msgstr "Настройки сохранены."
 
 #: includes/editors.php
 msgid "Short title"
@@ -497,13 +525,17 @@ msgstr "Диагностика в редакторе анализирует со
 msgid "The publication settings can inherit the global defaults or override the state, desktop and mobile display, and panel title. Explicitly disabling navigation prevents both automatic and manual panel output; the publication markup is retained."
 msgstr "Настройки публикации могут наследовать глобальные значения или переопределять состояние, отображение на компьютере и мобильных устройствах, а также заголовок панели. Явное отключение исключает как автоматический, так и ручной вывод панели. Разметка публикации сохраняется."
 
-#: views/settings-general.php
+#: views/settings-appearance.php
 msgid "The title can be overridden in individual publications."
 msgstr "Заголовок можно переопределить в отдельных публикациях."
 
 #: views/settings-appearance.php
 msgid "Truncate long item titles"
 msgstr "Сокращать длинные названия пунктов"
+
+#: includes/admin.php
+msgid "Unsaved changes"
+msgstr "Есть несохранённые изменения"
 
 #: views/settings-general.php
 msgid "Update URL hash on click"

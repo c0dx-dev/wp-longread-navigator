@@ -147,4 +147,7 @@ wln_resource_assert(is_file(C0DX_WLN_DIR . $admin_file)
     && $admin_style->src === C0DX_WLN_URL . $admin_file
     && $admin_style->ver === (string) filemtime(C0DX_WLN_DIR . $admin_file),
     'settings load the packaged admin stylesheet with its own file version');
+wln_resource_assert(wp_script_is('c0dx-wln-admin', 'enqueued')
+    && wp_scripts()->registered['c0dx-wln-admin']->ver === (string) filemtime(C0DX_WLN_DIR . 'assets/js/admin.js'),
+    'settings load the packaged admin script with its own file version');
 unregister_post_type('wln_fixture');

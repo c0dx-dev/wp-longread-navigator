@@ -46,7 +46,7 @@ function c0dx_wln_reset_settings() {
     if (!current_user_can('manage_options')) {
         wp_die(esc_html__('Insufficient permissions.', 'c0dx-wp-longread-navigator'));
     }
-    check_admin_referer('c0dx_wln_reset_settings');
+    check_admin_referer('c0dx_wln_reset_settings', 'c0dx_wln_reset_nonce');
     update_option(C0DX_WLN_OPTION, c0dx_wln_defaults());
     wp_safe_redirect(add_query_arg('c0dx_wln_reset', '1', c0dx_wln_settings_url()));
     exit;
@@ -98,7 +98,7 @@ function c0dx_wln_checkbox_row($key, $label, $options, $description = '') {
 
 function c0dx_wln_number_row($key, $label, $options, $min, $max, $unit = '', $description = '') {
     ?>
-    <div class="c0dx-wln-field">
+    <div class="c0dx-wln-field c0dx-wln-number">
         <label for="<?php echo esc_attr(c0dx_wln_field_id($key)); ?>"><?php echo esc_html($label); ?></label>
         <div class="c0dx-wln-control"><input id="<?php echo esc_attr(c0dx_wln_field_id($key)); ?>" type="number" min="<?php echo esc_attr($min); ?>" max="<?php echo esc_attr($max); ?>" step="1" name="<?php echo esc_attr(c0dx_wln_field_name($key)); ?>" value="<?php echo esc_attr($options[$key]); ?>"> <?php echo esc_html($unit); ?></div>
         <?php c0dx_wln_field_description($description); ?>
@@ -204,6 +204,54 @@ function c0dx_wln_admin_assets($hook) {
     }
 
     // Replacing a build can change admin styles without changing the plugin version.
+    if ($is_settings_page) {
+        $js = 'assets/js/admin.js';
+        wp_enqueue_script('c0dx-wln-admin', C0DX_WLN_URL . $js, array(), (string) filemtime(C0DX_WLN_DIR . $js), true);
+        wp_localize_script('c0dx-wln-admin', 'c0dxWlnAdmin', array(
+            'url' => admin_url('admin-ajax.php'),
+            'nonce' => wp_create_nonce('c0dx_wln_save'),
+            'dirty' => __('Unsaved changes', 'c0dx-wp-longread-navigator'),
+            'busy' => __('Saving…', 'c0dx-wp-longread-navigator'),
+            'saved' => __('Settings saved.', 'c0dx-wp-longread-navigator'),
+            'error' => __('Save not confirmed. Your edits are still here. Please try again.', 'c0dx-wp-longread-navigator'),
+            'reset' => __('Reset both tabs to defaults and discard unsaved changes?', 'c0dx-wp-longread-navigator'),
+        ));
+    }
     $css = 'assets/css/admin.css';
     wp_enqueue_style('c0dx-wln-admin', C0DX_WLN_URL . $css, array(), (string) filemtime(C0DX_WLN_DIR . $css));
+}
+
+// A combined request must explicitly supply every field, including unchecked boxes.
+function c0dx_wln_admin_payload($input) {
+    $defaults = c0dx_wln_defaults();
+    if (!is_array($input) || array_diff_key($defaults, $input) || array_diff_key($input, $defaults)) {
+        return false;
+    }
+    foreach ($input as $key => $value) {
+        if ($key === 'enabled_post_types') {
+            if (!is_array($value) || array_values($value) !== $value || count(array_filter($value, 'is_string')) !== count($value)) {
+                return false;
+            }
+        } elseif (!is_string($value)) {
+            return false;
+        }
+    }
+    return c0dx_wln_sanitize_options($input);
+}
+
+function c0dx_wln_ajax_save() {
+    if (!current_user_can('manage_options') || !check_ajax_referer('c0dx_wln_save', 'nonce', false)) {
+        wp_send_json_error(__('Insufficient permissions.', 'c0dx-wp-longread-navigator'), 403);
+    }
+    $raw = $_POST['settings'] ?? '';
+    $options = is_string($raw) ? c0dx_wln_admin_payload(json_decode(wp_unslash($raw), true)) : false;
+    if ($options === false) {
+        wp_send_json_error(__('Invalid settings. Nothing was saved.', 'c0dx-wp-longread-navigator'), 400);
+    }
+    update_option(C0DX_WLN_OPTION, $options);
+    $stored = get_option(C0DX_WLN_OPTION, c0dx_wln_defaults());
+    if ($stored !== $options) {
+        wp_send_json_error(__('Could not save settings.', 'c0dx-wp-longread-navigator'), 500);
+    }
+    wp_send_json_success($stored);
 }

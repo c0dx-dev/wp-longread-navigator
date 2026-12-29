@@ -40,7 +40,7 @@ $general['width'] = 180; // Deliberately tamper with a field from the other tab.
 unset($general['purge_on_uninstall'], $general['smooth_scroll'], $general['enabled_post_types']);
 update_option(C0DX_WLN_OPTION, $general);
 $saved = get_option(C0DX_WLN_OPTION);
-wln_tabs_assert($saved['nav_title'] === 'New title' && $saved['purge_on_uninstall'] === 0 &&
+wln_tabs_assert($saved['nav_title'] === 'Saved navigation' && $saved['purge_on_uninstall'] === 0 &&
     $saved['smooth_scroll'] === 0 && $saved['enabled_post_types'] === array() && $saved['scroll_offset'] === 0,
     'general tab handles unchecked fields and zero numbers');
 wln_tabs_assert(array_intersect_key($saved, array_flip($sections['appearance'])) === array_intersect_key($original, array_flip($sections['appearance'])),
@@ -52,11 +52,11 @@ $appearance['width'] = '360';
 $appearance['bg_color'] = '#abcdef';
 $appearance['padding'] = '0';
 $appearance['purge_on_uninstall'] = 1;
-$appearance['nav_title'] = 'Tampered';
+$appearance['nav_title'] = 'New title';
 unset($appearance['truncate_items']);
 update_option(C0DX_WLN_OPTION, $appearance);
 $next = get_option(C0DX_WLN_OPTION);
-wln_tabs_assert($next['width'] === 360 && $next['bg_color'] === '#abcdef' && $next['padding'] === 0 &&
+wln_tabs_assert($next['nav_title'] === 'New title' && $next['width'] === 360 && $next['bg_color'] === '#abcdef' && $next['padding'] === 0 &&
     $next['truncate_items'] === 0 && $next['load_css'] === 0, 'appearance save sanitizes values and unchecked styling switches');
 wln_tabs_assert(array_intersect_key($next, array_flip($sections['general'])) === array_intersect_key($saved, array_flip($sections['general'])),
     'appearance save cannot change general settings or destructive choice');
@@ -68,7 +68,23 @@ foreach (array('help', array('general')) as $bad) {
 global $wp_settings_errors;
 $wp_settings_errors = array();
 
-// Render both real views and check field ownership, labels, nonce and accessible current tab.
+// A partial combined payload must never silently reset another tab.
+$payload = array_map(static function ($value) {
+    return is_array($value) ? $value : (string) $value;
+}, $original);
+wln_tabs_assert(c0dx_wln_admin_payload($payload) === $original, 'complete AJAX payload including zero and opt-in');
+$payload['purge_on_uninstall'] = '0';
+$payload['enabled_post_types'] = array();
+$payload['width'] = '365';
+$payload['nav_title'] = 'Test';
+$combined = c0dx_wln_admin_payload($payload);
+wln_tabs_assert($combined['purge_on_uninstall'] === 0 && $combined['enabled_post_types'] === array()
+    && $combined['width'] === 365 && $combined['nav_title'] === 'Test', 'AJAX spans both panels');
+wln_tabs_assert(false === c0dx_wln_admin_payload($payload + array('_section' => 'general')), 'unexpected AJAX field rejected');
+unset($payload['width']);
+wln_tabs_assert(false === c0dx_wln_admin_payload($payload), 'incomplete AJAX submission rejected');
+
+// Both panels share one form regardless of the initial URL.
 foreach (array('general', 'appearance', 'unknown') as $requested) {
     $_GET['tab'] = $requested;
     $_SERVER['REQUEST_URI'] = '/wp-admin/admin.php?page=c0dx-wp-longread-navigator&tab=' . $requested;
@@ -83,23 +99,25 @@ foreach (array('general', 'appearance', 'unknown') as $requested) {
     wln_tabs_assert($tabs->length === 2 && $xpath->query('//nav[contains(@class,"c0dx-wln-tabs")]/a[@aria-current="page"]')->length === 1,
         $requested . ': exactly two tabs; one current');
     $form = $dom->getElementById('c0dx-wln-settings');
-    $marker = $xpath->query('.//input[@name="c0dx_wln_options[_section]"]', $form)->item(0);
     $nonce = $xpath->query('.//input[@name="_wpnonce"]', $form)->item(0);
-    wln_tabs_assert($marker && $marker->getAttribute('value') === $expected && $nonce &&
-        wp_verify_nonce($nonce->getAttribute('value'), 'c0dx_wln_settings-options'), $requested . ': correct tab and WordPress Settings API nonce');
-    $fields = array();
-    foreach ($xpath->query('.//*[@name]', $form) as $node) {
-        if (preg_match('/^c0dx_wln_options\[([^\]]+)\]/', $node->getAttribute('name'), $match) && $match[1] !== '_section') {
-            $fields[$match[1]] = true;
+    $active = $xpath->query('//nav/a[@aria-current="page"]')->item(0);
+    wln_tabs_assert($active && $active->getAttribute('aria-controls') === 'c0dx-wln-' . $expected &&
+        $nonce && wp_verify_nonce($nonce->getAttribute('value'), 'c0dx_wln_settings-options'), 'initial tab and fallback nonce');
+    foreach ($sections as $section => $owned) {
+        $fields = array();
+        foreach ($xpath->query('.//div[@data-panel="' . $section . '"]//*[@name]', $form) as $node) {
+            if (preg_match('/^c0dx_wln_options\[([^\]]+)\]/', $node->getAttribute('name'), $match)) {
+                $fields[$match[1]] = true;
+            }
         }
+        wln_tabs_assert(!array_diff(array_keys($fields), $owned) && !array_diff($owned, array_keys($fields)),
+            $section . ': correct field ownership');
     }
-    wln_tabs_assert(!array_diff(array_keys($fields), $sections[$expected]) && !array_diff($sections[$expected], array_keys($fields)),
-        $requested . ': only the settings for this tab are rendered');
-    wln_tabs_assert($xpath->query('//details[contains(@class,"c0dx-wln-help")]')->length === 1 &&
+    wln_tabs_assert($xpath->query('//dialog[@id="c0dx-wln-dialog"]')->length === 1 &&
         strpos($markup, '[c0dx_wln_point') !== false && strpos($markup, '[c0dx_wln_nav]') !== false,
-        $requested . ': built-in help outside tab navigation');
-    wln_tabs_assert(($xpath->query('//form[input[@name="action" and @value="c0dx_wln_reset"]]')->length === 1) === ($expected === 'general'),
-        $requested . ': reset is a separate form on general tab');
+        'documentation in one dialog');
+    wln_tabs_assert($xpath->query('//form[input[@name="action" and @value="c0dx_wln_reset"]]')->length === 1
+        && $xpath->query('//button[@form="c0dx-wln-reset"]')->length === 1, 'separate reset submission');
     foreach ($xpath->query('.//label[@for]', $form) as $label) {
         wln_tabs_assert($dom->getElementById($label->getAttribute('for')) instanceof DOMElement, $requested . ': field label matches input');
     }

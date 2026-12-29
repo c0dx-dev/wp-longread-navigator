@@ -13,6 +13,18 @@ if (!defined('ABSPATH')) {
                 __('Choose how the panel appears on narrow screens. Placement can also be overridden for a publication.', 'c0dx-wp-longread-navigator')); ?>
         </section>
         <section class="card c0dx-wln-card">
+            <h2><?php esc_html_e('Panel title and item labels', 'c0dx-wp-longread-navigator'); ?></h2>
+            <div class="c0dx-wln-field">
+                <label for="c0dx-wln-nav_title"><?php esc_html_e('Navigation title', 'c0dx-wp-longread-navigator'); ?></label>
+                <input id="c0dx-wln-nav_title" type="text" class="regular-text" name="<?php echo esc_attr(c0dx_wln_field_name('nav_title')); ?>" value="<?php echo esc_attr($options['nav_title']); ?>">
+                <p class="description"><?php esc_html_e('The title can be overridden in individual publications.', 'c0dx-wp-longread-navigator'); ?></p>
+            </div>
+            <hr>
+            <?php c0dx_wln_checkbox_row('truncate_items', __('Truncate long item titles', 'c0dx-wp-longread-navigator'), $options); ?>
+            <?php c0dx_wln_number_row('max_title_length', __('Max item title length', 'c0dx-wp-longread-navigator'), $options, 20, 200, __('characters', 'c0dx-wp-longread-navigator'),
+                __('Applies when truncation is enabled. Diagnostics also use this limit.', 'c0dx-wp-longread-navigator')); ?>
+        </section>
+        <section class="card c0dx-wln-card">
             <h2><?php esc_html_e('Size and spacing', 'c0dx-wp-longread-navigator'); ?></h2>
             <?php c0dx_wln_number_row('width', __('Panel width', 'c0dx-wp-longread-navigator'), $options, 180, 520, 'px'); ?>
             <?php c0dx_wln_number_row('padding', __('Padding', 'c0dx-wp-longread-navigator'), $options, 0, 80, 'px'); ?>
@@ -37,12 +49,6 @@ if (!defined('ABSPATH')) {
                     <input id="<?php echo esc_attr(c0dx_wln_field_id($key)); ?>" type="color" name="<?php echo esc_attr(c0dx_wln_field_name($key)); ?>" value="<?php echo esc_attr($options[$key]); ?>">
                 </div>
             <?php endforeach; ?>
-        </section>
-        <section class="card c0dx-wln-card">
-            <h2><?php esc_html_e('Navigation labels', 'c0dx-wp-longread-navigator'); ?></h2>
-            <?php c0dx_wln_checkbox_row('truncate_items', __('Truncate long item titles', 'c0dx-wp-longread-navigator'), $options); ?>
-            <?php c0dx_wln_number_row('max_title_length', __('Max item title length', 'c0dx-wp-longread-navigator'), $options, 20, 200, __('characters', 'c0dx-wp-longread-navigator'),
-                __('Applies when truncation is enabled. Diagnostics also use this limit.', 'c0dx-wp-longread-navigator')); ?>
         </section>
         <section class="card c0dx-wln-card">
             <h2><?php esc_html_e('Stylesheet', 'c0dx-wp-longread-navigator'); ?></h2>
