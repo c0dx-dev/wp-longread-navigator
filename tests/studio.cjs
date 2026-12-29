@@ -11,9 +11,9 @@ const assets = plugin + 'assets/';
 const link = file => '<link rel="stylesheet" href="file://' + file + '.css">';
 const scripts = ['design','studio','admin'].map(file => '<script src="file://' + assets + 'js/' + file + '.js"></script>').join('');
 const doc = '<!doctype html><meta charset="utf-8">' +
-    ['wp-includes/css/buttons','wp-admin/css/common','wp-admin/css/forms'].map(file => link(wp + file)).join('') +
+    ['wp-includes/css/dashicons','wp-includes/css/buttons','wp-admin/css/common','wp-admin/css/forms'].map(file => link(wp + file)).join('') +
     ['design','studio','admin'].map(file => link(assets+'css/'+file)).join('') +
-    '<body class="wp-admin"><div id="wpbody-content">' + markup + '</div>' +
+    '<body class="wp-admin wp-core-ui"><div id="wpbody-content">' + markup + '</div>' +
     '<script>window.c0dxWlnStudio=' + JSON.stringify(labels) + ';window.c0dxWlnAdmin={};window.confirm=()=>true;</script>' + scripts;
 function exercise(view) {
     const check = (v,m) => {if(!v) throw Error(m);};
@@ -47,7 +47,7 @@ function exercise(view) {
         q('.wln-paper .c0dx-wln-nav__toggle').click();
         check(q('.wln-paper [data-overlay]').classList.contains('is-open'),'preview overlay open');
         set(field('mobile_display'),'floating');
-        action('tr');
+        q('[data-device="mobile"].wln-placement [data-action="tr"]').click();
         check(saved().mobile.position===0 && saved().mobile.side==='right' && saved().desktop.position===50,'independent placement');
         action('saveStyle');
         set(q('#wln-style-styleName'),'My style');
@@ -68,7 +68,11 @@ function exercise(view) {
         document.querySelectorAll('.wln-choice')[2].click();
         check(!q('.c0dx-wln-savebar .button-primary').disabled,'dirty state');
         check(document.documentElement.scrollWidth<=innerWidth,'designer overflow');
-        if (view==='gallery') {
+        field('load_css').checked=true;
+        field('enable_levels').checked=true;
+        set(field('nav_title'),window.c0dxWlnStudio.content);
+        if (view==='gallery' || view==='dark') {
+            if(view==='dark') action('dark');
             document.body.replaceChildren(field('gallery'));
             document.body.style.padding='12px';
         }
@@ -76,7 +80,7 @@ function exercise(view) {
         document.body.dataset.result='pass';
     } catch (e) { document.body.dataset.error=e.message; }
 }
-for (const [view,size] of [['desktop','1500,1100'],['mobile','390,900'],['gallery','1480,1000']]) {
+for (const [view,size] of [['desktop','1500,1100'],['mobile','390,900'],['gallery','1480,1000'],['dark','1480,1000']]) {
     const file = path.join(temp,view+'.html');
     fs.writeFileSync(file,doc+'<script>('+exercise+')("'+view+'");</script>');
     const result = spawnSync('google-chrome',['--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage',

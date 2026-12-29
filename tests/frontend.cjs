@@ -12,12 +12,12 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wln-dom-'));
 const start = '<template data-c0dx-wln-boundary="start"></template>';
 const end = '<template data-c0dx-wln-boundary="end"></template>';
 const nav = '<nav style="display:none" data-c0dx-wln-nav><ol data-c0dx-wln-list></ol></nav>';
-function run(name, markup, checks, hash = '') {
-  const script = '<script>window.c0dxWlnConfig={scrollOffset:0,mobileScrollOffset:0,enableLevels:true,updateHashClick:true,updateHashScroll:true,highlightActive:true};var scrollCalls=[];window.scrollTo=function(arg){scrollCalls.push(arg);};</script>';
+function run(name, markup, checks, hash = '', width = 1280, config = {}) {
+  const script = '<script>window.c0dxWlnConfig={scrollOffset:0,mobileScrollOffset:0,enableLevels:true,updateHashClick:true,updateHashScroll:true,highlightActive:true};Object.assign(window.c0dxWlnConfig,' + JSON.stringify(config) + ');var scrollCalls=[];window.scrollTo=function(arg){scrollCalls.push(arg);};</script>';
   const test = '<script>document.addEventListener("DOMContentLoaded",function(){try{const check=(condition,message)=>{if(!condition)throw Error(message);};' + checks + ';document.body.dataset.result="pass";}catch(e){document.body.dataset.result="fail";document.body.dataset.error=e.message;}});</script>';
   const filename = path.join(dir, name + '.html');
   fs.writeFileSync(filename, '<!doctype html><meta charset="utf-8"><body>' + markup + script + '<script>' + source + '</script>' + test);
-  const result = spawnSync(chrome, ['--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--no-first-run', '--dump-dom', '--virtual-time-budget=1000', 'file://' + filename + hash], { encoding: 'utf8', timeout: 30000 });
+  const result = spawnSync(chrome, ['--headless','--window-size='+width+',900', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--no-first-run', '--dump-dom', '--virtual-time-budget=1000', 'file://' + filename + hash], { encoding: 'utf8', timeout: 30000 });
   assert.equal(result.status, 0, result.stderr || String(result.error));
   assert.ok(/<body data-result="pass"/.test(result.stdout), name + ': ' + (result.stdout.match(/data-error="[^"]*"/) || result.stdout.slice(0, 1000)));
   console.log('OK ' + name);
@@ -59,4 +59,36 @@ try {
     `check(document.querySelector('nav').style.display==='none','panel hidden');check([...document.querySelectorAll('h2')].every(n=>!n.id),'ambiguous content not mutated');`);
   run('empty article and malformed hash', nav + start + '<h2>Unmarked</h2>' + end,
     `check(document.querySelector('nav').style.display==='none','empty panel hidden');check(scrollCalls.length===0,'no scroll');`, '#%');
+  const designer = fs.readFileSync(path.join(root,'assets/js/design.js'),'utf8');
+  const css = ['frontend','design'].map(file => fs.readFileSync(path.join(root,'assets/css/'+file+'.css'),'utf8')).join('\n');
+  for (const [mode,device,width] of [['floating','desktop',1440],['drawer','mobile',390],['dropdown','mobile',390]]) {
+    const panel = '<nav data-c0dx-wln-nav data-c0dx-wln-context="'+device+'" data-c0dx-wln-mode="'+mode+
+        '" class="c0dx-wln-nav c0dx-wln-nav--'+device+' c0dx-wln-nav--'+mode+'">'+
+        '<button class="c0dx-wln-nav__toggle"></button><div class="c0dx-wln-nav__inner">'+
+        '<div class="c0dx-wln-nav__title">Title</div><ol data-c0dx-wln-list class="c0dx-wln-nav__list"></ol></div></nav>';
+    run('styled '+mode, '<style>'+css+'</style><script>'+designer+'</script>'+panel+start+
+        '<h2 class="c0dx-wln-point">Start</h2><h3 class="c0dx-wln-point" data-nav-level="2">Next</h3>'+end,
+        `const panel=document.querySelector('nav'), toggle=panel.querySelector('.c0dx-wln-nav__toggle'),
+          title=panel.querySelector('.c0dx-wln-nav__title'), list=panel.querySelector('ol');
+        check(panel.dataset.skin==='soft','designer active');
+        check(list.lastChild.querySelector('.wln-mark').textContent==='1.1.','level number');
+        if(panel.dataset.overlay) {
+          check(toggle.offsetWidth===44 && toggle.getBoundingClientRect().left<30,'visible left trigger');
+          toggle.click();
+          check(panel.classList.contains('is-open') && toggle.getAttribute('aria-expanded')==='true','overlay opens once');
+          document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));
+          check(!panel.classList.contains('is-open'),'escape');
+          toggle.click();
+        } else {
+          check(list.hidden && title.offsetWidth>0,'dropdown collapsed');
+          title.click();
+        }
+        check(!list.hidden,'visible list');
+        list.lastChild.querySelector('.wln-label').click();
+        check(scrollCalls.length===1 && location.hash==='#c0dx-wln-next','nested click');
+        check(panel.dataset.overlay ? !panel.classList.contains('is-open') : list.hidden,'closed after selection');
+        check(document.documentElement.scrollWidth<=innerWidth,'no overflow');`, '',width,
+        {closeMobileClick:true,design:{style:{preset:'soft',scheme:'dark',marker:'decimal'},
+            [device]:{side:'left',position:50,offset:12}}});
+  }
 } finally { fs.rmSync(dir, { recursive: true, force: true }); }

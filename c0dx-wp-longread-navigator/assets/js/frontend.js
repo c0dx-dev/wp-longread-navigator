@@ -201,6 +201,8 @@
       if (cfg.closeMobileClick || link.closest('[data-overlay]')) {
         navs.forEach(function (nav) {
           if (nav.dataset.c0dxWlnContext === 'mobile' ? cfg.closeMobileClick : nav.dataset.overlay) {
+            var dropdown = nav.querySelector('button.c0dx-wln-nav__title[aria-expanded="true"]');
+            if (dropdown && nav.dataset.c0dxWlnMode === 'dropdown') dropdown.click();
             nav.classList.remove('is-open');
             var btn = nav.querySelector('.c0dx-wln-nav__toggle');
             if (btn) {
@@ -216,7 +218,14 @@
         return;
       }
       navs.forEach(function (nav) {
-        if (nav.contains(document.activeElement)) nav.querySelector('.c0dx-wln-nav__toggle').focus();
+        if (nav.dataset.c0dxWlnMode === 'dropdown') {
+          var title = nav.querySelector('button.c0dx-wln-nav__title[aria-expanded="true"]');
+          if (title) {
+            if (nav.contains(document.activeElement)) title.focus();
+            title.click();
+          }
+        }
+        if (nav.dataset.overlay && nav.contains(document.activeElement)) nav.querySelector('.c0dx-wln-nav__toggle').focus();
         nav.classList.remove('is-open');
         var btn = nav.querySelector('.c0dx-wln-nav__toggle');
         if (btn) {
