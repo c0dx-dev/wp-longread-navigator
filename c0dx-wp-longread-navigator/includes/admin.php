@@ -203,5 +203,7 @@ function c0dx_wln_admin_assets($hook) {
         return;
     }
 
-    wp_enqueue_style('c0dx-wln-admin', C0DX_WLN_URL . 'assets/css/admin.css', array(), C0DX_WLN_VERSION);
+    // Replacing a build can change admin styles without changing the plugin version.
+    $css = 'assets/css/admin.css';
+    wp_enqueue_style('c0dx-wln-admin', C0DX_WLN_URL . $css, array(), (string) filemtime(C0DX_WLN_DIR . $css));
 }
