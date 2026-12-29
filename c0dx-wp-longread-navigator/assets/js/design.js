@@ -151,7 +151,6 @@
             const paint = s[k];
             variable(k+'-fill',paint.startsWith('#') ? 'linear-gradient('+paint+','+paint+')' : paint);
         }
-        variable('ring',s.highlight.match(/#[a-f0-9]{6,8}/i)[0]);
         variable('head-size', (s.font_size + [1,4,3,2,4,3,3,4][i]) + 'px');
         variable('stroke', s.frame ? (i === 7 ? 2.5 : 1) + 'px' : '0px');
         variable('shadow', s.shadow ? '0 4px 12px rgba(16,36,72,.13)' : 'none');

@@ -88,6 +88,21 @@ async function exercise(view) {
         centered();
         q('.wln-paper .c0dx-wln-nav__toggle').click();
         centered();
+        // Emulate the WordPress selection event. The server-side test uses a real attachment.
+        const upload = q('[data-action=upload]');
+        const realWP = window.wp;
+        const item = {id:123,mime:'image/png',url:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII='};
+        window.wp = {media:()=>({
+            on(name,callback) { this.callback=callback; },
+            open() { this.callback(); },
+            state:()=>({get:()=>({first:()=>({toJSON:()=>item})})})
+        })};
+        upload.disabled=false;
+        upload.click();
+        check(saved().style.button_media===123 && saved().style.button_icon==='custom' &&
+            q('.wln-paper .wln-symbol img').src===item.url && !field('design-data').value.includes('data:image/'),'custom image by ID');
+        window.wp=realWP;
+        upload.disabled=true;
         setStyle('button_layout','both');
         setStyle('button_direction','vertical');
         setStyle('button_label','Разделы');
@@ -148,7 +163,7 @@ async function exercise(view) {
             setStyle('button_bg','#fff7f5');
             launch.open=true;
             const trigger=q('.wln-paper .c0dx-wln-nav__toggle');
-            if (trigger.getAttribute('aria-expanded')!=='true') trigger.click();
+            if ((trigger.getAttribute('aria-expanded')==='true') !== (view==='palette')) trigger.click();
             if(view==='palette'){
                 launch.open=false;
                 row.closest('details').open=true;
@@ -158,7 +173,15 @@ async function exercise(view) {
                 set(row.querySelector('input[type=number]'),'135');
             }
             await new Promise(resolve=>setTimeout(resolve,300));
-            (view==='button' ? launch : row.closest('details')).scrollIntoView({block:'start'});
+            // Capture the active section at the top of the viewport, keeping the live sidebar.
+            const active = view==='button' ? launch : row.closest('details');
+            const designer = field('designer');
+            const studio = q('.c0dx-wln-studio');
+            active.parentElement.replaceChildren(active);
+            designer.replaceChildren(studio);
+            document.body.replaceChildren(designer);
+            document.body.classList.add('c0dx-wln-admin');
+            scrollTo(0,0);
         } else scrollTo(0,0);
 
         document.body.dataset.result='pass';

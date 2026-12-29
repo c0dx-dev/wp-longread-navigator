@@ -98,7 +98,11 @@
   border:2px solid var(--wln-bar);width:8px;height:8px;border-radius:50%;background:var(--wln-bg_color);
 }
 .c0dx-wln-nav[data-skin=timeline] .is-active .c0dx-wln-nav__link::before {
-  border:3px solid var(--wln-active_color);width:13px;height:13px;box-shadow:0 0 0 4px var(--wln-ring);
+  border:3px solid var(--wln-active_color);width:13px;height:13px;z-index:1;
+}
+.c0dx-wln-nav[data-skin=timeline] .is-active .c0dx-wln-nav__link::after {
+  content:"";position:absolute;left:calc(var(--wln-inset) + 5px);top:50%;transform:translate(-50%,-50%);
+  width:21px;height:21px;border-radius:50%;background:var(--wln-highlight);
 }
 .c0dx-wln-nav[data-skin=accent] .c0dx-wln-nav__inner {background:linear-gradient(var(--wln-bar),var(--wln-bar)) left / var(--wln-cut) 100% no-repeat,var(--wln-bg_color)}
 .c0dx-wln-nav[data-skin=accent] .c0dx-wln-nav__title {position:relative}

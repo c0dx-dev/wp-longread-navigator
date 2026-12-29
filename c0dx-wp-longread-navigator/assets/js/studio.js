@@ -240,7 +240,7 @@
     upload.disabled = !window.wp || !window.wp.media;
     upload.onclick = () => {
         const picker = window.wp.media({title:t.upload,button:{text:t.useImage},multiple:false,
-            library:{type:['image/png','image/jpeg','image/webp','image/avif','image/gif']}});
+            library:{type:'image'}});
         picker.on('select', () => {
             const item = picker.state().get('selection').first().toJSON();
             if (!['image/png','image/jpeg','image/webp','image/avif','image/gif'].includes(item.mime)) {
@@ -304,6 +304,7 @@
         input.type === 'checkbox' ? input.checked :
         input.type === 'number' ? Number(input.value) : input.value;
     function write(input,value) {
+        input.setCustomValidity('');
         if (palettes[input.dataset.styleKey]) palettes[input.dataset.styleKey].set(value);
         else if (input.type === 'checkbox') input.checked = value;
         else input.value = value;
@@ -466,7 +467,7 @@
         const mode = field(device + '_display').value;
         const conditional = {
             underline:key === 'minimal', bar:['accent','timeline'].includes(key),
-            highlight:['soft','outline','accent'].includes(key)
+            highlight:['soft','outline','timeline','accent'].includes(key)
         };
         fields.bar.previousElementSibling.textContent = key === 'timeline' ? t.node : t.bar;
         showLauncher(values);

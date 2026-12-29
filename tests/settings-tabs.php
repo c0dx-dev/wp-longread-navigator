@@ -102,6 +102,25 @@ wln_tabs_assert(json_decode($stored['design'],true) == $draft && !isset($public[
     $public['style']['gap'] === 0 && $public['style']['width'] === 365, 'style round trip without disclosing library');
 wln_tabs_assert($public['style']['bg_color'] === $style['bg_color'] && $public['style']['button_text'] === '#33445588',
     'keep alpha, background gradients and launcher fields across saves');
+// Use a private test-install upload to verify the attachment round-trip and deleted-image fallback.
+$icon_file = wp_upload_bits('wln-icon.gif', null, base64_decode('R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='));
+wln_tabs_assert(empty($icon_file['error']), 'test attachment written');
+$icon_id = wp_insert_attachment(array('post_mime_type'=>'image/gif', 'post_status'=>'inherit',
+    'post_title'=>'Navigation icon'), $icon_file['file']);
+wln_tabs_assert(is_int($icon_id) && $icon_id > 0, 'test image registered in the WordPress library');
+try {
+    $with_media = $draft;
+    $with_media['style']['button_icon'] = 'custom';
+    $with_media['style']['button_media'] = $icon_id;
+    $media_payload = array_replace($payload, array('design'=>wp_json_encode($with_media)));
+    $with_icon = c0dx_wln_admin_payload($media_payload);
+    $front_icon = c0dx_wln_public_design($with_icon);
+    wln_tabs_assert($front_icon['style']['button_src'] === $icon_file['url'] &&
+        strpos($with_icon['design'], $icon_file['url']) === false, 'resolve image from ID, never store its URL in settings');
+} finally {
+    wp_delete_attachment($icon_id, true);
+}
+wln_tabs_assert(c0dx_wln_icon_src($icon_id) === '', 'fall back after icon deletion');
 foreach (array(array('button_text'=>$style['button_bg']), array('button_ink'=>$style['button_bg']),
     array('button_bg'=>'linear-gradient(400deg,#000000,#ffffff)'), array('button_media'=>'https://example.org'),
     array('button_label'=>'<script>test</script>'), array('button_symbol'=>100),array('preset'=>'other'),array('gap'=>-1),array('hover'=>'url(x)'),array('script'=>'bad')) as $bad) {
