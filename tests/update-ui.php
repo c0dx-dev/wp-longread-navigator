@@ -2,6 +2,7 @@
 // Verify the real core nonce/URL and actual card without network or installation.
 if (!defined('ABSPATH') || !class_exists('WP_CLI') || DB_NAME !== 'wln_test') { exit(1); }
 require_once ABSPATH . 'wp-admin/includes/admin.php';
+global $checks;
 $checks = 0;
 function verify( bool $ok, string $label ): void {
     global $checks;
