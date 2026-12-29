@@ -80,7 +80,8 @@ def mo_bytes(catalog):
             data += struct.pack('<2I', len(value), offset)
             offset += len(value) + 1
         return data
-    return (struct.pack('<7I', 0x950412de, 0, n, 28, 28 + n * 8, 0, 0)
+    # WP 6.0 POMO needs the hash table offset even when its length is zero.
+    return (struct.pack('<7I', 0x950412de, 0, n, 28, 28 + n * 8, 0, start)
             + table(originals, start) + table(translations, start + len(orig_data))
             + orig_data + trans_data)
 

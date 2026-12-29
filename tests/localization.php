@@ -10,7 +10,7 @@ $root = $argv[1];
         throw new RuntimeException('Cannot create core locale fixture directory');
     }
     $header = "Content-Type: text/plain; charset=UTF-8\n";
-    $fixture = pack('V7', 0x950412de, 0, 1, 28, 36, 0, 0) .
+    $fixture = pack('V7', 0x950412de, 0, 1, 28, 36, 0, 44) .
         pack('V4', 0, 44, strlen($header), 45) . "\0" . $header . "\0";
     $created = array();
     foreach (array('ru_RU', 'de_DE') as $locale) {
