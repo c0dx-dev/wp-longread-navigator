@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a reproducible problem in c0dx: WP Longread Navigator
+description: "Report a reproducible problem in c0dx: WP Longread Navigator"
 title: "[Bug]: "
 labels:
   - bug
@@ -41,17 +41,11 @@ body:
     validations:
       required: true
 
-  - type: dropdown
-    id: source-mode
+  - type: input
+    id: display-settings
     attributes:
-      label: Source mode
-      options:
-        - Auto
-        - PHP
-        - JS
-        - Not sure
-    validations:
-      required: true
+      label: Activation and panel placement
+      placeholder: "Manual activation, enabled in the article, desktop before content, mobile dropdown"
 
   - type: textarea
     id: reproduction

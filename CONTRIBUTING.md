@@ -11,7 +11,7 @@ Please check the current documentation and existing issues first. Include enough
 - WordPress version;
 - PHP version;
 - editor or page builder;
-- selected source mode: PHP, JS or Auto;
+- global activation policy and per-article override;
 - selected desktop and mobile display modes;
 - minimal HTML or shortcode example;
 - expected and actual behavior;
@@ -47,7 +47,7 @@ At minimum, check:
 4. Saving global settings and per-post settings.
 5. Manual HTML navigation points.
 6. Generated and repeated anchor IDs.
-7. PHP, JS or Auto behavior affected by the change.
+7. Article boundaries and manual panel placement when affected.
 8. Desktop and mobile output affected by the change.
 9. No PHP warnings or browser-console errors.
 

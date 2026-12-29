@@ -9,7 +9,7 @@ List the WordPress, PHP and editor/page-builder versions used for testing.
 - [ ] PHP syntax checked with `php -l`.
 - [ ] JavaScript syntax checked with `node --check` when applicable.
 - [ ] Global and per-post settings still save correctly.
-- [ ] Relevant PHP, JS or Auto source mode tested.
+- [ ] Article boundaries and manual placement tested when applicable.
 - [ ] Relevant desktop and mobile output tested.
 - [ ] No new PHP warnings or browser-console errors observed.
 - [ ] English and Russian documentation updated when behavior changed.

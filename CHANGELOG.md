@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## Unreleased
+
+- Build navigation in JavaScript from marked elements within the current publication. Retire the PHP, JS and Auto source selector.
+- Keep explicit IDs intact, skip conflicting anchors and generate missing IDs against the entire document.
+- Resolve activation, placement and title overrides per article. Load frontend assets only when a panel and possible navigation points are present.
+- Add General and Appearance tabs with shared AJAX saving, unsaved change indicators and a documentation dialog. Update the English and Russian interface.
+- Keep settings and per-post metadata on uninstall by default. Allow each site to opt into removal.
+- Add WordPress update checks for stable GitHub Releases and verify downloaded packages.
+
 ## 1.1.1
 
 - Kept the first manually assigned ID and excluded later points with the same ID from navigation.

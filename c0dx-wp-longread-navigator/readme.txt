@@ -12,61 +12,53 @@ Controlled navigation panel for long WordPress articles based on manually marked
 
 == Description ==
 
-c0dx: WP Longread Navigator creates a navigation panel for long articles and pages. It does not automatically collect all headings. Instead, it builds navigation only from elements explicitly marked by the author.
+Choose which sections appear in the table of contents for each article. Add the c0dx-wln-point class to a heading or another element, mark a Heading block in the block editor, use the Classic Editor toolbar or insert a shortcode.
 
-Basic marker:
+Example:
 
-<h2 id="geo-aeo-basics" class="c0dx-wln-point" data-nav-title="What is GEO/AEO">
-  What is GEO/AEO and how it differs from SEO
-</h2>
+[c0dx_wln_point id="route" title="Route" tag="h2"]Walking route through the city[/c0dx_wln_point]
 
-The plugin supports:
+JavaScript builds the list from marked elements in the current article. Set a unique ID for a permanent link. Missing IDs are generated in the browser. The plugin skips a marked element if another element already owns its ID earlier in the document.
 
-* Manual HTML markers.
-* Shortcode markers.
-* Gutenberg integration for enabled post types.
-* TinyMCE button for the Classic Editor.
-* PHP, JS and Auto source modes.
-* Desktop and mobile navigation views.
-* Active section highlighting with aria-current.
-* Fixed header offset.
-* Basic appearance settings.
-* Per-post metabox and diagnostics.
-* A top-level settings page and Plugins-screen Settings link.
-* Clean uninstall of plugin options and post metadata.
+* Choose desktop and mobile placement independently.
+* Adjust colors, spacing, labels and scroll offsets.
+* Highlight the active section and control URL updates.
+* Override global settings per article and check saved markup in the editor.
 
-Full documentation is included in docs/README-RU.md and docs/README-EN.md.
+See docs/README-EN.md and docs/README-RU.md for examples and troubleshooting.
 
 == Installation ==
 
-1. Upload the plugin ZIP via Plugins → Add New → Upload Plugin.
-2. Activate the plugin.
-3. Open c0dx Longread Nav in the main admin menu, or use the Settings link on the Plugins screen.
-4. Configure post types, display mode and appearance.
-5. Enable navigation in the post/page metabox.
-6. Mark navigation points in HTML, Gutenberg, TinyMCE or shortcode.
+1. Upload c0dx-wp-longread-navigator.zip via Plugins → Add New → Upload Plugin and activate it.
+2. Open Longread Navigator → General and choose the supported post types and activation policy.
+3. Choose panel placement under Appearance. Save settings once for both tabs.
+4. In manual activation mode, enable navigation for the article or place [c0dx_wln_nav] in its content.
+5. Mark sections, save the article and open it on the site.
 
 == Frequently Asked Questions ==
 
-= Does it automatically collect h2/h3 headings? =
+= Why is a heading missing? =
 
-No. This is intentional. The plugin only uses explicitly marked navigation points.
+Only marked elements in the main article are included. Check the marker class and look for duplicate IDs on the rendered page.
 
-= Does it require jQuery? =
+= Can I use a page builder? =
 
-No. Frontend scripts use vanilla JavaScript.
+The builder must preserve the main WordPress content boundaries and render marked elements before the navigation script initializes.
 
-= Does it create database tables? =
+= Can I use my own styles? =
 
-No. Settings are stored via WordPress options and post meta.
+Yes. Disable plugin CSS under Appearance if your theme supplies all layout and responsive styles. JavaScript is still required.
 
-= Can it work with Elementor or other builders? =
+= What happens when I delete the plugin? =
 
-Use Source mode: Auto or JS. JS mode collects points from the final rendered DOM.
+Deactivation preserves data. Deletion retains global and individual settings by default. To remove them, save the cleanup option under General before uninstalling. Each site in a network has its own choice. Post content and shortcodes remain.
 
-= What happens when the plugin is deleted? =
+== External services ==
 
-The uninstall routine removes the plugin option and post metadata. Deactivation alone preserves all data.
+WordPress requests stable update information from https://api.github.com/repos/c0dx-dev/wp-longread-navigator/releases/latest and downloads the ZIP from GitHub Releases when installing an update. Update checks do not send article text or plugin settings. The frontend builds navigation in the browser without contacting GitHub.
+
+GitHub terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+GitHub privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
 

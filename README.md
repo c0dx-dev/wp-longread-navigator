@@ -2,148 +2,84 @@
 
 [Русская версия](README.ru.md)
 
-A lightweight WordPress plugin for controlled navigation in long articles, guides, case studies and other long-form content.
+WP Longread Navigator adds an interactive table of contents to WordPress articles so readers can jump between sections.
 
-Current plugin version: **1.1.1**.
+[User guide](c0dx-wp-longread-navigator/docs/README-EN.md) · [Changelog](CHANGELOG.md)
 
-The plugin does **not** automatically collect every `h2/h3/h4` heading. Navigation is built only from elements explicitly marked by the author through HTML, Gutenberg, TinyMCE or shortcode. This keeps the navigation structure under editorial control.
+The first stable release is in preparation.
 
-## Project status
+## How it works
 
-Version 1.1.1 is a stable working baseline used on a live WordPress site. Existing settings, post metadata, anchor navigation and frontend behavior were preserved during an in-place update from the earlier working version.
+The table of contents lists the sections selected by the author. As readers scroll, the panel highlights the current section.
 
-Further features and interface changes are planned only when they are justified by practical use and testing.
+Each section can have a shorter label in the panel. For example, the table of contents for an email setup guide might list only the main steps. A heading such as “How to check that the form sends email” can appear as “Test the form” in the panel.
+
+The headings in the article stay intact. The table of contents follows the order of the sections in the article.
 
 ## Features
 
-- Manual navigation points through `class="c0dx-wln-point"`.
-- Optional short labels through `data-nav-title`.
-- Stable generated anchor IDs with `-2`, `-3` and further suffixes.
-- Repeated manual IDs are reported and excluded after their first occurrence without rewriting the source markup.
-- Gutenberg integration limited to enabled post types.
-- TinyMCE integration for the Classic Editor.
-- Shortcodes for navigation points and manual panel output.
-- PHP, JS and Auto source modes.
-- Desktop and mobile display modes.
-- Active-section highlighting, smooth scrolling and `aria-current="location"`.
-- Fixed-header scroll offsets.
-- Per-post settings and diagnostics.
-- Top-level admin menu and Plugins-screen **Settings** link.
-- Admin CSS loaded only on the plugin settings and supported editor screens.
-- Clean uninstall of the plugin option and post metadata.
-- No jQuery, Composer, npm packages, external services or custom database tables.
+- Navigation can be enabled for individual articles or automatically for selected post types.
+- Authors can mark sections in the WordPress block editor, the Classic Editor, HTML or shortcodes. They can also assign levels to distinguish sections from subsections.
+- The panel can highlight the current section, scroll smoothly to a heading and update the URL when a reader follows a link or scrolls through the article. Scroll offsets account for fixed headers.
+- Desktop and mobile placement are independent. The panel title and placement can be overridden for individual articles.
+- Appearance settings cover colors, panel width, spacing, font size and label length. Themes can supply their own styles.
+- Editor diagnostics flag missing or duplicate anchor IDs, empty labels and long titles.
+- The settings and built-in guide are available in English and Russian.
 
-## Compatibility
+## System requirements
 
-- WordPress 6.0+
-- PHP 7.4+
-- MySQL according to the installed WordPress requirements
-- Vanilla JavaScript
+WP Longread Navigator requires WordPress 6.0 or later and PHP 7.4 or later. The reader’s browser must have JavaScript enabled. The plugin uses WordPress options and post metadata and creates no additional database tables.
 
-## Tested environment
+## Installation and setup
 
-The current baseline has been manually tested on:
+The installable package is `c0dx-wp-longread-navigator.zip`. GitHub’s automatically generated **Source code** archives contain the entire repository and are unsuitable for installation through WordPress.
 
-- WordPress 7.0
-- PHP 8.4
-- MySQL 5.7
-- a live long-form article using manual anchors and frontend active-section highlighting
+1. In WordPress, open **Plugins → Add New Plugin → Upload Plugin**, select the ZIP file, install the plugin and activate it.
+2. Open **c0dx Longread Nav → General**. Select the post types that should support navigation. Posts and pages are selected by default.
+3. To enable navigation for individual articles, keep **Default state** set to **Manual: enable per post**.
+4. Choose desktop and mobile placement under **Appearance**. Click **Save settings** to save changes on both tabs.
+5. In the article editor, find **c0dx: WP Longread Navigator** and set **State** to **Enabled**. Mark the sections, save the article and check the links on the site.
 
-Other supported WordPress, PHP and database versions may work but have not all been tested in every editor and display mode.
+## Selecting sections
 
-## Installation
+In the block editor, select a **Heading** block, open **Longread navigation** and check **Add this heading to longread navigation**. In the Classic Editor, use **Nav point** on the toolbar.
 
-### Installable release ZIP
-
-Use the `c0dx-wp-longread-navigator.zip` asset attached to a GitHub Release when one is available. GitHub's automatically generated **Source code** archives are repository snapshots and contain the plugin inside a nested directory, so they are not intended to be uploaded directly through the WordPress plugin installer.
-
-### Manual installation from the repository
-
-1. Copy the `c0dx-wp-longread-navigator` directory to `/wp-content/plugins/`.
-2. Activate **c0dx: WP Longread Navigator**.
-3. Open **c0dx Longread Nav** in the main admin menu, or use **Settings** on the Plugins screen.
-4. Configure post types, source mode, display mode and appearance.
-5. Enable navigation in the target post or page metabox.
-6. Mark the required navigation points.
-
-## Basic markup
+In HTML, the class `c0dx-wln-point` includes an element in the table of contents. The optional `data-nav-title` attribute supplies a shorter label.
 
 ```html
-<h2 id="geo-aeo-basics" class="c0dx-wln-point" data-nav-title="What is GEO/AEO">
-  What is GEO/AEO and how it differs from ordinary SEO
+<h2 class="c0dx-wln-point" id="mail-test" data-nav-title="Test the form">
+  How to check that the form sends email
 </h2>
 ```
 
-If `id` is omitted, the plugin creates one automatically. Repeated generated slugs receive `-2`, `-3` and further suffixes.
+For a permanent link such as `#mail-test`, assign a unique ID. If the ID is missing, the browser generates one from the label. An automatically generated ID may change when the label changes.
 
-When the same manual `id` is used more than once, only the first navigation point is included. Later occurrences remain unchanged in the page markup and are listed in the post diagnostics.
+**Description and examples** in the settings header opens the built-in guide with HTML and shortcode examples.
 
-## Shortcodes
+## Placement and limitations
 
-Navigation point:
+On desktop the panel can appear before the article, after the first paragraph, after the article or fixed on either side. The shortcode `[c0dx_wln_nav]` places it manually. On mobile the panel can be a dropdown or a floating control.
 
-```text
-[c0dx_wln_point id="geo-aeo-basics" title="What is GEO/AEO" level="1" tag="h2"]What is GEO/AEO and how it differs from SEO[/c0dx_wln_point]
-```
+With the bundled styles, fixed side panels appear only above 1300 px and the mobile panel appears at 991 px or below. To keep the table of contents visible between 992 and 1300 px, choose a position within the article layout. A fixed side panel needs enough space beside the text.
 
-Manual panel output:
+The plugin looks for sections only in the current publication’s main content. Themes and page builders must preserve the output of the WordPress `the_content` filter. Sections added after the navigation script initializes may be missing from the list.
 
-```text
-[c0dx_wln_nav]
-```
+## Updates and privacy
 
-## Documentation
+WordPress checks [GitHub Releases](https://github.com/c0dx-dev/wp-longread-navigator/releases) for stable updates. **Check for updates** is available in the plugin settings and on the Plugins screen. WordPress installs compatible updates after the plugin verifies the package checksum. Manual updates replace the installed copy using the new ZIP file.
 
-- [English documentation](c0dx-wp-longread-navigator/docs/README-EN.md)
-- [Russian documentation](c0dx-wp-longread-navigator/docs/README-RU.md)
-- [Changelog](CHANGELOG.md)
+The table of contents is built in the reader’s browser. Update checks require outbound HTTPS access to GitHub and do not send article text or plugin settings.
 
-## Reporting issues and contributing
+## Uninstalling
 
-Bug reports and focused improvement proposals are welcome through GitHub Issues. A useful report should include:
+Deactivation preserves all settings. Uninstalling also keeps global and per-article settings by default. To remove them, enable **Delete plugin data when uninstalling the plugin** under **General** and save before uninstalling. Article content, anchors and shortcodes remain. Remove unused shortcodes from the articles manually.
 
-- WordPress and PHP versions;
-- editor or page builder;
-- selected source and display modes;
-- a minimal markup or shortcode example;
-- the expected and actual behavior;
-- relevant browser-console or PHP log messages with secrets removed.
+## Feedback
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) before preparing a pull request.
-
-## Security
-
-Do not publish credentials, tokens, private URLs, customer data or complete production logs in issues. See [SECURITY.md](SECURITY.md) for the reporting policy.
-
-## Repository layout
-
-```text
-README.md
-README.ru.md
-LICENSE
-CHANGELOG.md
-CONTRIBUTING.md
-SECURITY.md
-.gitattributes
-.gitignore
-.github/
-  ISSUE_TEMPLATE/
-  PULL_REQUEST_TEMPLATE.md
-  workflows/
-c0dx-wp-longread-navigator/
-  c0dx-wp-longread-navigator.php
-  uninstall.php
-  readme.txt
-  includes/
-  views/
-  assets/
-  docs/
-tests/
-tools/
-```
-
-Build an installable ZIP from the selected commit with `bash tools/build.sh HEAD`. CI checks and builds the package; CI artifacts are not published releases. Installable archives are not stored in the source tree.
+Bug reports and suggestions are welcome in [GitHub Issues](https://github.com/c0dx-dev/wp-longread-navigator/issues). See [Contributing](CONTRIBUTING.md) for reporting guidelines and the [security policy](https://github.com/c0dx-dev/wp-longread-navigator/blob/main/SECURITY.md) for reporting vulnerabilities.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+WP Longread Navigator is distributed under the [MIT License](https://github.com/c0dx-dev/wp-longread-navigator/blob/main/LICENSE) without warranty to the extent permitted by law.
+
+Developed by [c0dx](https://c0dx.ru/).

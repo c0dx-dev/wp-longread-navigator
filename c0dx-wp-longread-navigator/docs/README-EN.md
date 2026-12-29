@@ -1,336 +1,92 @@
 # c0dx: WP Longread Navigator
 
-Current version: **1.1.1**.
+[По-русски](README-RU.md)
 
-**c0dx: WP Longread Navigator** is a WordPress plugin for controlled navigation in long articles, longreads, guides, case studies and commercial expert content.
+## Add a table of contents to one article
 
-The plugin **does not automatically collect every `h2/h3/h4` heading**. It builds the navigation panel only from elements explicitly marked by the author through HTML, Gutenberg, TinyMCE or shortcode. This is intentional: the article navigation structure should be controlled by the editor, not by automatic heading parsing.
-
-## Compatibility
-
-- WordPress: officially 6.0+
-- PHP: 7.4+
-- MySQL: follows the installed WordPress requirements; the plugin creates no custom database tables
-- JavaScript: vanilla JS, no jQuery
-- External dependencies: none
-- Composer/npm: not used
-
-## Technical prefix
-
-The plugin uses a fixed prefix derived from **c0dx: WP Longread Navigator**:
-
-- PHP/functions/options/meta: `c0dx_wln`
-- CSS/HTML/JS classes: `c0dx-wln`
-- Navigation point class: `c0dx-wln-point`
-- Shortcodes: `[c0dx_wln_nav]`, `[c0dx_wln_point]`
-
-The prefix is not configurable. This avoids broken CSS, JS, documentation and anchor links.
-
-## Installation
-
-1. In WordPress admin, open **Plugins → Add New → Upload Plugin**.
-2. Upload `c0dx-wp-longread-navigator.zip`.
-3. Activate the plugin.
-4. Open **c0dx Longread Nav** in the main admin menu, or use the **Settings** action link on the Plugins screen.
-5. Configure post types, display mode, mobile mode and appearance.
-6. Enable navigation in the target post/page metabox.
-
-## Basic HTML markup
-
-Minimum example:
+1. Install `c0dx-wp-longread-navigator.zip` via **Plugins → Add New → Upload Plugin** and activate it. Requirements are WordPress 6.0+, PHP 7.4+ and a browser with JavaScript enabled.
+2. Open **Longread Navigator** in the admin menu or **Settings** in the plugin list. Under **General**, select the post type and choose manual activation. Posts and pages are selected on a fresh install.
+3. Under **Appearance**, choose placement before the content on desktop and a dropdown on mobile. Click **Save settings** once for both tabs.
+4. Enable navigation in the article’s settings. Paste this example into a Custom HTML block and save the article.
 
 ```html
-<h2 id="geo-aeo-basics" class="c0dx-wln-point">
-  What is GEO/AEO
-</h2>
+<h2 class="c0dx-wln-point" id="route">Route</h2>
+<p>Start at the station.</p>
+<h3>At the station</h3>
+<p>Take the north exit.</p>
+<h3 class="c0dx-wln-point" id="museum" data-nav-title="Museum" data-nav-level="2">How to reach the museum</h3>
 ```
 
-Recommended example with a short navigation label:
+Open the article on the site. The panel should contain **Route** and **Museum**. The unmarked heading stays in the text. Enable experimental levels under **General** to indent the second item.
 
-```html
-<h2 id="geo-aeo-basics" class="c0dx-wln-point" data-nav-title="What is GEO/AEO">
-  What is GEO/AEO and how it differs from ordinary SEO
-</h2>
-```
+## Mark a section
 
-`id` is used as the anchor. `class="c0dx-wln-point"` tells the plugin to include the element in the navigation. `data-nav-title` lets you set a shorter label for the panel when the actual heading is too long.
-
-## Auto-generated IDs
-
-If a marked element has no `id`, the plugin generates one.
-
-Example:
-
-```html
-<h2 class="c0dx-wln-point">What is GEO/AEO</h2>
-```
-
-May become:
-
-```html
-<h2 class="c0dx-wln-point" id="c0dx-wln-what-is-geo-aeo">What is GEO/AEO</h2>
-```
-
-For Russian headings, the plugin uses Latin transliteration and does not create Cyrillic IDs. If a slug cannot be generated, it falls back to:
+- **Block editor** — select a standard Heading block. Open **Longread navigation** in the block settings, include the heading and optionally set an anchor, a short label and a level.
+- **Classic Editor** — place the cursor in a heading and use **Nav point** in the TinyMCE toolbar.
+- **HTML or page builder** — add `c0dx-wln-point` to the element’s existing classes. In a CSS class field enter it without a leading dot. In an ID field omit the `#`. An ID alone does not include an element.
+- **Shortcode** — use the following in a Shortcode block as an alternative to the museum heading above.
 
 ```text
-c0dx-wln-section-1
-c0dx-wln-section-2
+[c0dx_wln_point id="museum" title="Museum" level="2" tag="h3"]How to reach the museum[/c0dx_wln_point]
 ```
 
-For published content, manual IDs are recommended because anchor links remain stable. Repeated automatically generated slugs receive `-2`, `-3` and further suffixes.
+`tag` defaults to `h2` and accepts `h1`–`h6`, `div`, `section` and `span`. The body supplies the visible text. `title` or `data-nav-title` overrides only the panel label. For a container with a lot of text, give it a short label.
 
-## Experimental nested levels
+With levels enabled, `level` or `data-nav-level` sets the level from 1 to 6. The default is 1. Heading tags do not determine the level. With levels off, all items appear at the same depth.
 
-Nested levels are disabled by default. Enable **Experimental levels / Enable data-nav-level support** in settings.
+## Anchors and permanent links
 
-Example:
+Use a unique ID such as `museum` for links you share. A URL ending in `#museum` keeps working when the heading changes. If several elements have the same ID, only the first element in the entire document can be a target. If that element is outside the article, the marked duplicate is skipped. Fix duplicates in the markup.
 
-```html
-<h2 id="main" class="c0dx-wln-point" data-nav-title="Main section" data-nav-level="1">
-  Main section
-</h2>
+Without an ID, the browser generates one from the label, for example `c0dx-wln-museum`, and adds `-2`, `-3` and so on to avoid collisions. Generated IDs exist on the rendered page only and may change when you edit or reorder sections.
 
-<h3 id="sub" class="c0dx-wln-point" data-nav-title="Subsection" data-nav-level="2">
-  Subsection
-</h3>
-```
+## Activation and placement
 
-The plugin does not infer levels from `h2/h3/h4`. The level is manual via `data-nav-level`. The default CSS adds a small left indent for levels 2–6. Advanced hierarchy styling should be handled in custom CSS.
+| Setting | Result |
+| --- | --- |
+| Post type excluded or article explicitly disabled | No panel, even with a shortcode. |
+| Manual activation, article inherits the default | Enable the article individually or place a panel with a shortcode. |
+| Automatic activation or article explicitly enabled | The selected display modes apply when there are marked sections. |
+| Per-article overrides | Desktop and mobile placement inherit independently. An empty article panel title uses the global title. |
 
-## Gutenberg
+**Desktop** offers placement before the content, after the first paragraph, after the content, fixed on the left or right, manual placement or no automatic panel. If there is no paragraph, the inside option inserts the panel at the start. **Mobile** offers a sticky dropdown, a floating panel or no automatic panel.
 
-The plugin extends the standard **Heading** block only for post types enabled in the global settings.
-
-A new **Longread navigation** section appears in block settings:
-
-- Add this heading to longread navigation
-- Anchor ID
-- Short title in navigation
-- Navigation level — only when experimental levels are enabled
-
-When enabled, the block receives `c0dx-wln-point`, `id`, and optionally `data-nav-title` and `data-nav-level`.
-
-## Classic Editor / TinyMCE
-
-The Classic Editor visual mode receives a **Nav point** button.
-
-It can:
-
-- add the selected block to navigation;
-- set an Anchor ID;
-- set a short navigation title;
-- set a navigation level.
-
-The button is loaded only for users who can edit posts/pages and use the visual editor.
-
-## Shortcodes
-
-### Navigation point
+To place both panels yourself, set desktop placement to manual and disable automatic mobile output. Insert these shortcodes where you want the panels.
 
 ```text
-[c0dx_wln_point id="geo-aeo-basics" title="What is GEO/AEO" level="1" tag="h2"]What is GEO/AEO and how it differs from SEO[/c0dx_wln_point]
+[c0dx_wln_nav title="Walking route"]
+[c0dx_wln_nav context="mobile" mode="dropdown"]
 ```
 
-Parameters:
+`[c0dx_wln_nav]` uses the desktop context and the article’s resolved title. For a floating mobile panel, use `mode="floating"` with `context="mobile"`. A panel shortcode in the article suppresses automatic desktop insertion. Automatic mobile output is independent and can otherwise produce a second mobile panel. The optional `post_id` must match the current publication.
 
-- `id` — anchor, optional but recommended;
-- `title` — short navigation label;
-- `level` — level, used only when experimental levels are enabled;
-- `tag` — HTML tag: `h1`–`h6`, `div`, `section`, `span`.
+## Saving and styling
 
-### Manual panel output
+Switch tabs without reloading. The save bar tracks changes across both tabs. If a request fails, keep the page open and retry. **Description and examples** opens the built-in guide. Resetting global settings restores both tabs, including the default retention policy. Individual article settings stay intact.
 
-```text
-[c0dx_wln_nav]
+Under **General**, set smooth scrolling, active section highlighting, URL updates on click or scroll and automatic closing of the mobile panel after a jump. Under **Appearance**, adjust width, padding, corner radius, font size, stacking order, colors, panel title and label length. Shortening labels leaves the original headings intact.
+
+For a small adjustment, keep the plugin stylesheet enabled and add a rule to the theme. The built-in styles use the same indentation for levels 4–6. This example separates the last two levels.
+
+```css
+.c0dx-wln-nav .c0dx-wln-nav__item--level-5 { padding-left: 56px; }
+.c0dx-wln-nav .c0dx-wln-nav__item--level-6 { padding-left: 70px; }
 ```
 
-Additional parameters:
-
-```text
-[c0dx_wln_nav title="Contents" mode="manual" context="desktop"]
-```
-
-```text
-[c0dx_wln_nav post_id="123" title="Navigation" mode="manual"]
-```
-
-Parameters:
-
-- `post_id` — post ID, defaults to the current post;
-- `title` — panel title;
-- `mode` — CSS mode modifier;
-- `context` — `desktop` or `mobile`.
-
-## Global settings
-
-The settings page is available as the top-level **c0dx Longread Nav** admin menu item and through the **Settings** action link on the Plugins screen.
-
-Main options:
-
-- supported post types;
-- default state: manual or automatic;
-- source mode: Auto, PHP, JS;
-- panel title;
-- desktop display;
-- mobile display;
-- experimental levels;
-- smooth scroll;
-- active section highlighting;
-- URL hash update on click;
-- URL hash update on scroll;
-- close mobile panel after click;
-- fixed/sticky header offset;
-- colors, width, padding, radius, font size and z-index;
-- disable plugin CSS/JS.
-
-## Source modes
-
-### PHP
-
-The plugin analyzes the post content before page output. This is best for normal posts and pages.
-
-### JS
-
-The plugin collects `.c0dx-wln-point` elements from the final rendered DOM on the frontend. This is useful for Elementor, Codevz, WPBakery and other visual builders.
-
-### Auto
-
-The plugin tries PHP first. If no points are found or a visual builder outputs the points later, JS can populate the panel on the frontend. This is the recommended default.
-
-## Panel display modes
-
-Desktop:
-
-- before content;
-- inside content, after first paragraph;
-- after content;
-- fixed left;
-- fixed right;
-- manual / shortcode only;
-- disabled.
-
-Mobile:
-
-- dropdown block;
-- floating button;
-- disabled.
-
-A page can have desktop and mobile presentations of the same list. These are not two different navigation structures.
-
-## Post metabox
-
-Each supported post/page has a **c0dx: WP Longread Navigator** metabox.
-
-It allows you to:
-
-- enable or disable navigation for the current post;
-- override desktop display;
-- override mobile display;
-- override source mode;
-- set a custom panel title;
-- view diagnostics.
-
-Permissions:
-
-- global settings require `manage_options`;
-- the post metabox requires `edit_post` for the current post.
-
-## Diagnostics
-
-The metabox shows diagnostics based on saved content:
-
-- found navigation points;
-- points without `id`;
-- auto-generated IDs;
-- duplicate IDs, including the concrete repeated values;
-- empty titles;
-- long titles.
-
-If you have changed the editor content but have not saved the post yet, diagnostics may show the previous saved state.
-
-When the same manual `id` is assigned to multiple navigation points, only the first occurrence is kept in the navigation panel. Later points with that `id` are not renamed and are excluded from navigation. The concrete repeated values are listed in diagnostics. Automatically generated IDs still receive `-2`, `-3` and further suffixes.
-
-## What the plugin does not do
-
-- It does not automatically collect every `h2/h3/h4`.
-- It does not add Schema.org markup for the navigation panel.
-- It does not create custom database tables.
-- It does not use jQuery.
-- It does not require external libraries.
-- It does not provide drag-and-drop sorting.
-- It is not a visual design builder.
+Turning off plugin CSS also removes its inline style variables, responsive rules and scroll margins. Supply your own styles for desktop, mobile and the open state. JavaScript still builds the links.
 
 ## Troubleshooting
 
-### The panel does not appear
+**No panel.** Check activation, the current device’s display mode and the marker class. Open the individual article, rather than an archive or feed. JavaScript reads marked elements in document order when the page initializes. The main article must pass through WordPress’s `the_content` filter. A builder that replaces this output, a filter that removes the boundary templates or content added after initialization can leave the list empty. Headers, footers and sidebars outside the article are excluded.
 
-Check:
+**The panel disappears or covers text.** With the bundled CSS, fixed side panels appear above 1300 px. Mobile panels appear at 991 px and below. Between 992 and 1300 px, a fixed desktop panel and its mobile counterpart are both hidden. Choose placement before, inside or after the article for continuous desktop coverage. On wide screens, check that the side margin fits the panel plus its 24 px inset.
 
-1. Is navigation enabled in the post metabox?
-2. Are there elements with `class="c0dx-wln-point"`?
-3. Is the current post type enabled in global settings?
-4. Is the display mode set to `manual / shortcode only`?
-5. Is JS disabled while using JS source mode?
+**A fixed header covers the target.** Adjust desktop and mobile offsets separately under **General**. Defaults are 120 and 80 px. The WordPress admin bar can be counted separately.
 
-### The panel appears but is empty
+**The editor count differs from the page.** Diagnostics inspect saved HTML and shortcodes without running them. They flag missing and duplicate IDs, empty labels and long titles. Check the rendered article for dynamic content and ID conflicts elsewhere on the page.
 
-In PHP mode, the plugin did not find points in `post_content`. For visual builders, use **Auto** or **JS** mode.
+## Updates and data
 
-### Anchors are hidden under a fixed header
+Use **Check for updates** under **General** or in the plugin list. WordPress contacts the [GitHub Releases API](https://api.github.com/repos/c0dx-dev/wp-longread-navigator/releases/latest) from the server. The updater checks the latest stable release for compatibility and the expected ZIP and verifies its SHA-256 digest during installation. Drafts and prereleases are skipped. The check does not send article text or plugin settings. If no suitable release is available, you can still upload the plugin ZIP and replace the installed copy.
 
-Increase:
-
-- Desktop scroll offset;
-- Mobile scroll offset.
-
-### Navigation item titles are too long
-
-Use `data-nav-title` or adjust Max item title length.
-
-## Minimal working example
-
-1. Enable navigation in the post metabox.
-2. Add this HTML to the article:
-
-```html
-<h2 id="intro" class="c0dx-wln-point" data-nav-title="Intro">Introduction</h2>
-<p>Text...</p>
-
-<h2 id="main-part" class="c0dx-wln-point" data-nav-title="Main part">Main part of the long article</h2>
-<p>Text...</p>
-
-<h2 id="conclusion" class="c0dx-wln-point" data-nav-title="Conclusion">Conclusion</h2>
-<p>Text...</p>
-```
-
-3. Open the frontend page.
-
-## Custom CSS
-
-Main classes:
-
-```css
-.c0dx-wln-nav {}
-.c0dx-wln-nav__inner {}
-.c0dx-wln-nav__title {}
-.c0dx-wln-nav__list {}
-.c0dx-wln-nav__item {}
-.c0dx-wln-nav__item.is-active {}
-.c0dx-wln-nav__link {}
-.c0dx-wln-point {}
-```
-
-Level classes:
-
-```css
-.c0dx-wln-nav__item--level-1 {}
-.c0dx-wln-nav__item--level-2 {}
-.c0dx-wln-nav__item--level-3 {}
-```
-
-If you want full custom styling, disable plugin CSS in settings.
-
-## Security
-
-The plugin uses nonces for metabox saving and settings reset, checks capabilities, sanitizes settings and escapes output using standard WordPress functions.
+**Deactivation keeps your data.** Deletion also retains global and per-article settings by default. To erase them, enable and save the deletion option under **General** before deleting the plugin through WordPress. In Multisite, each site’s choice applies separately. Article text, anchors and shortcodes remain. Remove or replace shortcodes before permanent removal to avoid showing their raw text.
