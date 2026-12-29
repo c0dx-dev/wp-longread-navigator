@@ -138,6 +138,13 @@ wln_resource_assert(has_filter('mce_external_plugins', 'c0dx_wln_tinymce_plugin'
     && has_filter('mce_buttons', 'c0dx_wln_tinymce_button') !== false
     && wp_script_is('c0dx-wln-editor', 'enqueued') && wp_style_is('c0dx-wln-admin', 'enqueued'), 'supported post editor gets the existing integrations');
 wp_dequeue_style('c0dx-wln-admin');
+wp_deregister_style('c0dx-wln-admin');
 c0dx_wln_admin_assets('toplevel_page_c0dx-wp-longread-navigator');
 wln_resource_assert(wp_style_is('c0dx-wln-admin', 'enqueued'), 'plugin settings retain admin styling');
+$admin_file = 'assets/css/admin.css';
+$admin_style = wp_styles()->registered['c0dx-wln-admin'];
+wln_resource_assert(is_file(C0DX_WLN_DIR . $admin_file)
+    && $admin_style->src === C0DX_WLN_URL . $admin_file
+    && $admin_style->ver === (string) filemtime(C0DX_WLN_DIR . $admin_file),
+    'settings load the packaged admin stylesheet with its own file version');
 unregister_post_type('wln_fixture');
