@@ -1,0 +1,52 @@
+name: Publish release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Exact release tag (vX.Y.Z)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate and build
+        shell: bash
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          version=$(sed -n 's/^ \* Version:[[:space:]]*//p' c0dx-wp-longread-navigator/c0dx-wp-longread-navigator.php)
+          test "v$version" = "$TAG"
+          wp=$(sed -n 's/^ \* Requires at least:[[:space:]]*//p' c0dx-wp-longread-navigator/c0dx-wp-longread-navigator.php)
+          php=$(sed -n 's/^ \* Requires PHP:[[:space:]]*//p' c0dx-wp-longread-navigator/c0dx-wp-longread-navigator.php)
+          [[ "$wp" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ && "$php" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
+          bash tools/build.sh "$GITHUB_SHA"
+          # Use only the user-facing changelog for this version.
+          awk -v heading="## $version" '$0 == heading { found=1; next } found && /^## / { exit } found { print }' CHANGELOG.md > build/release-notes.md
+          grep -q '[^[:space:]]' build/release-notes.md
+          printf 'ASSET_LABEL=wp=%s;php=%s\n' "$wp" "$php" >> "$GITHUB_ENV"
+      - name: Publish package
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          # Never publish a version using an already existing tag.
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG"; then
+            echo 'Tag already exists'; exit 1
+          else
+            status=$?; test "$status" -eq 2
+          fi
+          gh release create "$TAG" "build/c0dx-wp-longread-navigator.zip#$ASSET_LABEL" --target "$GITHUB_SHA" --title "$TAG" --notes-file build/release-notes.md --latest

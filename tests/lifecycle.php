@@ -43,6 +43,9 @@ if ($action === 'seed') {
     wln_lifecycle_assert(!is_wp_error($id) && $id > 0, $mode . ': isolated fixture exists');
     update_option($option_key, $options);
     update_option($other_option, 'unrelated option');
+    if (!is_multisite()) {
+        set_site_transient('c0dx_wln_update_stable_v2', array('release' => null, 'status' => 'not_found'), DAY_IN_SECONDS);
+    }
     foreach ($metadata as $key => $value) {
         update_post_meta($id, $key, $value);
     }
@@ -57,6 +60,7 @@ if ($action === 'cleanup') {
     wp_delete_post($post->ID, true);
     delete_option($option_key);
     delete_option($other_option);
+    delete_site_transient('c0dx_wln_update_stable_v2');
     return;
 }
 if (!in_array($action, array('verify', 'reinstalled'), true) || !in_array($expected, array('preserve', 'purge'), true)) {
@@ -64,6 +68,10 @@ if (!in_array($action, array('verify', 'reinstalled'), true) || !in_array($expec
 }
 
 $preserve = $expected === 'preserve';
+if (!is_multisite() && $action === 'verify') {
+    wln_lifecycle_assert((false !== get_site_transient('c0dx_wln_update_stable_v2')) === $preserve,
+        $mode . ': update cache follows uninstall opt-in');
+}
 wln_lifecycle_assert(get_option($option_key, false) === ($preserve ? $options : false), $mode . ': expected global settings after ' . $action);
 foreach ($metadata as $key => $value) {
     wln_lifecycle_assert($preserve ? get_post_meta($post->ID, $key, true) === $value : !metadata_exists('post', $post->ID, $key),

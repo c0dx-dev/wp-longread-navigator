@@ -16,6 +16,7 @@ function c0dx_wln_uninstall_site_data() {
     }
 
     delete_option('c0dx_wln_options');
+    delete_site_transient('c0dx_wln_update_stable_v2');
 
     foreach (array(
         '_c0dx_wln_state',

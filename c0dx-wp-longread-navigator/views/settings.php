@@ -11,6 +11,7 @@ if (!defined('ABSPATH')) {
         <?php if (!empty($_GET['c0dx_wln_reset'])) : ?>
             <div class="notice notice-success is-dismissible"><p><?php echo esc_html__('Settings have been reset.', 'c0dx-wp-longread-navigator'); ?></p></div>
         <?php endif; ?>
+        <?php C0DX_WLN_Updater::render_status(); ?>
         <form method="post" action="options.php">
             <?php settings_fields('c0dx_wln_settings'); ?>
             <h2><?php echo esc_html__('General', 'c0dx-wp-longread-navigator'); ?></h2>

@@ -104,6 +104,12 @@ jobs:
             wp plugin install "$candidate" --activate
           fi
           wp plugin is-active c0dx-wp-longread-navigator
+          php "$GITHUB_WORKSPACE/tests/updater.php" "$RUNNER_TEMP/package/c0dx-wp-longread-navigator"
+          wp eval-file "$GITHUB_WORKSPACE/tests/update-ui.php"
+          if [[ "$WP_VERSION" == latest ]]; then
+            wp eval-file "$GITHUB_WORKSPACE/tests/native-update.php" "$candidate"
+            wp plugin install "$candidate" --force --activate
+          fi
           wp eval-file "$GITHUB_WORKSPACE/tests/wp.php"
           for mode in auto manual-before manual-after css-off; do
             wp eval-file "$GITHUB_WORKSPACE/tests/resources.php" "$mode"

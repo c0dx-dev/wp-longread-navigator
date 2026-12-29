@@ -17,3 +17,5 @@ includes/admin.php
 views/navigation.php
 views/settings.php
 views/post-settings.php
+includes/updater.php
+views/update-status.php
