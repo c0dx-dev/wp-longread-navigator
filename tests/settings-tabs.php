@@ -81,6 +81,29 @@ $combined = c0dx_wln_admin_payload($payload);
 wln_tabs_assert($combined['purge_on_uninstall'] === 0 && $combined['enabled_post_types'] === array()
     && $combined['width'] === 365 && $combined['nav_title'] === 'Test', 'AJAX spans both panels');
 wln_tabs_assert(false === c0dx_wln_admin_payload($payload + array('_section' => 'general')), 'unexpected AJAX field rejected');
+$style = array('preset'=>'soft','scheme'=>'dark','marker'=>'roman','gap'=>0,'frame'=>false);
+$pos = array('side'=>'left','offset'=>12,'position'=>50);
+$draft = array('style'=>$style, 'desktop'=>$pos, 'mobile'=>$pos,
+    'library'=>array(array('name'=>'Тёмный стиль', 'style'=>$style)));
+$payload['design'] = wp_json_encode($draft);
+$payload['desktop_display'] = 'drawer';
+$payload['mobile_display'] = 'floating';
+$clean = c0dx_wln_admin_payload($payload);
+wln_tabs_assert($clean && $clean['desktop_display'] === 'drawer' && $clean['mobile_display'] === 'floating',
+    'drawer and floating button supported independently');
+update_option(C0DX_WLN_OPTION, $clean);
+$stored = c0dx_wln_get_options();
+$public = c0dx_wln_public_design($stored);
+wln_tabs_assert(json_decode($stored['design'],true) == $draft && !isset($public['library']) &&
+    $public['style']['gap'] === 0 && $public['style']['width'] === 365, 'style round trip without disclosing library');
+foreach (array(array('preset'=>'other'),array('gap'=>-1),array('hover'=>'url(x)'),array('script'=>'bad')) as $bad) {
+    $payload['design'] = wp_json_encode(array_replace_recursive($draft, array('style'=>$bad)));
+    wln_tabs_assert(false === c0dx_wln_admin_payload($payload), 'reject invalid style');
+}
+$draft['mobile']['position'] = 101;
+$payload['design'] = wp_json_encode($draft);
+wln_tabs_assert(false === c0dx_wln_admin_payload($payload), 'reject invalid button position');
+update_option(C0DX_WLN_OPTION, $next);
 unset($payload['width']);
 wln_tabs_assert(false === c0dx_wln_admin_payload($payload), 'incomplete AJAX submission rejected');
 
@@ -91,6 +114,17 @@ foreach (array('general', 'appearance', 'unknown') as $requested) {
     ob_start();
     c0dx_wln_settings_page();
     $markup = ob_get_clean();
+    if ($requested === 'appearance' && getenv('WP_VERSION') === 'latest' && getenv('GITHUB_ACTIONS')) {
+        // Use the packaged plugin and the actual WordPress form, without a network or login session.
+        $fixture = wp_tempnam('wln-ui');
+        file_put_contents($fixture, wp_json_encode(array(
+            'markup' => $markup, 'labels' => require C0DX_WLN_DIR . 'includes/studio-labels.php',
+            'plugin' => C0DX_WLN_DIR, 'wp' => ABSPATH,
+        )));
+        passthru('node ' . escapeshellarg(getenv('GITHUB_WORKSPACE') . '/tests/studio.cjs') . ' ' . escapeshellarg($fixture), $result);
+        unlink($fixture);
+        wln_tabs_assert($result === 0, 'designer in desktop and mobile browsers');
+    }
     $dom = new DOMDocument();
     $dom->loadHTML('<!doctype html><html><head><meta charset="UTF-8"></head><body>' . $markup . '</body></html>', LIBXML_NOERROR | LIBXML_NOWARNING);
     $xpath = new DOMXPath($dom);

@@ -1,6 +1,14 @@
 msgid ""
 msgstr "Project-Id-Version: WP Longread Navigator\nLanguage: \nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+#: includes/studio-labels.php
+msgid "1, 2, 3 · Continuous"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "1.1 · By level"
+msgstr ""
+
 #: views/settings-general.php
 msgid "A publication can override this setting. Manual mode also permits explicit placement using the navigation shortcode."
 msgstr ""
@@ -49,12 +57,24 @@ msgstr ""
 msgid "Applies when truncation is enabled. Diagnostics also use this limit."
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Apply"
+msgstr ""
+
 #: views/settings-general.php
 msgid "Automatic: enabled for selected post types"
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Back to editor"
+msgstr ""
+
 #: views/settings-appearance.php
 msgid "Background"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Background gradient end"
 msgstr ""
 
 #: includes/admin.php
@@ -73,8 +93,20 @@ msgstr ""
 msgid "Border radius"
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Bottom left"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Bottom right"
+msgstr ""
+
 #: views/settings-general.php
 msgid "By default, settings and per-post navigation settings are retained for reinstallation. Enabling this option permanently removes them on uninstall. Deactivation always retains data. Publication content, markup, anchors and shortcodes are never changed by uninstall."
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Cancel"
 msgstr ""
 
 #: views/settings.php
@@ -83,6 +115,10 @@ msgstr ""
 
 #: includes/updater.php views/update-status.php
 msgid "Check for updates"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Choose a preset or customize the list. Placement and the panel title are saved separately from styles."
 msgstr ""
 
 #: views/settings-appearance.php
@@ -97,11 +133,23 @@ msgstr ""
 msgid "Close mobile panel after click"
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Collapsible list"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Color scheme"
+msgstr ""
+
 #: views/settings-appearance.php
 msgid "Colors"
 msgstr ""
 
-#: includes/settings.php views/navigation.php
+#: includes/studio-labels.php
+msgid "Common appearance"
+msgstr ""
+
+#: includes/settings.php includes/studio-labels.php views/navigation.php
 msgid "Content"
 msgstr ""
 
@@ -125,6 +173,14 @@ msgstr ""
 msgid "Could not save settings."
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Dark"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Dark page"
+msgstr ""
+
 #: views/settings-general.php
 msgid "Data retention"
 msgstr ""
@@ -133,12 +189,24 @@ msgstr ""
 msgid "Default state"
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Delete"
+msgstr ""
+
 #: views/settings-general.php
 msgid "Delete plugin data when uninstalling the plugin"
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Delete this style from the library?"
+msgstr ""
+
 #: views/help.php
 msgid "Description and examples"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Desktop"
 msgstr ""
 
 #: views/post-settings.php views/settings-appearance.php
@@ -173,6 +241,10 @@ msgstr ""
 msgid "Disabled"
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Distance from edge"
+msgstr ""
+
 #: views/settings-general.php
 msgid "Distance from the top of the viewport when navigating to a section. Account for a fixed site header."
 msgstr ""
@@ -191,6 +263,14 @@ msgstr ""
 
 #: views/post-settings.php
 msgid "Enabled"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "End color"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Enter a unique name without markup."
 msgstr ""
 
 #: views/post-settings.php
@@ -217,6 +297,10 @@ msgstr ""
 msgid "For a fixed side panel, make sure the theme leaves enough space beside the article."
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Frequently asked questions"
+msgstr ""
+
 #: views/settings.php
 msgid "General"
 msgstr ""
@@ -237,8 +321,16 @@ msgstr ""
 msgid "Highlight active section"
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Highlight background"
+msgstr ""
+
 #: views/help.php
 msgid "How navigation works"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "I, II, III · Roman"
 msgstr ""
 
 #: views/post-settings.php
@@ -255,6 +347,10 @@ msgstr ""
 
 #: includes/admin.php
 msgid "Inside content, after first paragraph"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Installing the plugin"
 msgstr ""
 
 #: includes/admin.php
@@ -277,8 +373,24 @@ msgstr ""
 msgid "Leave empty to generate an ID on the page. Latin letters, numbers and hyphens are recommended."
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Left"
+msgstr ""
+
 #: includes/editors.php
 msgid "Level"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Level indentation"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Light"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "List markers"
 msgstr ""
 
 #: views/settings-appearance.php
@@ -313,8 +425,20 @@ msgstr ""
 msgid "Mark a point without writing HTML:"
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Marker rail"
+msgstr ""
+
 #: views/settings-appearance.php
 msgid "Max item title length"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Middle color"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Mobile"
 msgstr ""
 
 #: views/post-settings.php views/settings-appearance.php
@@ -329,12 +453,20 @@ msgstr ""
 msgid "Muted text"
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "My styles"
+msgstr ""
+
 #: includes/editors.php
 msgid "Nav point"
 msgstr ""
 
 #: views/settings-general.php
 msgid "Navigation is available only for the selected public post types."
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Navigation is disabled for this device."
 msgstr ""
 
 #: assets/js/editor-gutenberg.js
@@ -353,6 +485,10 @@ msgstr ""
 msgid "Navigation points:"
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Navigation settings"
+msgstr ""
+
 #: views/settings-appearance.php
 msgid "Navigation title"
 msgstr ""
@@ -365,6 +501,10 @@ msgstr ""
 msgid "No eligible release with a valid installation package was found."
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "No markers"
+msgstr ""
+
 #: includes/updater.php
 msgid "No newer stable version is available."
 msgstr ""
@@ -373,8 +513,16 @@ msgstr ""
 msgid "No recent update check. Check for updates to refresh the status."
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "No saved styles"
+msgstr ""
+
 #: includes/updater.php
 msgid "No stable release found (GitHub HTTP 404)."
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "On hover"
 msgstr ""
 
 #: views/help.php
@@ -383,6 +531,10 @@ msgstr ""
 
 #: views/settings-appearance.php
 msgid "Padding"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Panel appearance"
 msgstr ""
 
 #: views/settings-appearance.php
@@ -405,6 +557,10 @@ msgstr ""
 msgid "Placement"
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Plugin CSS is off. The site uses your own styles."
+msgstr ""
+
 #: views/settings.php
 msgid "Plugin settings"
 msgstr ""
@@ -413,12 +569,44 @@ msgstr ""
 msgid "Plugin updates"
 msgstr ""
 
-#: views/settings-general.php
+#: includes/studio-labels.php views/settings-general.php
 msgid "Post types"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Preparing the site"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Preset"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Preview"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Quick placement"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Rename"
 msgstr ""
 
 #: views/post-settings.php
 msgid "Repeated manual IDs in saved content:"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Replace this style with the current appearance?"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Reset"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Reset appearance"
 msgstr ""
 
 #: includes/admin.php
@@ -441,6 +629,18 @@ msgstr ""
 msgid "Return to WP Longread Navigator settings"
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Right"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Save"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Save as style"
+msgstr ""
+
 #: includes/admin.php
 msgid "Save not confirmed. Your edits are still here. Please try again."
 msgstr ""
@@ -449,8 +649,16 @@ msgstr ""
 msgid "Save settings"
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Save settings to keep the library changes."
+msgstr ""
+
 #: includes/admin.php
 msgid "Saving…"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Scroll"
 msgstr ""
 
 #: includes/frontend.php
@@ -459,6 +667,10 @@ msgstr ""
 
 #: views/help.php
 msgid "Section heading"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Section markup"
 msgstr ""
 
 #: views/help.php
@@ -477,6 +689,10 @@ msgstr ""
 msgid "Settings saved."
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Shadow"
+msgstr ""
+
 #: includes/editors.php
 msgid "Short title"
 msgstr ""
@@ -489,8 +705,20 @@ msgstr ""
 msgid "Shortcodes"
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Show border"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Side"
+msgstr ""
+
 #: views/settings-appearance.php
 msgid "Size and spacing"
+msgstr ""
+
+#: includes/admin.php
+msgid "Slide-out panel"
 msgstr ""
 
 #: views/settings-general.php
@@ -505,8 +733,24 @@ msgstr ""
 msgid "State"
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Style default"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Style gallery"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Style name"
+msgstr ""
+
 #: views/settings-appearance.php
 msgid "Stylesheet"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Testing on mobile"
 msgstr ""
 
 #: views/settings-appearance.php
@@ -525,12 +769,40 @@ msgstr ""
 msgid "The publication settings can inherit the global defaults or override the state, desktop and mobile display, and panel title. Explicitly disabling navigation prevents both automatic and manual panel output; the publication markup is retained."
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "The sample shows two levels. Enable navigation levels in General to use them on the site."
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "The site keeps its current appearance until you choose or edit a style."
+msgstr ""
+
 #: views/settings-appearance.php
 msgid "The title can be overridden in individual publications."
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Timeline dots"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Title color"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Top left"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Top right"
+msgstr ""
+
 #: views/settings-appearance.php
 msgid "Truncate long item titles"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Underline"
 msgstr ""
 
 #: includes/admin.php
@@ -551,6 +823,10 @@ msgstr ""
 
 #: views/update-status.php
 msgid "Update now"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Update style"
 msgstr ""
 
 #: views/settings-general.php
@@ -577,6 +853,14 @@ msgstr ""
 msgid "Version %s requires a newer WordPress or PHP version."
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "Vertical position"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "Vertical spacing"
+msgstr ""
+
 #: includes/updater.php
 msgid "WP Longread Navigator cannot verify an overridden update download."
 msgstr ""
@@ -601,6 +885,10 @@ msgstr ""
 msgid "You are not allowed to update plugins."
 msgstr ""
 
+#: includes/studio-labels.php
+msgid "You can store up to 50 styles."
+msgstr ""
+
 #: includes/admin.php
 msgid "c0dx Longread Nav"
 msgstr ""
@@ -611,4 +899,20 @@ msgstr ""
 
 #: views/settings-appearance.php
 msgid "characters"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "— Dash"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "■ Square"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "● Dot"
+msgstr ""
+
+#: includes/studio-labels.php
+msgid "❯ Arrow"
 msgstr ""

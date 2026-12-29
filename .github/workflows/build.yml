@@ -118,3 +118,10 @@ jobs:
             wp eval-file "$GITHUB_WORKSPACE/tests/resources.php" "$mode"
           done
           bash "$GITHUB_WORKSPACE/tests/lifecycle.sh" "$candidate" "$WP_VERSION"
+      - uses: actions/upload-artifact@v7.0.2
+        if: matrix.wp == 'latest' && always()
+        with:
+          name: designer-screens
+          path: ${{ runner.temp }}/designer-screens/*.png
+          if-no-files-found: ignore
+          retention-days: 7

@@ -29,6 +29,7 @@ define('C0DX_WLN_META_DISPLAY', '_c0dx_wln_display');
 define('C0DX_WLN_META_MOBILE', '_c0dx_wln_mobile');
 define('C0DX_WLN_META_TITLE', '_c0dx_wln_title');
 
+require_once C0DX_WLN_DIR . 'includes/design.php';
 require_once C0DX_WLN_DIR . 'includes/settings.php';
 require_once C0DX_WLN_DIR . 'includes/context.php';
 require_once C0DX_WLN_DIR . 'includes/points.php';

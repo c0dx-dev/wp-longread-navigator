@@ -56,6 +56,7 @@
     function navigate(index) {
         activate(index);
         history.replaceState(null, '', tabs[index].href);
+        form.dispatchEvent(new Event('wln:tab'));
     }
     tabs.forEach((tab, i) => tab.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
@@ -66,7 +67,7 @@
 
     // Keep visual and keyboard order identical on narrow screens.
     const mobile = window.matchMedia('(max-width: 782px)');
-    const columns = panels.map(panel => {
+    const columns = panels.slice(0, 1).map(panel => {
         const [left, right] = panel.querySelector('.c0dx-wln-grid').children;
         return {left, right, card: left.children[1], next: left.children[2], last: right.lastElementChild};
     });
@@ -123,6 +124,8 @@
         const invalid = form.querySelector('input:invalid, select:invalid');
         if (invalid) {
             navigate(panels.findIndex(panel => panel.contains(invalid)));
+            const group = invalid.closest('details');
+            if (group) group.open = true;
             invalid.reportValidity();
             return;
         }
@@ -147,6 +150,7 @@
                     else if (field.type === 'checkbox') field.checked = Number(data[key]) === 1;
                     else field.value = data[key];
                 });
+                form.dispatchEvent(new Event('wln:saved'));
                 baseline = snapshots();
                 message = config.saved;
                 tone = 'success';

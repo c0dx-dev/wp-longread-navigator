@@ -28,3 +28,12 @@ languages/c0dx-wp-longread-navigator-ru_RU.po
 languages/c0dx-wp-longread-navigator-ru_RU.mo
 languages/c0dx-wp-longread-navigator-ru_RU-c0dx-wln-editor.json
 languages/c0dx-wp-longread-navigator.pot
+includes/design.php
+includes/studio-labels.php
+assets/css/design.css
+assets/css/studio.css
+assets/js/design.js
+assets/js/studio.js
+assets/fonts/OFL.txt
+assets/fonts/inter-400.woff
+assets/fonts/inter-700.woff

@@ -34,6 +34,7 @@ function c0dx_wln_defaults() {
         'truncate_items' => 1,
         'load_css' => 1,
         'purge_on_uninstall' => 0,
+        'design' => '',
     );
 }
 
@@ -50,11 +51,11 @@ function c0dx_wln_get_options() {
 }
 
 function c0dx_wln_allowed_displays() {
-    return array('inherit', 'before', 'inside', 'after', 'fixed_left', 'fixed_right', 'manual', 'disabled');
+    return array('inherit', 'before', 'inside', 'after', 'fixed_left', 'fixed_right', 'floating', 'drawer', 'manual', 'disabled');
 }
 
 function c0dx_wln_allowed_mobile() {
-    return array('inherit', 'dropdown', 'floating', 'disabled');
+    return array('inherit', 'dropdown', 'floating', 'drawer', 'disabled');
 }
 
 function c0dx_wln_sanitize_bool($value) {
@@ -92,8 +93,10 @@ function c0dx_wln_sanitize_options($input) {
     $out['enabled_post_types'] = $enabled_post_types;
 
     $out['default_state'] = c0dx_wln_sanitize_select($input['default_state'] ?? $defaults['default_state'], array('manual', 'auto'), $defaults['default_state']);
-    $out['desktop_display'] = c0dx_wln_sanitize_select($input['desktop_display'] ?? $defaults['desktop_display'], array('before', 'inside', 'after', 'fixed_left', 'fixed_right', 'manual', 'disabled'), $defaults['desktop_display']);
-    $out['mobile_display'] = c0dx_wln_sanitize_select($input['mobile_display'] ?? $defaults['mobile_display'], array('dropdown', 'floating', 'disabled'), $defaults['mobile_display']);
+    $out['desktop_display'] = c0dx_wln_sanitize_select($input['desktop_display'] ?? $defaults['desktop_display'], array('before', 'inside', 'after', 'fixed_left', 'fixed_right', 'floating', 'drawer', 'manual', 'disabled'), $defaults['desktop_display']);
+    $out['mobile_display'] = c0dx_wln_sanitize_select($input['mobile_display'] ?? $defaults['mobile_display'], array('dropdown', 'floating', 'drawer', 'disabled'), $defaults['mobile_display']);
+    $design = c0dx_wln_design_payload($input['design'] ?? '');
+    $out['design'] = $design === false ? c0dx_wln_get_options()['design'] : $design;
     $out['nav_title'] = sanitize_text_field($input['nav_title'] ?? $defaults['nav_title']);
 
     foreach (array('enable_levels', 'smooth_scroll', 'highlight_active', 'update_hash_click', 'update_hash_scroll', 'close_mobile_click', 'include_admin_bar', 'truncate_items', 'load_css') as $key) {
@@ -125,7 +128,7 @@ function c0dx_wln_setting_sections() {
         'general' => array('enabled_post_types', 'default_state', 'enable_levels',
             'smooth_scroll', 'highlight_active', 'update_hash_click', 'update_hash_scroll',
             'close_mobile_click', 'include_admin_bar', 'scroll_offset', 'mobile_scroll_offset', 'purge_on_uninstall'),
-        'appearance' => array('nav_title', 'desktop_display', 'mobile_display', 'bg_color', 'text_color', 'muted_color',
+        'appearance' => array('design', 'nav_title', 'desktop_display', 'mobile_display', 'bg_color', 'text_color', 'muted_color',
             'active_color', 'border_color', 'width', 'padding', 'radius', 'font_size', 'z_index',
             'max_title_length', 'truncate_items', 'load_css'),
     );

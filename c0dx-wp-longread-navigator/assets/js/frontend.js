@@ -141,6 +141,14 @@
     navs.forEach(function (nav) {
       nav.style.display = '';
       buildList(nav);
+      var context = nav.dataset.c0dxWlnContext;
+      var mode = nav.dataset.c0dxWlnMode;
+      if (window.c0dxWlnDesign && (cfg.design || mode === 'drawer' || mode === 'floating')) {
+        var design = cfg.design || { style: window.c0dxWlnDesign.preset('classic') };
+        window.c0dxWlnDesign.decorate(nav, design.style, points, design[context]);
+        // A transformed page-builder container must not become the fixed viewport.
+        if (nav.dataset.overlay) document.body.appendChild(nav);
+      }
     });
   }
 
@@ -162,10 +170,16 @@
 
   function bindNavs() {
     document.addEventListener('click', function (event) {
+      navs.forEach(function (nav) {
+        if (nav.dataset.overlay && !nav.contains(event.target) && nav.classList.contains('is-open')) {
+          nav.classList.remove('is-open');
+          nav.querySelector('.c0dx-wln-nav__toggle').setAttribute('aria-expanded', 'false');
+        }
+      });
       var toggle = event.target.closest ? event.target.closest('.c0dx-wln-nav__toggle') : null;
       if (toggle) {
         var nav = toggle.closest('[data-c0dx-wln-nav]');
-        if (navs.indexOf(nav) !== -1) {
+        if (navs.indexOf(nav) !== -1 && !nav.dataset.overlay) {
           var open = !nav.classList.contains('is-open');
           nav.classList.toggle('is-open', open);
           toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -184,9 +198,9 @@
       event.preventDefault();
       scrollToTarget(id, !!cfg.updateHashClick);
       setActive(id);
-      if (cfg.closeMobileClick) {
+      if (cfg.closeMobileClick || link.closest('[data-overlay]')) {
         navs.forEach(function (nav) {
-          if (nav.getAttribute('data-c0dx-wln-context') === 'mobile') {
+          if (nav.dataset.c0dxWlnContext === 'mobile' ? cfg.closeMobileClick : nav.dataset.overlay) {
             nav.classList.remove('is-open');
             var btn = nav.querySelector('.c0dx-wln-nav__toggle');
             if (btn) {
@@ -202,6 +216,7 @@
         return;
       }
       navs.forEach(function (nav) {
+        if (nav.contains(document.activeElement)) nav.querySelector('.c0dx-wln-nav__toggle').focus();
         nav.classList.remove('is-open');
         var btn = nav.querySelector('.c0dx-wln-nav__toggle');
         if (btn) {

@@ -123,6 +123,8 @@ function c0dx_wln_display_labels($with_inherit = true) {
         'after' => __('After content', 'c0dx-wp-longread-navigator'),
         'fixed_left' => __('Fixed left', 'c0dx-wp-longread-navigator'),
         'fixed_right' => __('Fixed right', 'c0dx-wp-longread-navigator'),
+        'floating' => __('Floating button', 'c0dx-wp-longread-navigator'),
+        'drawer' => __('Slide-out panel', 'c0dx-wp-longread-navigator'),
         'manual' => __('Manual / shortcode only', 'c0dx-wp-longread-navigator'),
         'disabled' => __('Disabled', 'c0dx-wp-longread-navigator'),
     );
@@ -134,6 +136,7 @@ function c0dx_wln_display_labels($with_inherit = true) {
 
 function c0dx_wln_mobile_labels($with_inherit = true) {
     $labels = array(
+        'drawer' => __('Slide-out panel', 'c0dx-wp-longread-navigator'),
         'dropdown' => __('Dropdown block', 'c0dx-wp-longread-navigator'),
         'floating' => __('Floating button', 'c0dx-wp-longread-navigator'),
         'disabled' => __('Disabled', 'c0dx-wp-longread-navigator'),
@@ -205,8 +208,12 @@ function c0dx_wln_admin_assets($hook) {
 
     // Replacing a build can change admin styles without changing the plugin version.
     if ($is_settings_page) {
+        c0dx_wln_design_assets();
+        wp_enqueue_style('c0dx-wln-studio', C0DX_WLN_URL . 'assets/css/studio.css', array(), (string) filemtime(C0DX_WLN_DIR . 'assets/css/studio.css'));
+        wp_enqueue_script('c0dx-wln-studio', C0DX_WLN_URL . 'assets/js/studio.js', array('c0dx-wln-design'), (string) filemtime(C0DX_WLN_DIR . 'assets/js/studio.js'), true);
+        wp_localize_script('c0dx-wln-studio', 'c0dxWlnStudio', require C0DX_WLN_DIR . 'includes/studio-labels.php');
         $js = 'assets/js/admin.js';
-        wp_enqueue_script('c0dx-wln-admin', C0DX_WLN_URL . $js, array(), (string) filemtime(C0DX_WLN_DIR . $js), true);
+        wp_enqueue_script('c0dx-wln-admin', C0DX_WLN_URL . $js, array('c0dx-wln-studio'), (string) filemtime(C0DX_WLN_DIR . $js), true);
         wp_localize_script('c0dx-wln-admin', 'c0dxWlnAdmin', array(
             'url' => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce('c0dx_wln_save'),
@@ -235,6 +242,9 @@ function c0dx_wln_admin_payload($input) {
         } elseif (!is_string($value)) {
             return false;
         }
+    }
+    if (c0dx_wln_design_payload($input['design']) === false) {
+        return false;
     }
     return c0dx_wln_sanitize_options($input);
 }

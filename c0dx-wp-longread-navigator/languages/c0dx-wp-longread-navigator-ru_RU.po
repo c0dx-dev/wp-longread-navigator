@@ -612,3 +612,231 @@ msgstr "c0dx: WP Longread Navigator"
 #: views/settings-appearance.php
 msgid "characters"
 msgstr "символов"
+
+msgid "Common appearance"
+msgstr "Общее оформление"
+
+msgid "Choose a preset or customize the list. Placement and the panel title are saved separately from styles."
+msgstr "Выберите готовый стиль или настройте список. Расположение и заголовок панели сохраняются отдельно от стиля."
+
+msgid "Reset appearance"
+msgstr "Вернуть исходный вид"
+
+msgid "Style gallery"
+msgstr "Галерея стилей"
+
+msgid "Back to editor"
+msgstr "К редактору"
+
+msgid "My styles"
+msgstr "Мои стили"
+
+msgid "No saved styles"
+msgstr "Пока нет сохранённых стилей"
+
+msgid "Apply"
+msgstr "Применить"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Save as style"
+msgstr "Сохранить как стиль"
+
+msgid "Rename"
+msgstr "Переименовать"
+
+msgid "Update style"
+msgstr "Обновить стиль"
+
+msgid "Replace this style with the current appearance?"
+msgstr "Заменить этот стиль текущим оформлением?"
+
+msgid "Delete this style from the library?"
+msgstr "Удалить этот стиль из библиотеки?"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Style name"
+msgstr "Название стиля"
+
+msgid "Enter a unique name without markup."
+msgstr "Введите уникальное название без разметки."
+
+msgid "You can store up to 50 styles."
+msgstr "Можно сохранить до 50 стилей."
+
+msgid "Save settings to keep the library changes."
+msgstr "Чтобы изменения в библиотеке сохранились, нажмите «Сохранить настройки»."
+
+msgid "Preview"
+msgstr "Предпросмотр"
+
+msgid "Desktop"
+msgstr "Компьютер"
+
+msgid "Mobile"
+msgstr "Телефон"
+
+msgid "Dark page"
+msgstr "Тёмная страница"
+
+msgid "Scroll"
+msgstr "Прокрутить"
+
+msgid "Navigation is disabled for this device."
+msgstr "Навигация отключена для этого устройства."
+
+msgid "Plugin CSS is off. The site uses your own styles."
+msgstr "CSS плагина отключён. На сайте действуют ваши стили."
+
+msgid "The site keeps its current appearance until you choose or edit a style."
+msgstr "Текущее оформление сайта сохранится до выбора или изменения стиля."
+
+msgid "The sample shows two levels. Enable navigation levels in General to use them on the site."
+msgstr "В примере два уровня. Чтобы использовать их на сайте, включите уровни навигации на вкладке «Основные»."
+
+msgid "Preset"
+msgstr "Стиль"
+
+msgid "Color scheme"
+msgstr "Цветовая схема"
+
+msgid "Light"
+msgstr "Светлая"
+
+msgid "Dark"
+msgstr "Тёмная"
+
+msgid "List markers"
+msgstr "Маркеры списка"
+
+msgid "Style default"
+msgstr "По стилю"
+
+msgid "No markers"
+msgstr "Без маркеров"
+
+msgid "1.1 \u00b7 By level"
+msgstr "1.1 · По уровням"
+
+msgid "1, 2, 3 \u00b7 Continuous"
+msgstr "1, 2, 3 · Сквозные"
+
+msgid "I, II, III \u00b7 Roman"
+msgstr "I, II, III · Римские"
+
+msgid "\u25cf Dot"
+msgstr "● Точка"
+
+msgid "\u25a0 Square"
+msgstr "■ Квадрат"
+
+msgid "\u2014 Dash"
+msgstr "— Тире"
+
+msgid "\u276f Arrow"
+msgstr "❯ Стрелка"
+
+msgid "Collapsible list"
+msgstr "Сворачивать список по нажатию на заголовок"
+
+msgid "Shadow"
+msgstr "Тень"
+
+msgid "Show border"
+msgstr "Показывать рамку"
+
+msgid "Level indentation"
+msgstr "Отступ уровня"
+
+msgid "Vertical spacing"
+msgstr "Интервал между пунктами"
+
+msgid "Title color"
+msgstr "Цвет заголовка"
+
+msgid "Highlight background"
+msgstr "Фон выделения"
+
+msgid "On hover"
+msgstr "При наведении"
+
+msgid "Marker rail"
+msgstr "Панель маркеров"
+
+msgid "Middle color"
+msgstr "Средний цвет градиента"
+
+msgid "End color"
+msgstr "Конечный цвет градиента"
+
+msgid "Underline"
+msgstr "Подчёркивание"
+
+msgid "Background gradient end"
+msgstr "Конечный цвет фона"
+
+msgid "Timeline dots"
+msgstr "Точки на линии"
+
+msgid "Reset"
+msgstr "Сбросить"
+
+msgid "Vertical position"
+msgstr "Положение по вертикали"
+
+msgid "Distance from edge"
+msgstr "Отступ от края"
+
+msgid "Side"
+msgstr "Сторона"
+
+msgid "Left"
+msgstr "Слева"
+
+msgid "Right"
+msgstr "Справа"
+
+msgid "Quick placement"
+msgstr "Быстрое размещение"
+
+msgid "Top left"
+msgstr "Слева вверху"
+
+msgid "Top right"
+msgstr "Справа вверху"
+
+msgid "Bottom left"
+msgstr "Слева внизу"
+
+msgid "Bottom right"
+msgstr "Справа внизу"
+
+msgid "Preparing the site"
+msgstr "Подготовка сайта"
+
+msgid "Installing the plugin"
+msgstr "Установка плагина"
+
+msgid "Navigation settings"
+msgstr "Настройка навигации"
+
+msgid "Section markup"
+msgstr "Разметка разделов"
+
+msgid "Panel appearance"
+msgstr "Оформление панели"
+
+msgid "Testing on mobile"
+msgstr "Проверка на телефоне"
+
+msgid "Frequently asked questions"
+msgstr "Частые вопросы"
+
+msgid "Slide-out panel"
+msgstr "Выезжающая панель"

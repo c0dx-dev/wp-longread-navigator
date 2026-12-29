@@ -3,6 +3,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 ?>
+<input type="hidden" id="c0dx-wln-design-data" name="<?php echo esc_attr(c0dx_wln_field_name('design')); ?>" value="<?php echo esc_attr($options['design']); ?>">
 <div class="c0dx-wln-grid">
     <div>
         <section class="card c0dx-wln-card">
