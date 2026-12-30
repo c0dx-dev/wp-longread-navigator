@@ -975,3 +975,19 @@ msgstr "Тон"
 
 msgid "Opacity"
 msgstr "Непрозрачность"
+
+#: views/help.php
+msgid "Appearance designer"
+msgstr "Конструктор оформления"
+
+#: views/help.php
+msgid "Under Appearance, choose a style from the gallery and preview it on desktop and mobile. Enter colors as HEX or RGBA. Backgrounds and borders also support gradients."
+msgstr "На вкладке «Внешний вид» выберите стиль из галереи и посмотрите, как он выглядит на компьютере и телефоне. Цвета можно вводить в формате HEX или RGBA. Для фона и рамки доступны также градиенты."
+
+#: views/help.php
+msgid "For a floating button or slide-out panel, choose an icon, a label or both. Set the position separately for desktop and mobile."
+msgstr "Для плавающей кнопки или выезжающей панели выберите иконку, текст или оба варианта. Положение кнопки можно задать отдельно для компьютера и телефона."
+
+#: views/help.php
+msgid "Use Save as style to add a design to My styles. Click Save settings to apply changes to the site and save the library. Resetting global settings clears the library."
+msgstr "Чтобы добавить оформление в «Мои стили», нажмите «Сохранить как стиль». Нажмите «Сохранить настройки», чтобы применить изменения на сайте и сохранить библиотеку. При сбросе глобальных настроек библиотека удаляется."

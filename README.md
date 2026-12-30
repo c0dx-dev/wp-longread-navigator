@@ -6,7 +6,7 @@ WP Longread Navigator adds an interactive table of contents to WordPress article
 
 [User guide](c0dx-wp-longread-navigator/docs/README-EN.md) · [Changelog](CHANGELOG.md)
 
-Version **2.0.0** · [Releases](https://github.com/c0dx-dev/wp-longread-navigator/releases)
+Version **2.1.0** · [Releases](https://github.com/c0dx-dev/wp-longread-navigator/releases)
 
 ## How it works
 
@@ -22,7 +22,8 @@ The headings in the article stay intact. The table of contents follows the order
 - Authors can mark sections in the WordPress block editor, the Classic Editor, HTML or shortcodes. They can also assign levels to distinguish sections from subsections.
 - The panel can highlight the current section, scroll smoothly to a heading and update the URL when a reader follows a link or scrolls through the article. Scroll offsets account for fixed headers.
 - Desktop and mobile placement are independent. The panel title and placement can be overridden for individual articles.
-- Appearance settings cover colors, panel width, spacing, font size and label length. Themes can supply their own styles.
+- Choose from eight styles in light and dark color schemes. Adjust markers, font size, colors and spacing, preview the result on a sample article and save your own styles in the library.
+- A floating button or a slide-out panel lets readers open the table of contents on demand. The button can display an icon, a label or both.
 - Editor diagnostics flag missing or duplicate anchor IDs, empty labels and long titles.
 - The settings and built-in guide are available in English and Russian.
 
@@ -58,9 +59,9 @@ For a permanent link such as `#mail-test`, assign a unique ID. If the ID is miss
 
 ## Placement and limitations
 
-On desktop the panel can appear before the article, after the first paragraph, after the article or fixed on either side. The shortcode `[c0dx_wln_nav]` places it manually. On mobile the panel can be a dropdown or a floating control.
+On desktop the panel can appear before the article, after the first paragraph, after the article or fixed on either side. The shortcode `[c0dx_wln_nav]` places it manually. Mobile layouts support a dropdown. The floating button and slide-out panel are available on both desktop and mobile.
 
-With the bundled styles, fixed side panels appear only above 1300 px and the mobile panel appears at 991 px or below. To keep the table of contents visible between 992 and 1300 px, choose a position within the article layout. A fixed side panel needs enough space beside the text.
+Mobile settings apply at viewport widths up to 991 px. A fixed side panel needs room beside the article. From 992 to 1300 px, the designer styles move a fixed panel to the start of the article. Upgrading from 2.0.0 retains the previous appearance until you select or edit a style.
 
 The plugin looks for sections only in the current publication’s main content. Themes and page builders must preserve the output of the WordPress `the_content` filter. Sections added after the navigation script initializes may be missing from the list.
 

@@ -4,7 +4,7 @@ Tags: longread, navigation, anchors, table of contents, gutenberg
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPL-3.0-only
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -21,6 +21,7 @@ Example:
 JavaScript builds the list from marked elements in the current article. Set a unique ID for a permanent link. Missing IDs are generated in the browser. The plugin skips a marked element if another element already owns its ID earlier in the document.
 
 * Choose desktop and mobile placement independently.
+* Preview eight styles, save custom designs and configure a floating button or slide-out panel.
 * Adjust colors, spacing, labels and scroll offsets.
 * Highlight the active section and control URL updates.
 * Override global settings per article and check saved markup in the editor.
@@ -61,6 +62,13 @@ GitHub terms: https://docs.github.com/en/site-policy/github-terms/github-terms-o
 GitHub privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 2.1.0 =
+
+* Preview eight table of contents styles in light and dark schemes. Customize list markers, spacing, colors, opacity and gradients for backgrounds and borders.
+* Save and reuse named styles, including button appearance, without changing panel placement or title.
+* Open navigation with a floating button or a slide-out panel on desktop and mobile. Choose an icon from the built-in set or the WordPress media library and add a horizontal or vertical label.
+* Keep the existing appearance on upgrade. With a designer style applied, fixed side panels appear before the article at viewport widths from 992 to 1300 px.
 
 = 2.0.0 =
 

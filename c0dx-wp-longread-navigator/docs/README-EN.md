@@ -49,7 +49,7 @@ Without an ID, the browser generates one from the label, for example `c0dx-wln-m
 | Automatic activation or article explicitly enabled | The selected display modes apply when there are marked sections. |
 | Per-article overrides | Desktop and mobile placement inherit independently. An empty article panel title uses the global title. |
 
-**Desktop** offers placement before the content, after the first paragraph, after the content, fixed on the left or right, manual placement or no automatic panel. If there is no paragraph, the inside option inserts the panel at the start. **Mobile** offers a sticky dropdown, a floating panel or no automatic panel.
+**Desktop** offers placement before the content, after the first paragraph, after the content, fixed on the left or right, manual placement or no automatic panel. If there is no paragraph, the inside option inserts the panel at the start. **Mobile** offers a sticky dropdown or no automatic panel. Both devices also support a floating button and a slide-out panel. The panel opens over the page.
 
 To place both panels yourself, set desktop placement to manual and disable automatic mobile output. Insert these shortcodes where you want the panels.
 
@@ -66,11 +66,32 @@ Switch tabs without reloading. The save bar tracks changes across both tabs. If 
 
 Under **General**, set smooth scrolling, active section highlighting, URL updates on click or scroll and automatic closing of the mobile panel after a jump. Under **Appearance**, adjust width, padding, corner radius, font size, stacking order, colors, panel title and label length. Shortening labels leaves the original headings intact.
 
-For a small adjustment, keep the plugin stylesheet enabled and add a rule to the theme. The built-in styles use the same indentation for levels 4–6. This example separates the last two levels.
+### Appearance designer
+
+1. Under **Appearance**, open **Style gallery**. Compare the light and dark schemes, then select a style card. All eight examples highlight the same section.
+2. Switch between desktop and mobile in **Preview**. Click **Scroll** or choose a section in the table of contents. The sample uses two levels. To use them in an article, enable navigation levels under **General** and assign levels to the marked sections.
+3. Choose list markers. Continuous numbering counts all items in order. Numbering by level labels subsections as 3.1, 3.2 and 3.3, for example.
+4. Enter a HEX or RGBA color such as `#156ac0` or `rgba(21, 106, 192, 0.6)`. Click the swatch to open the palette and adjust opacity. Backgrounds and borders also support linear gradients with two or three colors and a custom angle.
+5. Click **Save settings** to apply the changes to the site.
+
+### Open button
+
+Under **Placement**, choose **Floating button** or **Slide-out panel**. Set the side and vertical position independently for desktop and mobile. Use 0% for the top, 50% for the middle and 100% for the bottom. The floating button also supports corner shortcuts and an edge offset.
+
+Under **Open button**, choose one of eight icons or an image from the media library. Show an icon, a label or both. An empty label uses the panel title. Choose horizontal or vertical text.
+
+### Style library
+
+Click **Save as style**, enter a name and click **Save**. Use **My styles** to apply, update, rename or delete a style. Click **Save settings** to persist library changes.
+
+Styles include the list and button appearance. Applying a style preserves placement and the panel title. The style applies across the site. Resetting global settings also clears the style library.
+
+### Theme styles
+
+For small changes, add a rule to the theme. This example italicizes the active item.
 
 ```css
-.c0dx-wln-nav .c0dx-wln-nav__item--level-5 { padding-left: 56px; }
-.c0dx-wln-nav .c0dx-wln-nav__item--level-6 { padding-left: 70px; }
+.c0dx-wln-nav .c0dx-wln-nav__item.is-active > .c0dx-wln-nav__link .wln-label { font-style: italic; }
 ```
 
 Turning off plugin CSS also removes its inline style variables, responsive rules and scroll margins. Supply your own styles for desktop, mobile and the open state. JavaScript still builds the links.
@@ -79,7 +100,7 @@ Turning off plugin CSS also removes its inline style variables, responsive rules
 
 **No panel.** Check activation, the current device’s display mode and the marker class. Open the individual article, rather than an archive or feed. JavaScript reads marked elements in document order when the page initializes. The main article must pass through WordPress’s `the_content` filter. A builder that replaces this output, a filter that removes the boundary templates or content added after initialization can leave the list empty. Headers, footers and sidebars outside the article are excluded.
 
-**The panel disappears or covers text.** With the bundled CSS, fixed side panels appear above 1300 px. Mobile panels appear at 991 px and below. Between 992 and 1300 px, a fixed desktop panel and its mobile counterpart are both hidden. Choose placement before, inside or after the article for continuous desktop coverage. On wide screens, check that the side margin fits the panel plus its 24 px inset.
+**The panel disappears or covers text.** Mobile settings apply up to 991 px. From 992 to 1300 px, the original 2.0.0 layout hides fixed side panels. Select a designer style and save settings to show the panel before the article at these widths. On wider screens, leave space for the panel and its 24 px inset or use the slide-out panel.
 
 **A fixed header covers the target.** Adjust desktop and mobile offsets separately under **General**. Defaults are 120 and 80 px. The WordPress admin bar can be counted separately.
 

@@ -25,6 +25,11 @@ if (!defined('ABSPATH')) {
         <p><?php esc_html_e('In the block editor, select a Heading block and open the Longread navigation controls. In the classic editor, use the Nav point button on the toolbar. You may also add the markup directly in an HTML editor.', 'c0dx-wp-longread-navigator'); ?></p>
         <h3><?php esc_html_e('Individual publication settings', 'c0dx-wp-longread-navigator'); ?></h3>
         <p><?php esc_html_e('The publication settings can inherit the global defaults or override the state, desktop and mobile display, and panel title. Explicitly disabling navigation prevents both automatic and manual panel output; the publication markup is retained.', 'c0dx-wp-longread-navigator'); ?></p>
+        <h3><?php esc_html_e('Appearance designer', 'c0dx-wp-longread-navigator'); ?></h3>
+        <p><?php esc_html_e('Under Appearance, choose a style from the gallery and preview it on desktop and mobile. Enter colors as HEX or RGBA. Backgrounds and borders also support gradients.', 'c0dx-wp-longread-navigator'); ?></p>
+        <p><?php esc_html_e('For a floating button or slide-out panel, choose an icon, a label or both. Set the position separately for desktop and mobile.', 'c0dx-wp-longread-navigator'); ?></p>
+        <p><?php esc_html_e('Use Save as style to add a design to My styles. Click Save settings to apply changes to the site and save the library. Resetting global settings clears the library.', 'c0dx-wp-longread-navigator'); ?></p>
+
         <h3><?php esc_html_e('Diagnostics', 'c0dx-wp-longread-navigator'); ?></h3>
         <p><?php esc_html_e('The editor diagnostics inspect saved HTML and point shortcodes without executing them. Counts are estimates: dynamic content, other page elements and the final DOM may change the result. Inspect the published page to verify the actual panel and links.', 'c0dx-wp-longread-navigator'); ?></p>
     </div>

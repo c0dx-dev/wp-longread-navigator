@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## 2.1.0
+
+- Preview eight table of contents styles in light and dark schemes. Customize list markers, spacing, colors, opacity and gradients for backgrounds and borders.
+- Save and reuse named styles, including button appearance, without changing panel placement or title.
+- Open navigation with a floating button or a slide-out panel on desktop and mobile. Choose an icon from the built-in set or the WordPress media library and add a horizontal or vertical label.
+- Keep the existing appearance on upgrade. With a designer style applied, fixed side panels appear before the article at viewport widths from 992 to 1300 px.
+
 ## 2.0.0
 
 - Build navigation in JavaScript from marked elements within the current publication. Retire the PHP, JS and Auto source selector.

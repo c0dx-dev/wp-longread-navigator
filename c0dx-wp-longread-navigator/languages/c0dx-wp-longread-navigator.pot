@@ -61,6 +61,10 @@ msgstr ""
 msgid "Appearance"
 msgstr ""
 
+#: views/help.php
+msgid "Appearance designer"
+msgstr ""
+
 #: views/settings-appearance.php
 msgid "Applies when truncation is enabled. Diagnostics also use this limit."
 msgstr ""
@@ -355,6 +359,10 @@ msgstr ""
 
 #: views/settings-appearance.php
 msgid "For a fixed side panel, make sure the theme leaves enough space beside the article."
+msgstr ""
+
+#: views/help.php
+msgid "For a floating button or slide-out panel, choose an icon, a label or both. Set the position separately for desktop and mobile."
 msgstr ""
 
 #: includes/studio-labels.php
@@ -973,6 +981,10 @@ msgstr ""
 msgid "Truncate long item titles"
 msgstr ""
 
+#: views/help.php
+msgid "Under Appearance, choose a style from the gallery and preview it on desktop and mobile. Enter colors as HEX or RGBA. Backgrounds and borders also support gradients."
+msgstr ""
+
 #: includes/studio-labels.php
 msgid "Underline"
 msgstr ""
@@ -1003,6 +1015,10 @@ msgstr ""
 
 #: views/settings-general.php
 msgid "Update the URL fragment automatically while scrolling through sections."
+msgstr ""
+
+#: views/help.php
+msgid "Use Save as style to add a design to My styles. Click Save settings to apply changes to the site and save the library. Resetting global settings clears the library."
 msgstr ""
 
 #: views/settings-general.php
